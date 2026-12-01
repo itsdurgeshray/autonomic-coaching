@@ -107,7 +107,7 @@ export function HowCoachingWorksSection() {
                 </button>{' '}
               </div>{' '}
               <div>
-                <SiteButton href="#request" variant="primary">
+                <SiteButton href="/request-coaching" variant="primary">
                   Request Coaching <Icon name="arrow" />
                 </SiteButton>
               </div>{' '}
@@ -271,8 +271,8 @@ export function HowCoachingWorksSection() {
                       {' '}
                       <defs>
                         <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stopColor="#1d55d6" stopOpacity=".18" />
-                          <stop offset="1" stopColor="#1d55d6" stopOpacity="0" />
+                          <stop offset="0" stopColor="#6236a0" stopOpacity=".18" />
+                          <stop offset="1" stopColor="#6236a0" stopOpacity="0" />
                         </linearGradient>
                       </defs>{' '}
                       <line className="gl" x1="0" y1="30" x2="400" y2="30" />

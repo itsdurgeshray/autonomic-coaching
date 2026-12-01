@@ -1,7 +1,13 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import type { AccountState, IntakeState, Profile, Session } from '@/lib/account/types';
+import type {
+  AccountState,
+  IntakeState,
+  IntakeStatus,
+  Profile,
+  Session,
+} from '@/lib/account/types';
 
 /* Prototype persistence: one record per browser. Swap these two functions for API calls when the backend exists. */
 const KEY = 'ac-account';
@@ -9,9 +15,25 @@ const KEY = 'ac-account';
 export const blankIntake = (): IntakeState => ({
   status: 'not-started',
   answers: {},
+  notes: {},
+  details: null,
   step: 0,
-  attempts: 0,
 });
+
+const STATUSES: IntakeStatus[] = [
+  'not-started',
+  'questions',
+  'details',
+  'readiness',
+  'qualified',
+  'not-ready',
+];
+
+/** Records saved by the old fit check have other statuses and answer ids, so they start the new form fresh */
+function readIntake(raw: Partial<IntakeState> | undefined): IntakeState {
+  if (!raw || !STATUSES.includes(raw.status as IntakeStatus)) return blankIntake();
+  return { ...blankIntake(), ...raw };
+}
 const blank = (): AccountState => ({ session: null, profile: null, intake: blankIntake() });
 
 let state: AccountState = blank();
@@ -23,7 +45,10 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...blank(), ...(JSON.parse(raw) as AccountState) };
+    if (raw) {
+      const saved = JSON.parse(raw) as AccountState;
+      state = { ...blank(), ...saved, intake: readIntake(saved.intake) };
+    }
   } catch {
     state = blank();
   }
@@ -66,8 +91,23 @@ export function useAccount() {
 }
 
 export const accountActions = {
+  /** The Step 2 details seed the profile, so a qualified lead goes straight to booking after login */
   signIn(session: Session) {
-    commit({ ...state, session });
+    const d = state.intake.details;
+    const profile: Profile | null =
+      state.profile ??
+      (d
+        ? {
+            fullName: `${d.firstName} ${d.lastName}`.trim(),
+            dateOfBirth: '',
+            sex: '',
+            phone: d.phone,
+            heightCm: '',
+            weightKg: '',
+            conditions: [],
+          }
+        : null);
+    commit({ ...state, session, profile });
   },
   signOut() {
     commit({ ...state, session: null });
@@ -78,16 +118,19 @@ export const accountActions = {
   saveIntake(patch: Partial<IntakeState>) {
     commit({ ...state, intake: { ...state.intake, ...patch } });
   },
+  /** Starts the request again but keeps the saved contact details */
   restartIntake() {
-    commit({ ...state, intake: { ...blankIntake(), attempts: state.intake.attempts } });
+    commit({ ...state, intake: { ...blankIntake(), details: state.intake.details } });
   },
 };
+
+/** Both assessment consents, given on the questionnaires step */
+export const hasAssessmentConsent = (p: Profile | null) =>
+  !!p?.hasEducationalConsent && !!p?.hasDataConsent;
 
 /** Where a signed-in person should land next */
 export function nextRoute(s: AccountState): string {
   if (!s.session) return '/login';
-  if (!s.profile) return '/onboarding/profile';
-  if (s.intake.status === 'not-started' || s.intake.status === 'in-progress')
-    return '/onboarding/fit-check';
+  if (s.intake.status !== 'qualified') return '/request-coaching';
   return '/account';
 }

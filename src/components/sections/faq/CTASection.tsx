@@ -12,7 +12,7 @@ export function CTASection() {
           If Autonomic Coaching sounds like the right fit, we&apos;d welcome the opportunity to
           learn more about your situation.
         </p>{' '}
-        <SiteButton href="#request" variant="pill">
+        <SiteButton href="/request-coaching" variant="pill">
           Request Coaching <Icon name="arrow" />
         </SiteButton>{' '}
       </div>{' '}

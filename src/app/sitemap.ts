@@ -11,6 +11,7 @@ const PATHS = [
   '/blog/why-do-i-still-feel-tired',
   '/faq',
   '/contact',
+  '/request-coaching',
   '/privacy',
 ];
 

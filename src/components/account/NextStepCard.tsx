@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/Button';
-import { fitCheck } from '@/content/fitCheck';
 import type { AssessmentSummary } from '@/lib/assessment/summary';
 import type { IntakeState } from '@/lib/account/types';
 
@@ -19,39 +18,39 @@ type Step = {
 };
 
 function pick(intake: IntakeState, a: AssessmentSummary | null): Step {
-  const answered = Object.keys(intake.answers).length;
-  const total = fitCheck.questions.length;
-  if (
-    intake.status === 'not-started' ||
-    intake.status === 'skipped' ||
-    intake.status === 'in-progress'
-  ) {
+  if (intake.status === 'not-ready') {
     return {
-      eyebrow: intake.status === 'skipped' ? 'You skipped this step' : 'Next step',
-      title: answered ? 'Finish your fit check' : 'Take the fit check',
-      body: 'Six short questions show whether one-to-one coaching fits what you need right now. Your answers are saved, so you can pick up where you left off.',
-      cta: answered ? 'Continue the fit check' : 'Start the fit check',
-      href: '/onboarding/fit-check',
-      progress: answered ? Math.round((answered / total) * 100) : undefined,
+      eyebrow: 'Request Coaching',
+      title: 'Thank you. We’ve saved your details.',
+      body: 'Whenever you’re ready, come back and pick up where you left off. We’ll be here.',
+      cta: 'Pick up where I left off',
+      href: '/request-coaching',
     };
   }
-  if (intake.status === 'not-fit' || intake.status === 'urgent') {
+  if (intake.status !== 'qualified') {
+    const isStep3 = intake.status === 'readiness';
     return {
-      eyebrow: 'Fit check',
-      title:
-        intake.status === 'urgent'
-          ? 'Please get medical help first'
-          : 'Coaching may not be the right fit right now',
-      body: 'If your situation has changed, you can retake the fit check at any time.',
-      cta: 'See my result',
-      href: '/onboarding/fit-check',
+      eyebrow: 'Request Coaching',
+      title: 'Finish your request',
+      body: 'It’s a few quick questions about timing and investment, so we can suggest the right next step for you.',
+      cta: 'Finish your request',
+      href: isStep3 ? '/request-coaching?step=3' : '/request-coaching',
+    };
+  }
+  if (!intake.bookedAt) {
+    return {
+      eyebrow: 'Free 30-minute call',
+      title: 'Let’s find a time to talk.',
+      body: 'The next step is to book your free 30-minute discovery call with Justin. Discovery calls run on Tuesdays. There’s no commitment.',
+      cta: 'Book your free call',
+      href: '/book',
     };
   }
   if (!a || a.answered === 0) {
     return {
-      eyebrow: 'You look like a good fit',
+      eyebrow: 'While you wait for your call',
       title: 'Start your health assessment',
-      body: 'Nine short sections build the full picture your coach works from. Pause any time; your answers are saved.',
+      body: 'The more Justin knows before your call, the more useful it will be. Complete it any time before then.',
       cta: 'Start my health assessment',
       href: '/assessment',
       art: '/assessment/stages/s0.png',

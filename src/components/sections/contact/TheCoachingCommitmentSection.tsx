@@ -59,7 +59,7 @@ export function TheCoachingCommitmentSection() {
               Programs run for 6, 12, or 18 months, starting at $11,111.11 USD, paid upfront. Lab
               tests, supplements, and prescribed treatments are quoted separately.
             </p>{' '}
-            <SiteButton href="#request" variant="primary">
+            <SiteButton href="/request-coaching" variant="primary">
               Request Coaching <Icon name="arrow" />
             </SiteButton>{' '}
             <p className="fine">

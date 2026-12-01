@@ -16,7 +16,7 @@ export function FinalCallToActionSection() {
           take it from there.
         </p>{' '}
         <div>
-          <SiteButton href="#request" variant="pill">
+          <SiteButton href="/request-coaching" variant="pill">
             Request Coaching <Icon name="arrow" />
           </SiteButton>
         </div>{' '}

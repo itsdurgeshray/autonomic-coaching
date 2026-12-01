@@ -23,8 +23,8 @@ export function HowILookAtHealthSection() {
                   <stop offset="1" stopColor="#0e7a52" stopOpacity=".03" />
                 </linearGradient>{' '}
                 <linearGradient id="vi" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#8098d1" stopOpacity=".04" />
-                  <stop offset="1" stopColor="#8098d1" stopOpacity=".2" />
+                  <stop offset="0" stopColor="#a58bc9" stopOpacity=".04" />
+                  <stop offset="1" stopColor="#a58bc9" stopOpacity=".2" />
                 </linearGradient>{' '}
                 <linearGradient id="vh" x1="1" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor="#4fd1a0" stopOpacity=".05" />
@@ -46,7 +46,7 @@ export function HowILookAtHealthSection() {
                 cy="285"
                 r="140"
                 fill="url(#vi)"
-                stroke="#8098d1"
+                stroke="#a58bc9"
                 strokeOpacity=".6"
                 strokeWidth="1.5"
               />{' '}
@@ -82,8 +82,8 @@ export function HowILookAtHealthSection() {
               <Image
                 src="/images/autonomic-coaching-mark.png"
                 alt=""
-                width={104}
-                height={97}
+                width={170}
+                height={240}
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </span>{' '}

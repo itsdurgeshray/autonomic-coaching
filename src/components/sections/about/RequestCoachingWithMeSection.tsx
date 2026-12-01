@@ -16,7 +16,7 @@ export function RequestCoachingWithMeSection() {
             <p className="lede">
               Coaching is by application, so every client starts with a short form.
             </p>{' '}
-            <SiteButton href="#request" variant="pill">
+            <SiteButton href="/request-coaching" variant="pill">
               Request Coaching <Icon name="arrow" />
             </SiteButton>{' '}
           </div>{' '}

@@ -17,7 +17,7 @@ export function RequestCTASection() {
           <SiteButton href="/how-it-works" variant="ghost">
             See how coaching works <Icon name="arrow" />
           </SiteButton>{' '}
-          <SiteButton href="#request" variant="pill">
+          <SiteButton href="/request-coaching" variant="pill">
             Request Coaching <Icon name="arrow" />
           </SiteButton>{' '}
         </div>{' '}

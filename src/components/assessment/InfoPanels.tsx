@@ -6,6 +6,7 @@ import { StageImage } from '@/components/assessment/StageImage';
 import { STAGES } from '@/content/assessment';
 import { LEAF_SVG, leafWord } from '@/lib/assessment/fx';
 import {
+  PART_COUNT,
   SEC,
   TOTAL,
   doneUnits,
@@ -66,7 +67,7 @@ export function IntroPanel({ s, onStart, onResume, onRestart, onResults }: Intro
             About <b>{minutesLeft(s)}</b>
           </span>
           <span>
-            <b>{SEC.length}</b> sections
+            <b>{PART_COUNT}</b> sections
           </span>
         </div>
         {!isResume && (

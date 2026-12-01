@@ -32,8 +32,8 @@
   color: #8fefca;
 }
 [data-page='blog'] .t-slp {
-  background: linear-gradient(170deg, #020a1d 0%, #2c4278 100%);
-  color: #bfd2fe;
+  background: linear-gradient(170deg, #020a1d 0%, #4a2d73 100%);
+  color: #dccdf0;
 }
 [data-page='blog'] .t-hor {
   background: linear-gradient(160deg, #f2f8f5 0%, #d8ebe1 100%);
@@ -41,7 +41,7 @@
 }
 [data-page='blog'] .t-lab {
   background: linear-gradient(160deg, #f3f6fe 0%, #d9e3fb 100%);
-  color: #1d55d6;
+  color: #6236a0;
 }
 [data-page='blog'] .t-gut {
   background: linear-gradient(160deg, #f2fdf8 0%, #c6f5e2 100%);

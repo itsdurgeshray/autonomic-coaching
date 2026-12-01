@@ -16,14 +16,14 @@
   --g-100: #c6f5e2;
   --g-50: #edfcf7;
   --b-950: #020a1d;
-  --b-800: #1b294b;
-  --b-700: #163f9d;
-  --b-600: #1d55d6;
-  --b-500: #2c4278;
-  --b-300: #8098d1;
-  --b-150: #bfd2fe;
-  --b-100: #eaeff9;
-  --b-25: #eff4ff;
+  --b-800: #2a1745;
+  --b-700: #45246c;
+  --b-600: #6236a0;
+  --b-500: #4a2d73;
+  --b-300: #a58bc9;
+  --b-150: #dccdf0;
+  --b-100: #efe9f7;
+  --b-25: #f6f2fb;
   --n-0: #ffffff;
   --n-25: #fafaf8;
   --n-50: #f1f3f2;
@@ -37,8 +37,8 @@
   --teal-50: #e8f8f9;
   --success: #0e7a52;
   --success-bg: #edfcf7;
-  --info: #1d55d6;
-  --info-bg: #eff4ff;
+  --info: #6236a0;
+  --info-bg: #f6f2fb;
   --warning: #c2410c;
   --warning-bg: #fff3ec;
   --danger: #c42b2b;
@@ -216,5 +216,79 @@
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+/* Welcome screen after Request Coaching: two soft halos breathing behind the egg */
+@layer components {
+  .welcome-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(143, 239, 202, 0.55), rgba(143, 239, 202, 0));
+    animation: welcome-breathe 4.8s var(--ease) infinite;
+  }
+  .welcome-ring-2 {
+    inset: 18%;
+    border: 1px solid rgba(22, 157, 105, 0.18);
+    background: none;
+    animation-delay: 1.2s;
+  }
+  .welcome-egg img {
+    animation: welcome-float 6s ease-in-out infinite;
+  }
+  @keyframes welcome-breathe {
+    0%,
+    100% {
+      transform: scale(0.92);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+  }
+  @keyframes welcome-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-ring,
+    .welcome-egg img {
+      animation: none;
+    }
+  }
+}
+
+/* Plan comparison dialog on the Request Coaching options step */
+@layer components {
+  .plans-dialog {
+    width: min(720px, calc(100vw - 32px));
+    max-height: calc(100svh - 48px);
+    margin: auto;
+    padding: 28px;
+    border: 1px solid var(--line-2);
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 40px 80px -30px rgba(2, 10, 29, 0.4);
+  }
+  .plans-dialog::backdrop {
+    background: rgba(2, 10, 29, 0.45);
+    backdrop-filter: blur(2px);
+  }
+  .plans-dialog[open] {
+    animation: rise 0.3s var(--ease) both;
+  }
+  @media (max-width: 640px) {
+    .plans-dialog {
+      width: calc(100vw - 24px);
+      padding: 20px 16px;
+    }
   }
 }

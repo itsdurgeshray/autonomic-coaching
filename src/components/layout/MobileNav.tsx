@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink } from '@/components/layout/NavLink';
@@ -78,9 +79,13 @@ export function MobileNav({ items, ctaLabel }: MobileNavProps) {
                 </NavLink>
               ))}
             </nav>
-            <a href="#request" className="btn btn-primary" onClick={() => setIsOpen(false)}>
+            <Link
+              href="/request-coaching"
+              className="btn btn-primary"
+              onClick={() => setIsOpen(false)}
+            >
               {ctaLabel} <Icon name="arrow" />
-            </a>
+            </Link>
           </div>,
           document.body,
         )}

@@ -15,7 +15,7 @@ export function HeroSection() {
             Scientist-led, one-to-one health coaching begins with understanding your situation.
           </p>{' '}
           <div className="ctas">
-            <SiteButton href="#request" variant="primary">
+            <SiteButton href="/request-coaching" variant="primary">
               Request Coaching <Icon name="arrow" />
             </SiteButton>
           </div>{' '}

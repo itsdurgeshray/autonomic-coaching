@@ -26,7 +26,7 @@ export function JustinMaguireSection() {
             results, daily tracking and a client’s psychology together to find the patterns that
             each one misses when it’s looked at alone.
           </p>{' '}
-          <SiteButton href="#request" variant="primary">
+          <SiteButton href="/request-coaching" variant="primary">
             Request Coaching <Icon name="arrow" />
           </SiteButton>{' '}
         </div>{' '}

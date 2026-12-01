@@ -104,7 +104,7 @@ export function PrecisionCoachingSection() {
           </span>{' '}
           <h3>Proven on complex cases.</h3>{' '}
           <p>A decade of results with clients who came to us after years of dead ends.</p>{' '}
-          <SiteButton href="#request" variant="primary">
+          <SiteButton href="/request-coaching" variant="primary">
             Request Coaching <Icon name="arrow" />
           </SiteButton>{' '}
         </div>{' '}

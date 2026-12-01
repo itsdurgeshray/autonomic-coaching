@@ -15,7 +15,8 @@ export type FactHelpers = {
 
 export type Fact = { id: string; t: string; b: string; when?: (h: FactHelpers) => boolean };
 
-export const FACTS: Record<string, Fact[]> = {
+/* Facts written for the original assessment; the Nutritional Assessment chapters reuse the ones on the same topic */
+const BASE: Record<string, Fact[]> = {
   about: [
     {
       id: 'about-normal',
@@ -327,4 +328,46 @@ export const FACTS: Record<string, Fact[]> = {
       b: 'Keeping an accurate list of your medicines and supplements helps reduce the risk of medication-related errors. Bring it to every appointment.',
     },
   ],
+};
+
+/** Facts per Nutritional Assessment chapter, in chapter order */
+export const FACTS: Record<string, Fact[]> = {
+  medical: BASE.history,
+  diet: [...BASE.diet, ...BASE.life.filter((f) => !f.when)],
+  digest: [
+    {
+      id: 'digest-acid',
+      t: 'Digestion starts before you eat',
+      b: 'Seeing and smelling food tells your stomach to make acid and enzymes. Sitting down to eat, without rushing, gives digestion a better start.',
+    },
+    {
+      id: 'digest-bile',
+      t: 'Bile helps you use fats',
+      b: 'Your gallbladder releases bile when you eat fat. It breaks fats into small droplets so vitamins A, D, E and K can be absorbed.',
+    },
+  ],
+  gut: [
+    {
+      id: 'gut-immune',
+      t: 'Most of your immune system lives near your gut',
+      b: 'A large share of immune cells line the intestine, where they learn to tell food from threats. Gut health and immunity are closely linked.',
+    },
+    ...BASE.diet.filter((f) => !f.when).slice(0, 1),
+  ],
+  nutrients: [
+    {
+      id: 'nutrient-team',
+      t: 'Nutrients work as a team',
+      b: 'Magnesium helps activate vitamin D, and vitamin C helps you absorb iron. A shortfall in one can hold others back.',
+    },
+    {
+      id: 'nutrient-fats',
+      t: 'Your brain is mostly fat',
+      b: 'Essential fatty acids help build cell walls in the brain and skin. Your body cannot make them, so they come from food.',
+    },
+  ],
+  sugar: BASE.metab,
+  adrenal: BASE.stress,
+  glands: BASE.hormone,
+  systems: BASE.life,
 };

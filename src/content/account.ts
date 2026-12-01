@@ -12,7 +12,7 @@ export const authCopy = {
   caption: 'Scientist-led, one-to-one health coaching begins with understanding your situation.',
   title: 'Start your coaching journey',
   intro:
-    'Sign in to apply for coaching, check whether it fits you, and pick up your health assessment where you left off.',
+    'Log in to book your free discovery call with Justin. While you wait for your call, you can start your health assessment.',
   provider: 'Continue with Zoho',
   connecting: 'Connecting to Zoho…',
   consentBefore: 'I agree to the',
@@ -26,8 +26,8 @@ export const authCopy = {
 };
 
 export const journeySteps = [
-  { id: 'profile', label: 'Your profile' },
-  { id: 'fit-check', label: 'Fit check' },
+  { id: 'request', label: 'Request coaching' },
+  { id: 'call', label: 'Discovery call' },
   { id: 'assessment', label: 'Health assessment' },
 ] as const;
 
@@ -35,7 +35,19 @@ export const profileCopy = {
   media: lakeImage,
   caption: 'You don’t need all the answers to begin.',
   title: 'Set up your profile',
-  step: 'Step 1 of 3',
+  step: 'Your profile',
+  consents: {
+    educational: {
+      label:
+        'I understand this assessment gives educational insight into symptom patterns. It is not a diagnosis, and no definite health status should be assumed from symptoms alone.',
+    },
+    data: {
+      before:
+        'I consent to Autonomic Coaching collecting and processing my health information to provide this assessment, in line with the',
+      privacy: { label: 'Privacy Policy', href: '/privacy' },
+    },
+    error: 'Please tick both boxes to continue.',
+  },
   signedInAs: 'You’re signed in as',
   enterDetails: 'Enter a few details for this account or',
   changeAccount: 'use a different account',
@@ -120,4 +132,31 @@ export const accountCopy = {
   email: 'Email',
   none: 'None added',
   notAdded: 'Not added',
+};
+
+/** Client area: first screen after login, from the Request Coaching doc. The calendar is the embedded booking widget, never the public link. */
+export const bookCopy = {
+  eyebrow: 'Free 30-minute call',
+  title: 'Let’s find a time to talk.',
+  intro:
+    'You’ve taken the first step. Now book a free discovery call with Justin to explore how Autonomic Coaching could support your health and performance.',
+  callTitle: 'Your discovery call',
+  facts: ['A one-to-one conversation with Justin', '30 minutes', 'Online video call'],
+  discussTitle: 'What we’ll discuss',
+  discuss: [
+    'Your current health concerns and challenges.',
+    'Your health, wellbeing, and performance goals.',
+    'How Autonomic Coaching works and whether it’s the right fit for you.',
+  ],
+  confidential: 'Your details and answers are confidential and seen only by the coaching team.',
+  assessmentTitle: 'While you wait: your health assessment',
+  assessmentBody:
+    'The more Justin knows before your call, the more useful it will be. Complete it any time before then.',
+  assessmentCta: 'Start your health assessment',
+  signOff: 'The Autonomic Coaching Team',
+  calendarTitle: 'Book your call',
+  calendarPending: 'The booking calendar appears here once it is connected.',
+  tuesdays: 'Discovery calls run on Tuesdays. Times shown in your local time zone.',
+  noObligation: 'No obligation or commitment.',
+  back: 'Go to my account',
 };

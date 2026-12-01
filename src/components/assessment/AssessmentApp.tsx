@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AssessmentDrawer, type DrawerKind } from '@/components/assessment/AssessmentDrawer';
 import { AssessmentHeader } from '@/components/assessment/AssessmentHeader';
+import { SafetyPause } from '@/components/account/SafetyPause';
 import { QuestionnaireTour } from '@/components/assessment/QuestionnaireTour';
 import { BottomBar } from '@/components/assessment/BottomBar';
 import { CompletePanel, IntroPanel, SavedPanel } from '@/components/assessment/InfoPanels';
@@ -310,6 +311,14 @@ export function AssessmentApp() {
       if (g) flyFrom(textRef.current, g, arrive, 1, 'center');
     }
     if (!canContinue(cur, q)) return;
+    /* A safety answer stops here and shows where to get help */
+    const given = cur.answers[q.index];
+    const reason = typeof given === 'number' ? q.pause?.[given] : undefined;
+    if (reason) {
+      update((p) => ({ ...p, screen: 'paused', paused: { reason, at: q.index } }));
+      window.scrollTo(0, 0);
+      return;
+    }
     const sec = SEC[q.sectionIndex];
     if (
       q.index === sec.end &&
@@ -464,6 +473,23 @@ export function AssessmentApp() {
           }}
           onResults={() => update((p) => ({ ...p, screen: 'complete' }))}
         />
+      )}
+      {s.screen === 'paused' && s.paused && (
+        <main className="stage" id="main">
+          <div className="pause-card">
+            <SafetyPause
+              reason={s.paused.reason}
+              onChange={() =>
+                update((p) => {
+                  const at = p.paused?.at ?? p.idx;
+                  const answers = { ...p.answers };
+                  delete answers[at];
+                  return { ...p, answers, idx: at, screen: 'q', paused: null };
+                })
+              }
+            />
+          </div>
+        </main>
       )}
       {s.screen === 'saved' && (
         <SavedPanel
