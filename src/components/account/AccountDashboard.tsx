@@ -101,7 +101,7 @@ export function AccountDashboard({ brand }: AccountDashboardProps) {
           <h1 className="ds-t-page ds-w-500 mt-1">{name}</h1>
           <ul
             role="list"
-            className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-4 lg:grid-cols-4 lg:gap-5"
+            className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-4 lg:grid-cols-5 lg:gap-5"
           >
             {accountCopy.tiles.map((t) => {
               const sub = note[t.id] ?? (t.href ? undefined : accountCopy.later);

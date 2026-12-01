@@ -193,9 +193,9 @@ export const requestCoaching = {
     question: (n: number, total: number) => `Question ${n} of ${total}`,
   },
   step2: {
-    step: 'Step 2 of 3',
-    heading: 'Let’s start a conversation',
-    body: 'Share a few details so we can get to know you.',
+    step: 'Step 3 of 3',
+    heading: 'See if coaching is a fit',
+    body: 'Log in with your details to save your answers and see your result.',
     detailsTitle: 'Your Details',
     fields: {
       firstName: {
@@ -234,12 +234,13 @@ export const requestCoaching = {
     marketing:
       'Send me occasional notes on health and performance from Justin, by email or WhatsApp. I can unsubscribe at any time.',
     submit: 'Log in with Zoho',
-    loginNote: 'Your account keeps your answers and opens your questionnaire if coaching is a fit.',
+    loginNote:
+      'Your account keeps your answers. If coaching is a fit, it opens your discovery call booking and health assessment.',
     confidential: 'Your information is confidential and seen only by the coaching team.',
     errorSummary: 'Please check the highlighted fields.',
   },
   step3: {
-    step: 'Step 3 of 3 · About 1 minute',
+    step: 'Step 2 of 3 · About 1 minute',
     heading: 'Is now the right time?',
     body: 'Coaching with Justin is a 6- to 18-month commitment to your health. A few quick questions help us suggest the right next step.',
     ready,
@@ -315,12 +316,12 @@ export const requestCoaching = {
     body: 'Justin reads your answers before your free 30-minute discovery call, so your time together starts where you are.',
     nextTitle: 'What happens next',
     next: [
-      { title: 'Your health assessment', when: 'Now, about 15 minutes' },
-      { title: 'Your discovery call', when: 'On a Tuesday, 30 minutes' },
+      { title: 'Book your discovery call', when: 'Now, on a Tuesday' },
+      { title: 'Your health assessment', when: 'Before the call, about 15 minutes' },
       { title: 'Your coaching plan', when: 'After your call' },
     ],
-    cta: 'Start my questionnaire',
-    book: 'Book my discovery call first',
+    cta: 'Book my discovery call',
+    after: 'Then we’ll ask you to complete your health assessment before the call.',
   },
   notReady: {
     title: 'Thank you. We’ve saved your details.',
@@ -328,9 +329,15 @@ export const requestCoaching = {
       'Whenever you’re ready, come back and pick up where you left off. We’ll be here.',
       'In the meantime, Justin’s book Responsive Living is a good place to start. It looks at why so many of us feel on guard all the time, and how to respond rather than react.',
     ],
-    cta: 'Order Responsive Living on Amazon',
-    /* Placeholder: the doc says the button links to Amazon but gives no product URL */
-    href: 'https://www.amazon.com/s?k=Responsive+Living+Justin+Maguire',
+    cta: 'Read the first chapter free',
+    href: '/responsive-living#chapter',
+    newsletter: {
+      title: 'Notes from Justin',
+      body: 'Occasional notes on health and performance. Unsubscribe at any time.',
+      label: 'Email address',
+      submit: 'Subscribe',
+      done: 'You’re subscribed. The first note is on its way.',
+    },
     restart: 'Change my answers',
   },
 };

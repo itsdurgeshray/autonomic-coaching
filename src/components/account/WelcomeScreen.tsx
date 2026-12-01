@@ -2,44 +2,19 @@
 
 import Image from 'next/image';
 import { BrandMark } from '@/components/account/BrandMark';
-import Link from 'next/link';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Button, ButtonLink } from '@/components/ui/Button';
-import { Checkbox } from '@/components/ui/Checkbox';
+import { ButtonLink } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { Icon } from '@/components/ui/Icon';
-import { profileCopy } from '@/content/account';
 import { requestCoaching } from '@/content/requestCoaching';
-import { accountActions, hasAssessmentConsent, useAccount } from '@/lib/account/store';
+import { useAccount } from '@/lib/account/store';
 
 export type WelcomeScreenProps = { brand: string };
 
 /** Full-screen moment after Request Coaching qualifies someone: the journey has begun, then one clear next step */
 export function WelcomeScreen({ brand }: WelcomeScreenProps) {
-  const { intake, profile } = useAccount();
+  const { intake } = useAccount();
   const c = requestCoaching.qualified;
   const first = intake.details?.firstName?.trim() ?? '';
-  const router = useRouter();
-  const hasConsent = hasAssessmentConsent(profile);
-  const [edu, setEdu] = useState(!!profile?.hasEducationalConsent);
-  const [data, setData] = useState(!!profile?.hasDataConsent);
-  const [showError, setShowError] = useState(false);
-  const consent = profileCopy.consents;
-
-  /* The two assessment consents are asked once, here, before the questionnaire opens */
-  function start() {
-    if (!hasConsent) {
-      if (!edu || !data) return setShowError(true);
-      if (profile)
-        accountActions.saveProfile({
-          ...profile,
-          hasEducationalConsent: true,
-          hasDataConsent: true,
-        });
-    }
-    router.push('/assessment');
-  }
 
   return (
     <div className="welcome relative isolate flex min-h-svh flex-col overflow-hidden">
@@ -114,43 +89,11 @@ export function WelcomeScreen({ brand }: WelcomeScreenProps) {
         </ol>
 
         <div className="mt-10 flex w-full animate-[rise_.6s_var(--ease)_.55s_both] flex-col items-center gap-2">
-          {!hasConsent && (
-            <fieldset className="mb-4 flex w-full max-w-[560px] flex-col gap-3 text-left">
-              <legend className="sr-only">{consent.error}</legend>
-              <Checkbox
-                checked={edu}
-                aria-invalid={(showError && !edu) || undefined}
-                onChange={(e) => setEdu(e.target.checked)}
-                label={consent.educational.label}
-              />
-              <Checkbox
-                checked={data}
-                aria-invalid={(showError && !data) || undefined}
-                onChange={(e) => setData(e.target.checked)}
-                label={
-                  <>
-                    {consent.data.before}{' '}
-                    <Link href={consent.data.privacy.href} className="ds-link ds-ink">
-                      {consent.data.privacy.label}
-                    </Link>
-                    .
-                  </>
-                }
-              />
-              {showError && (!edu || !data) && (
-                <p role="alert" className="ds-f-error">
-                  <Icon name="i-warning-circle" className="ds-ico" />
-                  {consent.error}
-                </p>
-              )}
-            </fieldset>
-          )}
-          <Button size="xl" isBlock onClick={start} className="sm:w-auto sm:min-w-[300px]">
+          <ButtonLink href="/book" size="xl" isBlock className="sm:w-auto sm:min-w-[300px]">
+            <Icon name="i-calendar-check" className="ds-ico" />
             {c.cta} <Icon name="arrow" className="ds-ico" />
-          </Button>
-          <ButtonLink href="/book" variant="ghost" size="md">
-            {c.book}
           </ButtonLink>
+          <p className="ds-t-12 ds-c-2">{c.after}</p>
         </div>
       </main>
     </div>

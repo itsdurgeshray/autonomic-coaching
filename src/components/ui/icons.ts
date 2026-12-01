@@ -665,6 +665,10 @@ export const ICONS = {
     '0 0 40 40',
     '<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="11.25" y="3.75" width="17.5" height="8.75" rx="2.5"/><path d="M13.75 12.5v1.25a2.5 2.5 0 0 1-2.5 2.5 3.75 3.75 0 0 0-3.75 3.75v13.75a3.75 3.75 0 0 0 3.75 3.75h17.5a3.75 3.75 0 0 0 3.75-3.75V20a3.75 3.75 0 0 0-3.75-3.75 2.5 2.5 0 0 1-2.5-2.5V12.5"/><path d="M20 22.5v7.5M16.25 26.25h7.5"/></g>',
   ],
+  'acc-transactions': [
+    '0 0 40 40',
+    '<g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.33 5 10.83 6.67 13.33 5l3.34 1.67L20 5l3.33 1.67L26.67 5l2.5 1.67L31.67 5v30l-2.5-1.67L26.67 35l-3.34-1.67L20 35l-3.33-1.67L13.33 35l-2.5-1.67L8.33 35V5Z"/><path d="M14.17 14.17h11.66M14.17 20h11.66M14.17 25.83h6.66"/></g>',
+  ],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type IconName = keyof typeof ICONS;

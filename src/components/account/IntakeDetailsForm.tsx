@@ -108,7 +108,7 @@ export function IntakeDetailsForm({ initial, onBack, onSubmit }: IntakeDetailsFo
     <form noValidate onSubmit={submit} className="flex w-full flex-1 flex-col pt-8 lg:pt-10">
       <p className="ds-t-12 ds-c-3 ds-num">{copy.step}</p>
       <span className="ds-bar ds-sm mt-2" aria-hidden="true">
-        <i style={{ width: '33.4%' }} />
+        <i style={{ width: '84%' }} />
       </span>
 
       <div className="my-auto animate-[rise_.4s_var(--ease)_both] py-8 lg:py-10">

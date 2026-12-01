@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { BookCall } from '@/components/account/BookCall';
 import { RequireSession } from '@/components/account/RequireSession';
 import { buildMetadata } from '@/lib/seo';
-import { site } from '@/lib/site';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Book your discovery call',
@@ -14,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
 export default function BookPage() {
   return (
     <RequireSession>
-      <BookCall brand={site.name} />
+      <BookCall />
     </RequireSession>
   );
 }
