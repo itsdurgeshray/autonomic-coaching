@@ -18,6 +18,7 @@ const TONE: Record<Status, string> = {
   Ended: '',
   Cancelled: '',
   Refunded: '',
+  'Partly charged': 'ds-warning',
 };
 
 /** Design system badge, coloured by what the status means */
@@ -171,7 +172,7 @@ export function ItemTable({
 export function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="ds-card p-5 md:p-6">
-      <h2 className="ds-t-14 ds-w-500 text-ink mb-3">{title}</h2>
+      <h2 className="ds-t-14 ds-w-500 text-ink mb-1">{title}</h2>
       {children}
     </section>
   );

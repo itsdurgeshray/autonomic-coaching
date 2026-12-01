@@ -14,7 +14,8 @@ export type Status =
   | 'Delivered'
   | 'Paid'
   | 'Pending'
-  | 'Refunded';
+  | 'Refunded'
+  | 'Partly charged';
 
 export type Consultation = {
   id: string;
@@ -78,6 +79,19 @@ export type Transaction = {
   amount: number;
   status: Status;
   related?: { label: string; href: string };
+  /** One plain sentence about what happened to the money */
+  summary: string;
+  /** How the payment moved: reserved, charged, released or refunded */
+  breakdown: { label: string; sub?: string; amount: number; tone?: 'charge' | 'credit' }[];
+  paidInTheEnd: number;
+  got: { title: string; sub: string };
+  invoice?: string;
+  events: {
+    kind: 'doc' | 'card' | 'booking' | 'refund';
+    label: string;
+    at: string;
+    sub?: string;
+  }[];
 };
 
 export type HelpArticle = {
@@ -264,39 +278,139 @@ export const orders: Order[] = [
 
 export const transactions: Transaction[] = [
   {
+    id: 'TXN-9022',
+    date: '2026-11-30T09:00',
+    description: 'Follow-up consultation',
+    method: 'Visa ending 4242',
+    amount: 120,
+    status: 'Partly charged',
+    summary:
+      'We reserved USD 120.00 on your card, charged USD 72.00 (missed-appointment fee, 60%) and released USD 48.00 back to your card.',
+    breakdown: [
+      { label: 'Reserved on your card', sub: 'Visa ending 4242', amount: 120 },
+      { label: 'Charged', sub: 'Missed-appointment fee (60%)', amount: 72, tone: 'charge' },
+      { label: 'Released to your card', amount: 48, tone: 'credit' },
+    ],
+    paidInTheEnd: 72,
+    got: { title: 'Follow-up booking', sub: 'Booked for 1 Dec 2026, missed' },
+    invoice: 'INV-004447',
+    related: { label: 'Consultations', href: '/account/consultations' },
+    events: [
+      { kind: 'doc', label: 'Transaction TXN-9022 created', at: '2026-11-30T09:00' },
+      {
+        kind: 'card',
+        label: 'USD 120.00 reserved on your card',
+        sub: 'Visa ending 4242',
+        at: '2026-11-30T09:05',
+      },
+      { kind: 'booking', label: 'Follow-up booked for 1 Dec 2026', at: '2026-11-30T09:06' },
+      {
+        kind: 'card',
+        label: 'USD 72.00 charged: missed-appointment fee (60%)',
+        sub: 'Visa ending 4242',
+        at: '2026-12-01T18:11',
+      },
+      {
+        kind: 'refund',
+        label: 'USD 48.00 released back to your card',
+        sub: 'You weren’t charged this amount. Your bank may take a few days to show it.',
+        at: '2026-12-01T18:11',
+      },
+      { kind: 'doc', label: 'Invoice INV-004447 issued', at: '2026-12-01T18:12' },
+    ],
+  },
+  {
     id: 'TXN-9020',
-    date: '2026-11-29',
+    date: '2026-11-29T11:20',
     description: 'Refund, damaged item',
     method: 'Visa ending 4242',
     amount: -18,
     status: 'Refunded',
+    summary: 'We refunded USD 18.00 to your card for an item that arrived damaged.',
+    breakdown: [
+      { label: 'Refunded to your card', sub: 'Visa ending 4242', amount: 18, tone: 'credit' },
+    ],
+    paidInTheEnd: -18,
+    got: { title: 'Refund for Order ORD-3112', sub: 'Magnesium glycinate, 60 capsules' },
     related: { label: 'Order ORD-3112', href: '/account/orders/ORD-3112' },
+    events: [
+      { kind: 'doc', label: 'Refund requested', at: '2026-11-29T10:02' },
+      {
+        kind: 'refund',
+        label: 'USD 18.00 refunded to your card',
+        sub: 'Card refunds usually take 5 to 10 working days.',
+        at: '2026-11-29T11:20',
+      },
+    ],
   },
   {
     id: 'TXN-9019',
-    date: '2026-11-28',
+    date: '2026-11-28T08:10',
     description: 'Order ORD-3112',
     method: 'Visa ending 4242',
     amount: 64.5,
     status: 'Paid',
+    summary: 'We charged USD 64.50 to your card for Order ORD-3112.',
+    breakdown: [
+      { label: 'Charged to your card', sub: 'Visa ending 4242', amount: 64.5, tone: 'charge' },
+    ],
+    paidInTheEnd: 64.5,
+    got: { title: 'Order ORD-3112', sub: 'Vitamin D3 and Magnesium glycinate' },
+    invoice: 'INV-004401',
     related: { label: 'Order ORD-3112', href: '/account/orders/ORD-3112' },
+    events: [
+      { kind: 'doc', label: 'Transaction TXN-9019 created', at: '2026-11-28T08:09' },
+      {
+        kind: 'card',
+        label: 'USD 64.50 charged to your card',
+        sub: 'Visa ending 4242',
+        at: '2026-11-28T08:10',
+      },
+      { kind: 'doc', label: 'Invoice INV-004401 issued', at: '2026-11-28T08:11' },
+    ],
   },
   {
     id: 'TXN-9011',
-    date: '2026-11-15',
+    date: '2026-11-15T12:00',
     description: 'Order ORD-3081',
     method: 'Visa ending 4242',
     amount: 96,
     status: 'Paid',
+    summary: 'We charged USD 96.00 to your card for Order ORD-3081.',
+    breakdown: [
+      { label: 'Charged to your card', sub: 'Visa ending 4242', amount: 96, tone: 'charge' },
+    ],
+    paidInTheEnd: 96,
+    got: { title: 'Order ORD-3081', sub: 'At-home blood test kit' },
+    invoice: 'INV-004355',
     related: { label: 'Order ORD-3081', href: '/account/orders/ORD-3081' },
+    events: [
+      {
+        kind: 'card',
+        label: 'USD 96.00 charged to your card',
+        sub: 'Visa ending 4242',
+        at: '2026-11-15T12:00',
+      },
+      { kind: 'doc', label: 'Invoice INV-004355 issued', at: '2026-11-15T12:01' },
+    ],
   },
   {
     id: 'TXN-9004',
-    date: '2026-11-10',
+    date: '2026-11-10T10:00',
     description: 'Coaching fee, 6 months',
     method: 'Bank transfer',
     amount: 11111.11,
     status: 'Paid',
+    summary: 'We received USD 11,111.11 by bank transfer for your 6-month coaching plan.',
+    breakdown: [{ label: 'Bank transfer received', amount: 11111.11, tone: 'charge' }],
+    paidInTheEnd: 11111.11,
+    got: { title: 'Coaching plan, 6 months', sub: 'Starts with your baseline review' },
+    invoice: 'INV-004310',
+    events: [
+      { kind: 'doc', label: 'Quotation accepted', at: '2026-11-08T16:40' },
+      { kind: 'card', label: 'USD 11,111.11 received by bank transfer', at: '2026-11-10T10:00' },
+      { kind: 'doc', label: 'Invoice INV-004310 issued', at: '2026-11-10T10:02' },
+    ],
   },
 ];
 
@@ -402,6 +516,51 @@ export const portalCopy = {
     method: 'Paid with',
     related: 'Related',
     receipt: 'Download receipt',
+    statuses: [
+      [
+        'Awaiting payment',
+        'The transaction was created but hasn’t been paid yet. You can try paying again from this page.',
+      ],
+      [
+        'Processing',
+        'Your bank is still confirming the payment. This usually takes a few minutes.',
+      ],
+      ['Payment failed', 'The payment didn’t go through, so you weren’t charged.'],
+      ['Paid', 'We’ve received your payment. Your invoice is ready or on its way.'],
+      [
+        'Card held',
+        'The amount is reserved on your card but not charged. Your bank shows it as pending. We charge it after your appointment, or release it if you cancel in time.',
+      ],
+      [
+        'Partly charged',
+        'Part of the amount reserved on your card was charged and the rest released, for example after a late cancellation fee or a missed appointment. What happened shows why.',
+      ],
+      [
+        'Released',
+        'The amount reserved on your card was released in full, so you weren’t charged. Your bank may take a few days to remove the pending amount.',
+      ],
+      [
+        'Refund in progress',
+        'We’ve started your refund. Card refunds usually take 5 to 10 working days.',
+      ],
+      [
+        'Partly refunded',
+        'Part of what you paid has come back to you, for example after a cancellation fee or a deduction.',
+      ],
+      ['Refunded', 'Everything you paid has come back to your card.'],
+      [
+        'Under review',
+        'Your bank has asked about this payment. We’ll email you once it’s settled.',
+      ],
+      [
+        'Expired',
+        'The transaction wasn’t paid in time, so it closed. Nothing was charged. Start again whenever you’re ready.',
+      ],
+      [
+        'Cancelled',
+        'The transaction was cancelled before anything was charged, or after everything was given back. There’s nothing more to pay.',
+      ],
+    ] as [string, string][],
   },
   help: {
     title: 'Help center',

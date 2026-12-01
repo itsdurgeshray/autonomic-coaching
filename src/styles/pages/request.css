@@ -1,0 +1,67 @@
+/* Request page: built from the home and contact sections; these are the only additions */
+[data-page='contact'] .nsteps.rq-five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  [data-page='contact'] .nsteps.rq-five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  [data-page='contact'] .nsteps.rq-five {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rq-step {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+.rq-note,
+.rq-consent {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+.rq-consent {
+  text-align: center;
+  margin: 16px 0 24px;
+}
+.rq-quotes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1023px) {
+  .rq-quotes {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+.rq-lede {
+  max-width: 60ch;
+  margin: 16px auto 0;
+}
+.rq-socials {
+  display: flex;
+  gap: 16px;
+}
+.rq-sign {
+  margin-top: 16px;
+  color: var(--g-700);
+}
+[data-page='home'] .fit-foot {
+  flex-wrap: wrap;
+}
+.rq-note {
+  flex-basis: 100%;
+}
+
+.rq-t {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+.rq-d {
+  display: block;
+  color: var(--ink-2);
+}

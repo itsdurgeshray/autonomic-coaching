@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { RequestLanding } from '@/components/sections/request/RequestLanding';
 import { buildMetadata } from '@/lib/seo';
+import '@/styles/pages/home.css';
+import '@/styles/pages/contact.css';
+import '@/styles/pages/request.css';
 
 export const metadata: Metadata = buildMetadata({
   title: 'Request Coaching with Justin Maguire',
@@ -10,9 +13,5 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function RequestPage() {
-  return (
-    <div data-page="request" className="page-root">
-      <RequestLanding />
-    </div>
-  );
+  return <RequestLanding />;
 }

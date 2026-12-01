@@ -551,6 +551,20 @@ export function OrderDetail({ id }: { id: string }) {
   return (
     <PortalShell
       title={`Order ${o.id}`}
+      titleAddon={
+        <button
+          type="button"
+          className="ds-btn ds-btn-ghost ds-btn-icon ds-btn-sm"
+          aria-label={copied ? 'Order number copied' : 'Copy order number'}
+          title={copied ? 'Copied' : 'Copy order number'}
+          onClick={() => {
+            void navigator.clipboard?.writeText(o.id);
+            setCopied(true);
+          }}
+        >
+          <Icon name={copied ? 'check' : 'i-clipboard-text'} className="ds-ico text-[18px]" />
+        </button>
+      }
       eyebrow={`Placed on ${day(o.placed)}`}
       back={{ label: k.title, href: '/account/orders' }}
       aside={<StatusBadge status={o.status} />}
@@ -558,7 +572,7 @@ export function OrderDetail({ id }: { id: string }) {
       <section className="ds-card flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:p-6">
         <div>
           <p className="ds-t-12 ds-c-3">Order total</p>
-          <p className="ds-num text-ink text-[32px] leading-[40px] tracking-[-0.02em]">
+          <p className="ds-num ds-w-500 text-ink text-[32px] leading-[40px] tracking-[-0.02em]">
             {money(sub + o.shipping)}
           </p>
           <p className="ds-t-14 ds-c-2">
@@ -582,53 +596,56 @@ export function OrderDetail({ id }: { id: string }) {
           <Button variant="secondary" size="md" onClick={() => window.print()}>
             Download invoice
           </Button>
-          <Button
-            variant="ghost"
-            size="md"
-            onClick={() => {
-              void navigator.clipboard?.writeText(o.id);
-              setCopied(true);
-            }}
-          >
-            {copied ? 'Copied' : 'Copy order number'}
-          </Button>
-          {o.status === 'Processing' && (
-            <Button variant="dangerSoft" size="md">
-              Cancel order
-            </Button>
-          )}
         </div>
       </section>
 
       <section className="ds-card p-5 md:p-6" aria-label="Order journey">
         <h2 className="ds-t-14 ds-w-500 text-ink">Order journey</h2>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-5 grid gap-0 md:auto-cols-fr md:grid-flow-col">
           {steps.map((s, i) => {
             const isLast = i === steps.length - 1;
-            const inner = (
+            const text = (
               <>
-                <span className={cn('ds-t-12', isLast ? 'text-g-700' : 'ds-c-3')}>
+                <span className={cn('ds-t-12 block', isLast ? 'text-g-700 ds-w-500' : 'ds-c-3')}>
                   {isLast ? 'You are here' : `Step ${i + 1}`}
                 </span>
-                <span className="ds-t-14 ds-w-500 text-ink mt-0.5 block">{s.label}</span>
+                <span className="ds-t-14 ds-w-500 text-ink block">{s.label}</span>
                 <span className="ds-t-12 ds-c-2 block">{s.sub}</span>
               </>
             );
             return (
               <li
                 key={s.label}
-                className={cn(
-                  'rounded-[12px] border p-4',
-                  isLast ? 'border-g-600 bg-g-50' : 'border-line-2',
-                )}
+                className="relative flex gap-3 pb-5 last:pb-0 md:flex-col md:gap-3 md:pb-0"
               >
-                {s.href ? (
-                  <Link href={s.href} className="block">
-                    {inner}
-                  </Link>
-                ) : (
-                  inner
+                {!isLast && (
+                  <span
+                    aria-hidden="true"
+                    className="bg-g-300 absolute top-6 bottom-0 left-[11px] w-px md:top-[11px] md:right-0 md:bottom-auto md:left-6 md:h-px md:w-auto"
+                  />
                 )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'relative grid size-6 shrink-0 place-items-center rounded-full',
+                    isLast ? 'bg-g-50 ring-g-600 ring-2' : 'bg-g-600 text-white',
+                  )}
+                >
+                  {isLast ? (
+                    <span className="bg-g-600 size-2 rounded-full" />
+                  ) : (
+                    <Icon name="check" className="ds-ico text-[12px]" />
+                  )}
+                </span>
+                <span className="min-w-0 md:pr-4">
+                  {s.href ? (
+                    <Link href={s.href} className="block hover:underline">
+                      {text}
+                    </Link>
+                  ) : (
+                    text
+                  )}
+                </span>
               </li>
             );
           })}
@@ -659,9 +676,16 @@ export function OrderDetail({ id }: { id: string }) {
             </Panel>
           </div>
         </div>
-        <Panel title="What happened">
-          <Timeline items={o.events} />
-        </Panel>
+        <div className="flex flex-col gap-3">
+          <Panel title="What happened">
+            <Timeline items={o.events} />
+          </Panel>
+          {o.status === 'Processing' && (
+            <Button variant="dangerSoft" size="lg" isBlock>
+              Cancel order
+            </Button>
+          )}
+        </div>
       </div>
     </PortalShell>
   );
@@ -713,44 +737,235 @@ export function TransactionsList() {
   );
 }
 
+const EVENT_ICON = {
+  doc: 'i-clipboard-text',
+  card: 'i-wallet',
+  booking: 'i-calendar-check',
+  refund: 'i-arrow-counter-clockwise',
+} as const;
+const at = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+  new Date(iso).toLocaleString('en-GB', opts);
+
 export function TransactionDetail({ id }: { id: string }) {
   const t = transactions.find((x) => x.id === id)!;
   const k = C.transactions;
+  const [copied, setCopied] = useState('');
+  const [isStatusOpen, setIsStatusOpen] = useState(false);
+  const copy = (what: string, text: string) => {
+    void navigator.clipboard?.writeText(text);
+    setCopied(what);
+  };
+  const days = [...new Set(t.events.map((e) => e.at.slice(0, 10)))];
   return (
-    <PortalShell
-      title={t.description}
-      eyebrow={t.id}
-      back={{ label: k.title, href: '/account/transactions' }}
-      aside={<StatusBadge status={t.status} />}
-    >
+    <PortalShell title={t.description} back={{ label: k.title, href: '/account/transactions' }}>
       <section className="ds-card p-5 md:p-6">
-        <p className="ds-t-12 ds-c-3">Amount</p>
-        <p className="ds-num text-ink text-[40px] leading-[48px] tracking-[-0.02em]">
-          {money(t.amount)}
-        </p>
-        <div className="border-line-2 mt-5 border-t pt-5">
-          <Facts
-            items={[
-              { label: L.date, value: day(t.date) },
-              { label: k.method, value: t.method },
-              { label: L.reference, value: t.id },
-              {
-                label: k.related,
-                value: t.related ? (
-                  <Link href={t.related.href} className="ds-link ds-ink">
-                    {t.related.label}
-                  </Link>
-                ) : (
-                  'Coaching plan'
-                ),
-              },
-            ]}
-          />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <p className="ds-t-14 ds-c-2">
+            Transaction {t.id} ·{' '}
+            {at(t.date, {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </p>
+          <StatusBadge status={t.status} />
         </div>
-        <Button variant="secondary" size="md" className="mt-6" onClick={() => window.print()}>
-          <Icon name="i-clipboard-text" className="ds-ico" />
-          {k.receipt}
-        </Button>
+        <p className="ds-num text-ink mt-3 text-[40px] leading-[48px] tracking-[-0.02em]">
+          {money(Math.abs(t.amount))}
+        </p>
+        <p className="ds-t-14 text-ink bg-page mt-4 rounded-[12px] px-4 py-3">{t.summary}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button variant="secondary" size="md" onClick={() => copy('id', t.id)}>
+            <Icon name="i-clipboard-text" className="ds-ico" />
+            {copied === 'id' ? 'Copied' : 'Copy transaction number'}
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => copy('sum', `${t.id}: ${t.summary}`)}
+          >
+            <Icon name="i-clipboard-text" className="ds-ico" />
+            {copied === 'sum' ? 'Copied' : 'Copy summary'}
+          </Button>
+        </div>
+      </section>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <Panel title="What happened">
+          {days.map((d) => (
+            <div key={d} className="mt-2 first:mt-0">
+              <p className="ds-t-12 ds-c-3 mb-3 uppercase">
+                {at(`${d}T12:00`, { day: 'numeric', month: 'short', year: 'numeric' })}
+              </p>
+              <ol className="mb-4 flex flex-col">
+                {t.events
+                  .filter((e) => e.at.startsWith(d))
+                  .map((e, i, arr) => (
+                    <li key={e.label} className="relative flex gap-3 pb-5 last:pb-0">
+                      {i < arr.length - 1 && (
+                        <span
+                          aria-hidden="true"
+                          className="bg-line absolute top-9 bottom-1 left-[15px] w-px"
+                        />
+                      )}
+                      <span
+                        className={cn(
+                          'grid size-8 shrink-0 place-items-center rounded-full',
+                          e.kind === 'doc'
+                            ? 'bg-n-50 ds-c-2'
+                            : e.kind === 'booking'
+                              ? 'bg-b-25 text-b-700'
+                              : 'bg-g-50 text-g-700',
+                        )}
+                      >
+                        <Icon name={EVENT_ICON[e.kind]} className="ds-ico text-[16px]" />
+                      </span>
+                      <span className="min-w-0 pt-1">
+                        <span className="ds-t-14 ds-w-500 text-ink block">{e.label}</span>
+                        {e.sub && <span className="ds-t-12 ds-c-2 block">{e.sub}</span>}
+                        <span className="ds-t-12 ds-c-3 block">
+                          {at(e.at, {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                        {e.kind === 'doc' && /Invoice/.test(e.label) && (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            className="mt-2"
+                            onClick={() => window.print()}
+                          >
+                            Download invoice
+                          </Button>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+              </ol>
+            </div>
+          ))}
+        </Panel>
+
+        <div className="flex flex-col gap-6">
+          <section className="ds-card p-5 md:p-6">
+            <h2 className="ds-t-14 ds-w-500 text-ink">Payment summary</h2>
+            <div className="ds-t-14 mt-3 flex justify-between">
+              <span className="ds-c-2">Transaction total</span>
+              <span className="ds-num text-ink">{money(Math.abs(t.amount))}</span>
+            </div>
+            <div className="bg-page mt-3 rounded-[12px] p-3">
+              <p className="ds-t-12 ds-c-3">How you paid</p>
+              <ul className="mt-2 flex flex-col gap-2.5">
+                {t.breakdown.map((b) => (
+                  <li key={b.label} className="flex items-start justify-between gap-3">
+                    <span className="min-w-0">
+                      <span className="ds-t-14 text-ink block">{b.label}</span>
+                      {b.sub && <span className="ds-t-12 ds-c-3 block">{b.sub}</span>}
+                    </span>
+                    <span
+                      className={cn(
+                        'ds-t-14 ds-num shrink-0',
+                        b.tone === 'charge'
+                          ? 'text-warning'
+                          : b.tone === 'credit'
+                            ? 'text-g-700'
+                            : 'text-ink',
+                      )}
+                    >
+                      {b.tone === 'credit' ? '+' : ''}
+                      {money(b.amount)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="border-line-2 mt-4 flex items-center justify-between border-t pt-4">
+              <span className="ds-t-14 ds-w-500 text-ink">
+                {t.paidInTheEnd < 0 ? 'Returned to you' : 'You paid in the end'}
+              </span>
+              <span className="ds-t-title ds-num">{money(Math.abs(t.paidInTheEnd))}</span>
+            </div>
+          </section>
+
+          <Panel title="What you got">
+            <p className="ds-t-14 ds-w-500 text-ink">{t.got.title}</p>
+            <p className="ds-t-12 ds-c-2">{t.got.sub}</p>
+            {t.related && (
+              <Link href={t.related.href} className="ds-link ds-ink ds-t-14 mt-3 inline-block">
+                View {t.related.label}
+              </Link>
+            )}
+          </Panel>
+
+          <Panel title="Documents">
+            {t.invoice && (
+              <div className="border-line-2 flex items-center justify-between border-b pb-3">
+                <span className="ds-t-14 text-ink flex items-center gap-2">
+                  <Icon name="i-clipboard-text" className="ds-ico ds-c-3 text-[16px]" />
+                  Invoice {t.invoice}
+                </span>
+                <button
+                  type="button"
+                  className="ds-link ds-ink ds-t-14"
+                  onClick={() => window.print()}
+                >
+                  Download
+                </button>
+              </div>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button variant="secondary" size="sm" onClick={() => window.print()}>
+                Download statement
+              </Button>
+              <ButtonLink href="mailto:" variant="secondary" size="sm">
+                <Icon name="i-envelope-simple" className="ds-ico" />
+                Email me the receipt
+              </ButtonLink>
+              <Button variant="secondary" size="sm" onClick={() => window.print()}>
+                Print
+              </Button>
+            </div>
+          </Panel>
+
+          <Panel title="What you can do">
+            <Link href="/help" className="ds-link ds-ink ds-t-14 inline-flex items-center gap-1.5">
+              <Icon name="i-question" className="ds-ico text-[16px]" />
+              Visit the Help Centre <Icon name="arrow" className="ds-ico" />
+            </Link>
+          </Panel>
+        </div>
+      </div>
+
+      <section className="ds-card overflow-hidden">
+        <button
+          type="button"
+          aria-expanded={isStatusOpen}
+          aria-controls="tx-statuses"
+          onClick={() => setIsStatusOpen(!isStatusOpen)}
+          className="flex w-full items-center justify-between px-5 py-4 text-left md:px-6"
+        >
+          <span className="ds-t-16 ds-w-500 text-ink">What do these statuses mean?</span>
+          <Icon
+            name="i-caret-down"
+            className={cn('ds-ico ds-c-2 transition-transform', isStatusOpen && 'rotate-180')}
+          />
+        </button>
+        {isStatusOpen && (
+          <dl id="tx-statuses" className="grid gap-x-10 gap-y-4 px-5 pb-6 md:grid-cols-2 md:px-6">
+            {k.statuses.map(([term, def]) => (
+              <div key={term}>
+                <dt className="ds-t-14 ds-w-500 text-ink">{term}</dt>
+                <dd className="ds-t-14 ds-c-2 mt-0.5">{def}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </section>
     </PortalShell>
   );
