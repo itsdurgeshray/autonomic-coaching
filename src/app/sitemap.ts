@@ -12,6 +12,7 @@ const PATHS = [
   '/faq',
   '/contact',
   '/request-coaching',
+  '/request',
   '/privacy',
 ];
 
