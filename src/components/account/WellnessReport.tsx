@@ -275,7 +275,7 @@ export function WellnessReport() {
                           <tbody>
                             {s.items.map((it) => (
                               <tr key={it.item}>
-                                <td className="ds-c-2 !whitespace-normal">{it.item}</td>
+                                <td className="ds-w-500 text-ink !whitespace-normal">{it.item}</td>
                                 <td className="ds-c-2 border-line-2 border-l !whitespace-normal">
                                   {it.response}
                                 </td>
