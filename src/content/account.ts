@@ -105,14 +105,30 @@ export const profileCopy = {
 
 export const accountCopy = {
   greeting: 'Welcome back',
-  help: { label: 'Help', href: '/faq' },
+  help: { label: 'Help', href: '/help' },
   menu: { profile: 'Your profile', signOut: 'Sign out', openLabel: 'Open account menu' },
   loading: 'Loading your account',
   tiles: [
     { id: 'assessments', icon: 'acc-assessments', title: 'Assessments', href: '/assessment' },
-    { id: 'consultations', icon: 'acc-consultations', title: 'Consultations' },
-    { id: 'prescription', icon: 'acc-prescription', title: 'Prescriptions' },
-    { id: 'orders', icon: 'acc-orders', title: 'Orders' },
+    {
+      id: 'consultations',
+      icon: 'acc-consultations',
+      title: 'Consultations',
+      href: '/account/consultations',
+    },
+    {
+      id: 'prescription',
+      icon: 'acc-prescription',
+      title: 'Prescriptions',
+      href: '/account/prescriptions',
+    },
+    { id: 'orders', icon: 'acc-orders', title: 'Orders', href: '/account/orders' },
+    {
+      id: 'transactions',
+      icon: 'acc-transactions',
+      title: 'Transactions',
+      href: '/account/transactions',
+    },
   ] as { id: string; icon: string; title: string; href?: string }[],
   /** Areas that open once coaching starts */
   later: 'After your first call',
@@ -136,27 +152,36 @@ export const accountCopy = {
 
 /** Client area: first screen after login, from the Request Coaching doc. The calendar is the embedded booking widget, never the public link. */
 export const bookCopy = {
-  eyebrow: 'Free 30-minute call',
-  title: 'Let’s find a time to talk.',
+  eyebrow: 'Free 30-minute discovery call',
+  title: 'Book your discovery call',
   intro:
-    'You’ve taken the first step. Now book a free discovery call with Justin to explore how Autonomic Coaching could support your health and performance.',
-  callTitle: 'Your discovery call',
-  facts: ['A one-to-one conversation with Justin', '30 minutes', 'Online video call'],
-  discussTitle: 'What we’ll discuss',
-  discuss: [
-    'Your current health concerns and challenges.',
-    'Your health, wellbeing, and performance goals.',
-    'How Autonomic Coaching works and whether it’s the right fit for you.',
-  ],
-  confidential: 'Your details and answers are confidential and seen only by the coaching team.',
-  assessmentTitle: 'While you wait: your health assessment',
-  assessmentBody:
-    'The more Justin knows before your call, the more useful it will be. Complete it any time before then.',
-  assessmentCta: 'Start your health assessment',
-  signOff: 'The Autonomic Coaching Team',
-  calendarTitle: 'Book your call',
-  calendarPending: 'The booking calendar appears here once it is connected.',
-  tuesdays: 'Discovery calls run on Tuesdays. Times shown in your local time zone.',
-  noObligation: 'No obligation or commitment.',
-  back: 'Go to my account',
+    'A free 30-minute video call with Justin about your health, your goals and whether coaching is right for you.',
+  pick: {
+    title: 'Pick a date and time',
+    sub: 'Discovery calls run on Tuesdays. Times are in your local time zone.',
+    choose: 'Choose a Tuesday',
+    empty: 'Available times appear here once you choose a Tuesday.',
+  },
+  details: {
+    title: 'Confirm your details',
+    sub: 'We’ll use your account details for this booking.',
+    note: 'You can reschedule or cancel later from your account.',
+    confirm: 'Confirm and book',
+  },
+  tuesdays: 'Only Tuesdays are open for discovery calls.',
+  confirmed: {
+    title: 'Your call is booked',
+    intro: 'We’ve sent the details and a calendar invite to your email.',
+    email: 'The video link opens 10 minutes before your call. No obligation or commitment.',
+    manage: 'Manage booking',
+    change: 'Change time',
+  },
+  nudge: {
+    eyebrow: 'Before your call',
+    title: 'Complete your health assessment',
+    body: 'Justin reads it before your call, so your 30 minutes start where you are. It takes about 15 minutes and saves as you go.',
+    cta: 'Continue my assessment',
+    ctaFirst: 'Start my assessment',
+  },
+  back: 'My account',
 };

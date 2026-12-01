@@ -222,8 +222,8 @@ export function CompletePanel({ s, onFacts, onReview }: CompletePanelProps) {
         </div>
         <StageRow upto={9} />
         <div className="ctas">
-          <Link className="cta" href="/account">
-            Go to my account <LucideIcon name="right" />
+          <Link className="cta" href="/report">
+            See my wellness report <LucideIcon name="right" />
           </Link>
           <button type="button" className="save" onClick={onFacts}>
             See my discoveries

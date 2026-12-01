@@ -18,15 +18,16 @@ import {
 import { accountActions, useAccount } from '@/lib/account/store';
 import type { IntakeDetails, IntakeState } from '@/lib/account/types';
 
-type View = 'intro' | 'q' | 'details' | 'ready' | 'plans' | 'fit' | 'result';
-const STEP3: View[] = ['ready', 'plans', 'fit'];
+type View = 'intro' | 'q' | 'plans' | 'fit' | 'details' | 'result';
+/* Step 2: service options and pricing, then plan fit. Step 3 (details and log-in) comes after them. */
+const STEP3: View[] = ['plans', 'fit'];
 const NO = copy.notReadyAnswer;
 
 /** Where to reopen the form from what was saved. ?step=3 is the link in the finish-your-request nudge. */
 function startView(intake: IntakeState, wantsStep3: boolean): View {
   if (intake.status === 'qualified' || intake.status === 'not-ready') return 'result';
   if (intake.status === 'readiness' || (wantsStep3 && intake.details))
-    return STEP3[Math.min(intake.status === 'readiness' ? intake.step : 0, 2)];
+    return STEP3[Math.min(intake.status === 'readiness' ? intake.step : 0, 1)];
   if (intake.status === 'details') return 'details';
   if (intake.status === 'questions') return 'q';
   return 'intro';
@@ -123,7 +124,7 @@ function Flow() {
     const q = list[qIndex];
     if (!isAnswered(q, all)) return;
     if (qIndex < list.length - 1) go('q', { answers: all }, qIndex + 1);
-    else go('details', { answers: all });
+    else go('plans', { answers: all });
   }
 
   function saveDetails(details: IntakeDetails) {
@@ -134,7 +135,8 @@ function Flow() {
       provider: 'zoho',
       signedInAt: new Date().toISOString(),
     });
-    go('ready', { details });
+    /* Eligibility shows after log-in: "Not right now" on plan fit means not ready */
+    finish(answers, (answers[copy.step3.fit.id] ?? [])[0] !== NO);
   }
 
   function finish(all: Record<string, string[]>, isReady: boolean) {
@@ -163,10 +165,8 @@ function Flow() {
   function continueStep3(q: IntakeQuestion, all = answers) {
     const choice = (all[q.id] ?? [])[0];
     if (!choice) return;
-    if (choice === NO) return finish(all, false);
-    if (q.id === copy.step3.ready.id) return go('plans', { answers: all });
     if (q.id === copy.step3.length.id) return go('fit', { answers: all });
-    finish(all, true);
+    go('details', { answers: all });
   }
 
   function restart() {
@@ -325,49 +325,23 @@ function Flow() {
 
   if (view === 'details') {
     return (
-      <IntakeDetailsForm
-        initial={intake.details}
-        onBack={() => go('q', {}, questions.length - 1)}
-        onSubmit={saveDetails}
-      />
+      <IntakeDetailsForm initial={intake.details} onBack={() => go('fit')} onSubmit={saveDetails} />
     );
   }
 
   const s3 = copy.step3;
   const s3Label = s3.step;
 
-  if (view === 'ready') {
-    const q = s3.ready;
-    return frame({
-      label: s3Label,
-      progress: 2 / 3,
-      title: q.title,
-      canContinue: !!answers[q.id]?.length,
-      onBack: () => go('details'),
-      onNext: () => continueStep3(q),
-      help: s3.body,
-      intro: <Eyebrow className="mb-2">{s3.heading}</Eyebrow>,
-      children: (
-        <ChoiceList
-          question={q}
-          selected={answers[q.id] ?? []}
-          labelledBy="rc-title"
-          onChoose={(id, isPointer) => answerStep3(q, id, isPointer)}
-        />
-      ),
-    });
-  }
-
   if (view === 'plans') {
     const q = s3.length;
     const picked = answers[q.id] ?? [];
     return frame({
       label: s3Label,
-      progress: 2 / 3 + 1 / 9,
+      progress: 1 / 3 + 1 / 6,
       title: q.title,
       help: s3.how.summary,
       canContinue: !!picked.length,
-      onBack: () => go('ready'),
+      onBack: () => go('q', {}, questions.length - 1),
       onNext: () => continueStep3(q),
       intro: <Eyebrow className="mb-2">{s3.how.title}</Eyebrow>,
       children: (
@@ -409,18 +383,17 @@ function Flow() {
   const q = s3.fit;
   return frame({
     label: s3Label,
-    progress: 2 / 3 + 2 / 9,
+    progress: 1 / 3 + 2 / 6,
     title: q.title,
     canContinue: !!answers[q.id]?.length,
     onBack: () => go('plans'),
     onNext: () => continueStep3(q),
-    nextLabel: copy.nav.finish,
     children: (
       <ChoiceList
         question={q}
         selected={answers[q.id] ?? []}
         labelledBy="rc-title"
-        onChoose={(id) => pick(q, id)}
+        onChoose={(id, isPointer) => answerStep3(q, id, isPointer)}
       />
     ),
   });

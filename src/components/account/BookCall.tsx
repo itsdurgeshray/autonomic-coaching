@@ -1,151 +1,305 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { FlowShell } from '@/components/account/FlowShell';
-import { Heading } from '@/components/ui/Heading';
-import { Icon, type IconProps } from '@/components/ui/Icon';
-import { bookCopy as copy, journeySteps } from '@/content/account';
-import { useAccount } from '@/lib/account/store';
+import { PortalShell } from '@/components/account/PortalShell';
+import { StartAssessment } from '@/components/account/StartAssessment';
+import { Button, ButtonLink } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
+import { cn } from '@/lib/cn';
+import { bookCopy as copy } from '@/content/account';
+import { accountActions, hasAssessmentConsent, useAccount } from '@/lib/account/store';
 
-export type BookCallProps = { brand: string };
+const SLOTS = [
+  '09:00',
+  '09:30',
+  '10:00',
+  '10:30',
+  '11:00',
+  '11:30',
+  '14:00',
+  '14:30',
+  '15:00',
+  '15:30',
+  '16:00',
+  '16:30',
+];
+const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const iso = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-const FACT_ICONS: IconProps['name'][] = ['i-user', 'i-clock', 'i-video-camera'];
+/* Sample availability until the booking system is connected: a few slots on some Tuesdays are taken */
+const isTaken = (day: string, slot: string) =>
+  (Number(day.slice(-2)) + SLOTS.indexOf(slot)) % 5 === 0;
 
-/** The next four Tuesdays, for the calendar preview until the booking widget is connected */
-function nextTuesdays(count: number) {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + ((2 - d.getDay() + 7) % 7 || 7));
-  return Array.from({ length: count }, (_, i) => {
-    const t = new Date(d);
-    t.setDate(d.getDate() + i * 7);
-    return t;
-  });
-}
-
-/** Client area after login: book the Tuesday discovery call. One decision per screen, the rest stays quiet. */
-export function BookCall({ brand }: BookCallProps) {
-  const { intake } = useAccount();
+/**
+ * Book the discovery call: pick a Tuesday and a time, confirm the details, then the health
+ * assessment is offered as the next step. Calls run on Tuesdays only.
+ */
+export function BookCall() {
+  const { intake, profile, session } = useAccount();
   const router = useRouter();
   const isQualified = intake.status === 'qualified';
-  /* Rendered behind RequireSession, so the dates are worked out in the browser's own time zone */
-  const [days] = useState(() => nextTuesdays(4));
+  const [today] = useState(() => {
+    const t = new Date();
+    t.setHours(0, 0, 0, 0);
+    return t;
+  });
+  const [month, setMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+  const [day, setDay] = useState<string | null>(null);
+  const [slot, setSlot] = useState<string | null>(null);
+  const [isRebooking, setIsRebooking] = useState(false);
 
-  /* The calendar is gated behind qualification as well as login */
   useEffect(() => {
     if (!isQualified) router.replace('/request-coaching');
   }, [isQualified, router]);
   if (!isQualified) return null;
 
-  return (
-    <FlowShell
-      brand={brand}
-      steps={journeySteps}
-      currentId="call"
-      exit={{ label: copy.back, href: '/account' }}
-    >
-      <div className="mx-auto grid w-full max-w-[1040px] items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-x-12 lg:gap-y-0">
-        <section
-          aria-labelledby="book-title"
-          className="flex flex-col lg:col-start-1 lg:row-start-1 lg:pt-4"
-        >
-          <p className="ds-t-12 ds-c-3">{copy.eyebrow}</p>
-          <Heading as="h1" look="page" id="book-title" className="mt-1">
-            {copy.title}
-          </Heading>
-          <p className="ds-t-14 ds-c-2 mt-2 max-w-[44ch]">{copy.intro}</p>
-        </section>
+  const booked = intake.callAt && !isRebooking ? new Date(intake.callAt) : null;
+  const d = intake.details;
+  const name = profile?.fullName || `${d?.firstName ?? ''} ${d?.lastName ?? ''}`.trim();
 
-        <div className="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <section aria-labelledby="book-cal-title" className="ds-card ds-raised p-5 md:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <h2 id="book-cal-title" className="ds-t-title">
-                {copy.calendarTitle}
-              </h2>
-              <span className="ds-badge ds-pill">{copy.noObligation}</span>
+  if (booked) {
+    return (
+      <PortalShell
+        title={copy.confirmed.title}
+        intro={copy.confirmed.intro}
+        back={{ label: copy.back, href: '/account' }}
+      >
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <section className="ds-card p-5 md:p-6">
+            <div className="flex items-center gap-3">
+              <span className="bg-g-50 text-g-700 grid size-11 place-items-center rounded-full">
+                <Icon name="check" className="ds-ico text-[20px]" />
+              </span>
+              <div>
+                <p className="ds-t-12 ds-c-2">{copy.eyebrow}</p>
+                <p className="ds-t-title">
+                  {booked.toLocaleDateString('en-GB', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                  })}
+                </p>
+                <p className="ds-t-14 ds-c-2 ds-num">
+                  {booked.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} · 30
+                  minutes · video call
+                </p>
+              </div>
             </div>
-            <p className="ds-t-12 ds-c-2 mt-1">{copy.tuesdays}</p>
-
-            {/* Preview of the coming Tuesdays; the embedded booking widget replaces this block */}
-            <ul role="list" className="mt-5 grid grid-cols-4 gap-2" aria-describedby="book-pending">
-              {days.map((d) => (
-                <li
-                  key={d.toISOString()}
-                  className="border-line-2 bg-page flex flex-col items-center rounded-[12px] border py-3"
-                >
-                  <span className="ds-t-12 ds-c-3">
-                    {d.toLocaleDateString(undefined, { weekday: 'short' })}
-                  </span>
-                  <span className="ds-t-title ds-num text-ink">{d.getDate()}</span>
-                  <span className="ds-t-12 ds-c-3">
-                    {d.toLocaleDateString(undefined, { month: 'short' })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p
-              id="book-pending"
-              className="ds-t-12 ds-c-2 border-line-2 mt-4 flex items-center justify-center gap-1.5 rounded-[10px] border border-dashed px-3 py-3 text-center"
-            >
-              <Icon name="i-calendar-blank" className="ds-ico text-[16px]" />
-              {copy.calendarPending}
+            <p className="ds-t-12 ds-c-2 bg-page mt-5 rounded-[10px] px-3 py-2">
+              {copy.confirmed.email}
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <ButtonLink href="/account/consultations/c-1042" variant="secondary" size="md">
+                {copy.confirmed.manage}
+              </ButtonLink>
+              <Button variant="ghost" size="md" onClick={() => setIsRebooking(true)}>
+                {copy.confirmed.change}
+              </Button>
+            </div>
           </section>
-
-          <Link
-            href="/assessment"
-            className="ds-card group hover:bg-g-50 flex items-center gap-4 p-4 transition-colors md:px-5"
-          >
-            <span className="bg-g-50 text-g-700 grid size-10 shrink-0 place-items-center rounded-[10px] group-hover:bg-white">
-              <Icon name="i-list-checks" className="ds-ico text-[20px]" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="ds-t-14 ds-w-500 text-ink block">{copy.assessmentTitle}</span>
-              <span className="ds-t-12 ds-c-2 block">{copy.assessmentBody}</span>
-            </span>
-            <Icon name="arrow" className="ds-ico text-g-700 shrink-0" />
-            <span className="sr-only">{copy.assessmentCta}</span>
-          </Link>
+          <section className="ds-card ds-raised border-g-100 p-5 md:p-6">
+            <p className="ds-t-12 text-g-700">{copy.nudge.eyebrow}</p>
+            <h2 className="ds-t-title mt-1">{copy.nudge.title}</h2>
+            <p className="ds-t-14 ds-c-2 mt-1">{copy.nudge.body}</p>
+            <StartAssessment
+              label={hasAssessmentConsent(profile) ? copy.nudge.cta : copy.nudge.ctaFirst}
+              className="mt-5 flex flex-col items-start gap-2"
+            />
+          </section>
         </div>
+      </PortalShell>
+    );
+  }
 
-        <section
-          aria-label={copy.discussTitle}
-          className="flex flex-col lg:col-start-1 lg:row-start-2"
-        >
-          <ul role="list" aria-label={copy.callTitle} className="flex flex-wrap gap-2 lg:mt-5">
-            {copy.facts.map((f, i) => (
-              <li
-                key={f}
-                className="ds-t-12 text-ink border-line-2 bg-card flex items-center gap-1.5 rounded-full border px-3 py-1.5"
-              >
-                <Icon name={FACT_ICONS[i] ?? 'check'} className="ds-ico text-g-700 text-[14px]" />
-                {f}
-              </li>
-            ))}
-          </ul>
+  /* Calendar for the month: only future Tuesdays can be chosen */
+  const first = month.getDay();
+  const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const cells = [
+    ...Array(first).fill(null),
+    ...Array.from(
+      { length: count },
+      (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1),
+    ),
+  ];
+  const canPrev = month > new Date(today.getFullYear(), today.getMonth(), 1);
 
-          <h2 className="ds-t-14 ds-w-500 text-ink mt-8">{copy.discussTitle}</h2>
-          <ol className="mt-3 flex flex-col gap-2.5">
-            {copy.discuss.map((d, i) => (
-              <li key={d} className="ds-t-14 ds-c-2 flex items-start gap-3">
-                <span
-                  aria-hidden="true"
-                  className="ds-t-12 ds-num bg-g-50 text-g-700 grid size-6 shrink-0 place-items-center rounded-full"
-                >
-                  {i + 1}
-                </span>
-                <span className="pt-0.5">{d}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="ds-t-12 ds-c-3 mt-6 flex items-center gap-1.5">
-            <Icon name="i-lock-simple" className="ds-ico text-g-700 text-[14px]" />
-            {copy.confidential}
-          </p>
-        </section>
+  function confirm() {
+    if (!day || !slot) return;
+    const at = `${day}T${slot}`;
+    accountActions.saveIntake({ bookedAt: new Date().toISOString(), callAt: at });
+    setIsRebooking(false);
+    window.scrollTo(0, 0);
+  }
+
+  const step = (n: number, title: string, sub: string) => (
+    <div className="border-line-2 flex items-start gap-3 border-b px-5 py-4 md:px-6">
+      <span className="ds-t-12 ds-num bg-g-50 text-g-700 grid size-7 shrink-0 place-items-center rounded-full">
+        {n}
+      </span>
+      <div>
+        <h2 className="ds-t-16 ds-w-500 text-ink">{title}</h2>
+        <p className="ds-t-12 ds-c-2">{sub}</p>
       </div>
-    </FlowShell>
+    </div>
+  );
+
+  return (
+    <PortalShell
+      title={copy.title}
+      intro={copy.intro}
+      back={{ label: copy.back, href: '/account' }}
+    >
+      <section className="ds-card overflow-hidden">
+        {step(1, copy.pick.title, copy.pick.sub)}
+        <div className="grid gap-6 p-5 md:grid-cols-[300px_minmax(0,1fr)] md:p-6">
+          <div className="bg-page rounded-[16px] p-4">
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                className="ds-btn ds-btn-ghost ds-btn-icon ds-btn-sm"
+                disabled={!canPrev}
+                aria-label="Previous month"
+                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
+              >
+                <Icon name="i-caret-left" className="ds-ico" />
+              </button>
+              <p className="ds-t-14 ds-w-500 text-ink">
+                {month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+              </p>
+              <button
+                type="button"
+                className="ds-btn ds-btn-ghost ds-btn-icon ds-btn-sm"
+                aria-label="Next month"
+                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
+              >
+                <Icon name="i-caret-right" className="ds-ico" />
+              </button>
+            </div>
+            <div
+              className="mt-3 grid grid-cols-7 gap-1 text-center"
+              role="grid"
+              aria-label="Choose a Tuesday"
+            >
+              {WEEK.map((w) => (
+                <span
+                  key={w}
+                  className={cn('ds-t-12', w === 'Tue' ? 'text-g-700 ds-w-500' : 'ds-c-3')}
+                >
+                  {w}
+                </span>
+              ))}
+              {cells.map((c, i) => {
+                if (!c) return <span key={`e${i}`} />;
+                const key = iso(c);
+                const isOpen = c.getDay() === 2 && c > today;
+                const isSel = key === day;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    disabled={!isOpen}
+                    aria-pressed={isSel}
+                    aria-label={c.toLocaleDateString('en-GB', {
+                      weekday: 'long',
+                      day: 'numeric',
+                      month: 'long',
+                    })}
+                    onClick={() => {
+                      setDay(key);
+                      setSlot(null);
+                    }}
+                    className={cn(
+                      'ds-t-14 ds-num grid aspect-square place-items-center rounded-full transition-colors',
+                      isSel
+                        ? 'bg-g-700 text-white'
+                        : isOpen
+                          ? 'text-ink bg-g-50 hover:bg-g-100 ds-w-500'
+                          : 'ds-c-3 cursor-default opacity-50',
+                    )}
+                  >
+                    {c.getDate()}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="ds-t-12 ds-c-2 mt-3">{copy.tuesdays}</p>
+          </div>
+          <div>
+            <p className="ds-t-14 ds-w-500 text-ink">
+              {day
+                ? new Date(`${day}T00:00`).toLocaleDateString('en-GB', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                  })
+                : copy.pick.choose}
+            </p>
+            {day ? (
+              <div
+                className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"
+                role="radiogroup"
+                aria-label="Available times"
+              >
+                {SLOTS.map((s) => {
+                  const taken = isTaken(day, s);
+                  const isSel = s === slot;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSel}
+                      disabled={taken}
+                      onClick={() => setSlot(s)}
+                      className={cn(
+                        'ds-t-14 ds-num h-11 rounded-[10px] border transition-colors',
+                        isSel
+                          ? 'border-g-700 bg-g-700 text-white'
+                          : taken
+                            ? 'border-line-2 ds-c-3 bg-page cursor-not-allowed line-through'
+                            : 'border-line text-ink bg-card hover:border-g-600',
+                      )}
+                    >
+                      {s}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="ds-t-14 ds-c-2 border-line mt-3 grid h-[148px] place-items-center rounded-[12px] border border-dashed">
+                {copy.pick.empty}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="ds-card overflow-hidden">
+        {step(2, copy.details.title, copy.details.sub)}
+        <dl className="grid gap-4 p-5 sm:grid-cols-3 md:p-6">
+          {[
+            ['Full name', name],
+            ['Email', session?.email ?? d?.email ?? ''],
+            ['Phone', d?.phone || profile?.phone || 'Not added'],
+          ].map(([a, b]) => (
+            <div key={a} className="ds-field ds-compact">
+              <dt className="ds-t-12 ds-c-2">{a}</dt>
+              <dd className="ds-input bg-page flex items-center">{b}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="bg-page border-line-2 flex flex-col gap-3 border-t px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
+          <p className="ds-t-12 ds-c-2 flex items-center gap-1.5">
+            <Icon name="i-info" className="ds-ico text-[14px]" />
+            {copy.details.note}
+          </p>
+          <Button size="lg" disabled={!day || !slot} onClick={confirm} className="sm:min-w-[200px]">
+            {day && slot ? `${copy.details.confirm} · ${slot}` : copy.details.confirm}
+          </Button>
+        </div>
+      </section>
+    </PortalShell>
   );
 }

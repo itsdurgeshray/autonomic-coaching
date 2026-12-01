@@ -71,8 +71,8 @@ function pick(intake: IntakeState, a: AssessmentSummary | null): Step {
     eyebrow: 'Assessment complete',
     title: 'Your butterfly has emerged',
     body: 'Your answers are reviewed before your first call. We’ll be in touch to arrange it.',
-    cta: 'See my discoveries',
-    href: '/assessment',
+    cta: 'See my wellness report',
+    href: '/report',
     art: '/assessment/stages/s9.png',
   };
 }

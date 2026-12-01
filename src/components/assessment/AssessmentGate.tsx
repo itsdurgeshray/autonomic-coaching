@@ -18,8 +18,8 @@ export function AssessmentGate({ brand }: AssessmentGateProps) {
   const router = useRouter();
   const { intake, profile, isReady } = useAccount();
   const isQualified = intake.status === 'qualified';
-  /* The two consents are given on the welcome screen before the assessment opens */
-  const detour = isQualified && !hasAssessmentConsent(profile) ? '/welcome' : null;
+  /* The two consents are given after booking the discovery call before the assessment opens */
+  const detour = isQualified && !hasAssessmentConsent(profile) ? '/book' : null;
   useEffect(() => {
     if (isReady && detour) router.replace(detour);
   }, [isReady, detour, router]);

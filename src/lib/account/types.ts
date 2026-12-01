@@ -44,6 +44,8 @@ export type IntakeState = {
   completedAt?: string;
   /** Set when the discovery call is booked through the embedded calendar */
   bookedAt?: string;
+  /** Start of the booked discovery call */
+  callAt?: string;
 };
 
 export type AccountState = {
