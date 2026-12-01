@@ -20,6 +20,8 @@ export type PortalShellProps = {
   aside?: React.ReactNode;
   /** The five account areas under the title, with this one marked current */
   area?: string;
+  /** Small control beside the title, for example a copy button */
+  titleAddon?: React.ReactNode;
   /** First card overlaps the banner, as in the report and list designs */
   isOverlap?: boolean;
   children: React.ReactNode;
@@ -33,6 +35,7 @@ export function PortalShell({
   back,
   aside,
   area,
+  titleAddon,
   isOverlap,
   children,
 }: PortalShellProps) {
@@ -79,9 +82,12 @@ export function PortalShell({
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               {eyebrow && <div className="ds-t-12 ds-c-2 mb-1">{eyebrow}</div>}
-              <Heading as="h1" look="page" className="ds-w-500">
-                {title}
-              </Heading>
+              <div className="flex items-center gap-1">
+                <Heading as="h1" look="page" className="ds-w-500">
+                  {title}
+                </Heading>
+                {titleAddon}
+              </div>
               {intro && <p className="ds-t-14 ds-c-2 mt-1 max-w-[60ch]">{intro}</p>}
             </div>
             {aside && <div className="shrink-0">{aside}</div>}
