@@ -49,10 +49,25 @@ function Flow() {
   const { intake } = useAccount();
   const params = useSearchParams();
   const router = useRouter();
-  const [view, setView] = useState<View>(() => startView(intake, params.get('step') === '3'));
-  const [answers, setAnswers] = useState(intake.answers);
+  /* ?reason= comes from the first question answered on the landing page: start on question 2 */
+  const preset = params.get('reason');
+  const isPreset = !!preset && intake.status === 'not-started';
+  const [view, setView] = useState<View>(() =>
+    isPreset ? 'q' : startView(intake, params.get('step') === '3'),
+  );
+  const [answers, setAnswers] = useState(() =>
+    isPreset ? { ...intake.answers, reason: [preset] } : intake.answers,
+  );
   const [notes, setNotes] = useState(intake.notes);
-  const [index, setIndex] = useState(() => (intake.status === 'questions' ? intake.step : 0));
+  const [index, setIndex] = useState(() =>
+    isPreset
+      ? preset === 'optimise' || preset === 'other'
+        ? 0
+        : 1
+      : intake.status === 'questions'
+        ? intake.step
+        : 0,
+  );
   const headingRef = useRef<HTMLHeadingElement>(null);
   const advanceTimer = useRef(0);
 
