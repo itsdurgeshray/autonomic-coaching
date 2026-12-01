@@ -18,7 +18,7 @@ export function StartForm({ className }: StartFormProps) {
   return (
     <form
       className={cn(
-        'border-line-2 w-full max-w-[640px] rounded-[24px] border bg-white p-6 text-left shadow-[0_30px_60px_-30px_rgba(2,39,33,.28)] md:p-10',
+        'text-ink relative w-full max-w-[600px] rounded-[28px] bg-white p-6 text-left shadow-[0_2px_4px_rgba(2,10,29,.04),0_40px_80px_-32px_rgba(1,19,15,.45)] md:p-10',
         className,
       )}
       onSubmit={(e) => {
@@ -27,12 +27,12 @@ export function StartForm({ className }: StartFormProps) {
       }}
     >
       <p className="text-12 text-g-700 font-medium tracking-[1.2px] uppercase">{f.eyebrow}</p>
-      <h2 className="mt-2 !text-[28px] !leading-[36px] md:!text-[32px] md:!leading-[40px]">
+      <h2 className="mt-3 !text-[24px] !leading-[32px] !font-normal md:!text-[28px] md:!leading-[36px]">
         {f.title}
       </h2>
       <p className="text-14 text-ink-2 mt-2">{f.step}</p>
-      <fieldset className="mt-6">
-        <legend className="text-16 text-ink font-medium">{f.question}</legend>
+      <fieldset className="m-0 mt-6 min-w-0 border-0 p-0">
+        <legend className="text-16 text-ink p-0 font-medium">{f.question}</legend>
         <p className="text-14 text-ink-3">{f.help}</p>
         <div className="mt-3 grid gap-2">
           {f.options.map((o) => {
@@ -41,10 +41,10 @@ export function StartForm({ className }: StartFormProps) {
               <label
                 key={o.id}
                 className={cn(
-                  'flex min-h-[52px] cursor-pointer items-center gap-3 rounded-[12px] border px-4 py-3 transition-colors',
+                  'flex min-h-[52px] cursor-pointer items-center gap-3 rounded-[14px] px-4 py-3 transition-[background-color,box-shadow] duration-200',
                   isOn
-                    ? 'border-g-600 bg-g-50 shadow-[inset_0_0_0_1px_var(--g-600)]'
-                    : 'border-line hover:border-n-300',
+                    ? 'bg-g-50 shadow-[inset_0_0_0_1.5px_var(--g-600)]'
+                    : 'bg-page hover:bg-mist',
                 )}
               >
                 <input
@@ -63,7 +63,7 @@ export function StartForm({ className }: StartFormProps) {
       </fieldset>
       <button
         type="submit"
-        className="btn btn-primary mt-6 w-full justify-center sm:w-auto"
+        className="btn btn-primary mt-6 w-full justify-center !rounded-full sm:w-auto"
         disabled={!pick}
       >
         {f.cta} <Icon name="arrow" />

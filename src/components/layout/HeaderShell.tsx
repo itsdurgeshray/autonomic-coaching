@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 /* Pages whose hero is dark: the transparent header switches to light text until it scrolls */
-const DARK_HERO_PATHS = ['/', '/about'];
+const DARK_HERO_PATHS = ['/', '/about', '/request'];
 
 export type HeaderShellProps = { children: React.ReactNode };
 
