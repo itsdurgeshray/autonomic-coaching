@@ -101,8 +101,8 @@ export function QuestionScreen({
             ))}
           </span>
           {isQuick
-            ? `Quick round · Answer all ${q.units} for ${QUICK_ROUND_BONUS} bonus leaves`
-            : 'Building Personalised Health Profile'}
+            ? `${q.part ?? 'Quick round'} · Answer all ${q.units} for ${QUICK_ROUND_BONUS} bonus leaves`
+            : (q.part ?? 'Building Personalised Health Profile')}
         </p>
         <div className="qrow">
           <button

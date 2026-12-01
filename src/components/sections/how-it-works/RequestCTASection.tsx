@@ -12,7 +12,7 @@ export function RequestCTASection() {
           Coaching is private and by application. Each application is reviewed before a call is
           booked.
         </p>{' '}
-        <SiteButton href="#request" variant="pill">
+        <SiteButton href="/request-coaching" variant="pill">
           Request Coaching <Icon name="arrow" />
         </SiteButton>{' '}
       </div>{' '}

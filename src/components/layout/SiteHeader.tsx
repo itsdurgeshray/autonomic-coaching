@@ -22,8 +22,8 @@ export function SiteHeader({ items, mobileItems, ctaLabel, brand }: SiteHeaderPr
           <Image
             src="/images/autonomic-coaching-mark.png"
             alt=""
-            width={104}
-            height={97}
+            width={170}
+            height={240}
             priority
           />
           {brand}
@@ -35,9 +35,9 @@ export function SiteHeader({ items, mobileItems, ctaLabel, brand }: SiteHeaderPr
             </NavLink>
           ))}
         </nav>
-        <a href="#request" className="btn btn-primary btn-sm">
+        <Link href="/request-coaching" className="btn btn-primary btn-sm">
           {ctaLabel} <Icon name="arrow" />
-        </a>
+        </Link>
         <MobileNav items={mobileItems} ctaLabel={ctaLabel} />
       </div>
     </HeaderShell>

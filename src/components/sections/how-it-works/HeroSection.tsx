@@ -20,7 +20,7 @@ export function HeroSection() {
           </p>{' '}
           <div className="ctas">
             {' '}
-            <SiteButton href="#request" variant="primary">
+            <SiteButton href="/request-coaching" variant="primary">
               Request Coaching <Icon name="arrow" />
             </SiteButton>{' '}
           </div>{' '}

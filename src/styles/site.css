@@ -21,23 +21,23 @@
   --g-100: #c6f5e2;
   --g-50: #edfcf7;
 
-  --b-800: #1b294b;
-  --b-700: #163f9d;
-  --b-600: #1d55d6;
-  --b-300: #8098d1;
-  --b-150: #bfd2fe;
-  --b-100: #eaeff9;
-  --b-25: #eff4ff;
+  --b-800: #2a1745;
+  --b-700: #45246c;
+  --b-600: #6236a0;
+  --b-300: #a58bc9;
+  --b-150: #dccdf0;
+  --b-100: #efe9f7;
+  --b-25: #f6f2fb;
   --aw-950: #020a1d;
-  --aw-700: #243763;
-  --aw-600: #2c4278;
+  --aw-700: #351c55;
+  --aw-600: #4a2d73;
 
   --cta: linear-gradient(180deg, rgba(143, 239, 202, 0.28) 0%, rgba(2, 39, 33, 0.28) 100%), #0e7a52;
   --cta-border: #0a5c3e;
   --cta-blue:
-    linear-gradient(180deg, rgba(151, 170, 217, 0.24) 0%, rgba(44, 66, 120, 0.24) 100%), #2c4278;
+    linear-gradient(180deg, rgba(186, 160, 222, 0.24) 0%, rgba(69, 36, 108, 0.24) 100%), #4a2d73;
   --forest: linear-gradient(180deg, #01130f 0%, #05302a 60%, #0b3d33 100%);
-  --aw-grad: linear-gradient(180deg, #020a1d 0%, #1b294b 62%, #2c4278 100%);
+  --aw-grad: linear-gradient(180deg, #020a1d 0%, #2a1745 62%, #4a2d73 100%);
 
   --shadow-sm: 0 1px 2px rgba(2, 10, 29, 0.06);
   --shadow-md: 0 1px 2px rgba(2, 10, 29, 0.04), 0 24px 48px -32px rgba(2, 10, 29, 0.22);

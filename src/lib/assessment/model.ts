@@ -1,6 +1,7 @@
 /* Health assessment model: question index, progress maths and the saved state. Ported from the questionnaire build. */
 import { FREQ, QUESTIONS, SECTIONS, type AssessmentQuestion } from '@/content/assessment';
 import { FACTS, type FactHelpers } from '@/content/assessmentFacts';
+import type { PauseId } from '@/content/medicalHistory';
 
 /** single and freq: option index · multi: option indexes · quick: row index to option index · text: free text */
 export type AnswerValue = number | number[] | Record<number, number> | string;
@@ -40,8 +41,30 @@ export const SEC = SECTIONS.map((s, si) => {
     start: qs[0].index,
     end: qs[qs.length - 1].index,
     units: qs.reduce((a, q) => a + q.units, 0),
+    parts: partsOf(qs),
   };
 });
+
+/** Questionnaire sections inside a chapter, as fractions of the chapter's track */
+function partsOf(qs: Q[]) {
+  const total = qs.reduce((a, q) => a + q.units, 0);
+  const parts: { name: string; from: number; start: number }[] = [];
+  let acc = 0;
+  for (const q of qs) {
+    const name = q.part ?? '';
+    if (!parts.length || parts[parts.length - 1].name !== name)
+      parts.push({ name, from: acc / total, start: q.index });
+    acc += q.units;
+  }
+  return parts;
+}
+
+/** How many questionnaire sections there are in all (19 in the Nutritional Assessment) */
+export const PART_COUNT = SEC.reduce((a, s) => a + s.parts.length, 0);
+
+/** Which questionnaire section of its chapter a question belongs to */
+export const partIndex = (q: Q) =>
+  SEC[q.sectionIndex].parts.findLastIndex((p) => p.start <= q.index);
 
 export const LEAF_PER_ANSWER = 1;
 export const QUICK_ROUND_BONUS = 2;
@@ -58,12 +81,15 @@ export type AssessmentState = {
   leaves: number;
   got: Record<string, 1>;
   facts: FactRecord[];
-  screen: 'intro' | 'q' | 'saved' | 'complete';
+  screen: 'intro' | 'q' | 'saved' | 'complete' | 'paused';
+  /** Safety answer that stopped the assessment, and the question it was given on */
+  paused: { reason: PauseId; at: number } | null;
   pending: number | null;
   coached: boolean;
 };
 
-export const STORAGE_KEY = 'ac-assessment';
+/* New key for the Nutritional Assessment, so progress saved against the earlier questions starts fresh */
+export const STORAGE_KEY = 'ac-naq';
 
 export const blankState = (): AssessmentState => ({
   answers: {},
@@ -74,6 +100,7 @@ export const blankState = (): AssessmentState => ({
   got: {},
   facts: [],
   screen: 'intro',
+  paused: null,
   pending: null,
   coached: false,
 });
@@ -86,8 +113,9 @@ export function loadState(): AssessmentState {
     const s = {
       ...blankState(),
       ...(JSON.parse(raw) as AssessmentState),
-      screen: 'intro' as const,
     };
+    /* A safety pause stays until the answer is changed; otherwise every visit opens on the welcome panel */
+    s.screen = s.paused ? 'paused' : 'intro';
     if (s.pending != null) {
       if (s.pending < SEC.length - 1) {
         s.idx = SEC[s.pending].end + 1;

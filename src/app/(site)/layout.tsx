@@ -1,6 +1,6 @@
+import { RootDocument, rootMetadata, rootViewport } from '@/components/layout/RootDocument';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { RequestCoachingDialog } from '@/components/patterns/RequestCoachingDialog';
 import {
   footerNav,
   footerNote,
@@ -13,9 +13,12 @@ import {
 import { site } from '@/lib/site';
 import '@/styles/site.css';
 
+export const metadata = rootMetadata;
+export const viewport = rootViewport;
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <RootDocument>
       <a href="#main" className="skip">
         Skip to main content
       </a>
@@ -34,7 +37,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         notes={[footerNote]}
         pageNotes={pageNotes}
       />
-      <RequestCoachingDialog brand={site.name} />
-    </>
+    </RootDocument>
   );
 }

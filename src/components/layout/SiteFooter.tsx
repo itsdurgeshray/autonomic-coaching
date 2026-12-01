@@ -21,13 +21,13 @@ export function SiteFooter({ brand, ctaLabel, links, socials, notes, pageNotes }
         <div className="foot-top">
           <div>
             <Link href="/" className="brand">
-              <Image src="/images/autonomic-coaching-mark.png" alt="" width={104} height={97} />
+              <Image src="/images/autonomic-coaching-mark.png" alt="" width={170} height={240} />
               {brand}
             </Link>
             <div>
-              <a href="#request" className="btn btn-primary">
+              <Link href="/request-coaching" className="btn btn-primary">
                 {ctaLabel} <Icon name="arrow" />
-              </a>
+              </Link>
             </div>
           </div>
           <nav className="foot-col foot-links" aria-label="Footer">

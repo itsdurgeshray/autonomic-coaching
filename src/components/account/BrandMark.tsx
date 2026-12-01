@@ -16,8 +16,8 @@ export function BrandMark({ name, className }: BrandMarkProps) {
       <Image
         src="/images/autonomic-coaching-mark.png"
         alt=""
-        width={104}
-        height={97}
+        width={170}
+        height={240}
         className="h-9 w-auto"
       />
       {name}

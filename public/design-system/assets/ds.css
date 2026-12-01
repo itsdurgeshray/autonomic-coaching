@@ -10,8 +10,8 @@
   --g-950: #01130f; --g-900: #022721; --g-800: #06352c; --g-700: #0e7a52; --g-600: #169d69;
   --g-300: #4fd1a0; --g-200: #8fefca; --g-100: #c6f5e2; --g-50: #edfcf7;
   /* Brand blue (secondary, Autonomic Wellness) */
-  --b-950: #020a1d; --b-800: #1b294b; --b-700: #163f9d; --b-600: #1d55d6; --b-500: #2c4278;
-  --b-300: #8098d1; --b-150: #bfd2fe; --b-100: #eaeff9; --b-25: #eff4ff;
+  --b-950: #020a1d; --b-800: #2a1745; --b-700: #45246c; --b-600: #6236a0; --b-500: #4a2d73;
+  --b-300: #a58bc9; --b-150: #dccdf0; --b-100: #efe9f7; --b-25: #f6f2fb;
   /* Neutrals */
   --n-0: #ffffff; --n-25: #fafaf8; --n-50: #f1f3f2; --n-100: #e6e9e8; --n-200: #d2d7d6;
   --n-300: #b3b9bf; --n-400: #7d8494; --n-600: #4f596d; --n-900: #020a1d;
@@ -19,7 +19,7 @@
   --teal-600: #0e9aa7; --teal-50: #e8f8f9;
   /* Semantic */
   --success: #0e7a52; --success-bg: #edfcf7; --success-line: #c6f5e2;
-  --info: #1d55d6; --info-bg: #eff4ff; --info-line: #bfd2fe;
+  --info: #6236a0; --info-bg: #f6f2fb; --info-line: #dccdf0;
   --warning: #c2410c; --warning-bg: #fff3ec; --warning-line: #fed2bc;
   --danger: #c42b2b; --danger-bg: #fdf0f0; --danger-line: #f6c9c9;
 
@@ -31,9 +31,9 @@
 
   --cta: linear-gradient(180deg, rgba(143, 239, 202, .28) 0%, rgba(2, 39, 33, .28) 100%), #0e7a52;
   --cta-border: #0a5c3e;
-  --cta-blue: linear-gradient(180deg, rgba(151, 170, 217, .24) 0%, rgba(44, 66, 120, .24) 100%), #2c4278;
+  --cta-blue: linear-gradient(180deg, rgba(186, 160, 222, .24) 0%, rgba(69, 36, 108, .24) 100%), #4a2d73;
   --forest: linear-gradient(180deg, #01130f 0%, #05302a 60%, #0b3d33 100%);
-  --aw-grad: linear-gradient(180deg, #020a1d 0%, #1b294b 62%, #2c4278 100%);
+  --aw-grad: linear-gradient(180deg, #020a1d 0%, #2a1745 62%, #4a2d73 100%);
 
   /* Type */
   --font: aeonik, "Helvetica Neue", Arial, sans-serif;
@@ -117,7 +117,7 @@ em, i, cite { font-style: normal; }
 .btn-tertiary:hover { background: var(--g-100); }
 .btn-ghost { color: var(--ink-2); }
 .btn-ghost:hover { background: var(--n-50); color: var(--ink); }
-.btn-blue { background: var(--cta-blue); border: 2px solid #243763; color: #fff; box-shadow: var(--e-1); }
+.btn-blue { background: var(--cta-blue); border: 2px solid #351c55; color: #fff; box-shadow: var(--e-1); }
 .btn-danger { background: var(--danger); color: #fff; }
 .btn-danger:hover { background: #a82222; }
 .btn-danger-soft { background: var(--danger-bg); color: var(--danger); }

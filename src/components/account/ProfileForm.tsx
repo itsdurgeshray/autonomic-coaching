@@ -48,7 +48,7 @@ export function ProfileForm({ copy }: ProfileFormProps) {
       return;
     }
     accountActions.saveProfile({ ...form, fullName: form.fullName.trim() });
-    router.push('/onboarding/fit-check');
+    router.push('/account');
   }
 
   return (

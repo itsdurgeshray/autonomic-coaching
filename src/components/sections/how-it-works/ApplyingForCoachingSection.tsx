@@ -20,7 +20,7 @@ export function ApplyingForCoachingSection() {
               Coaching is by application so we can confirm it’s right for you before you commit
               money or time.
             </p>{' '}
-            <SiteButton href="#request" variant="primary">
+            <SiteButton href="/request-coaching" variant="primary">
               Request Coaching <Icon name="arrow" />
             </SiteButton>{' '}
           </div>{' '}

@@ -85,7 +85,7 @@ export function IsThisForYouSection() {
               </div>{' '}
               <div className="fit-foot">
                 {' '}
-                <SiteButton href="#request" variant="primary">
+                <SiteButton href="/request-coaching" variant="primary">
                   Request Coaching <Icon name="arrow" />
                 </SiteButton>{' '}
               </div>{' '}

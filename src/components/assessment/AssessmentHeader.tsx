@@ -11,12 +11,14 @@ import {
 } from '@/content/assessment';
 import { LEAF_SVG, leafWord } from '@/lib/assessment/fx';
 import {
+  PART_COUNT,
   Qs,
   SEC,
   TOTAL,
   isSectionDone,
   level,
   minutesLeft,
+  partIndex,
   percent,
   sectionUnits,
   type AssessmentState,
@@ -54,7 +56,7 @@ export function AssessmentHeader({ s, shownLeaves, onMenu, onTour }: AssessmentH
     ) : isFinal ? (
       `All ${TOTAL} questions answered`
     ) : (
-      `${TOTAL} questions · ${SEC.length} sections`
+      `${TOTAL} questions · ${PART_COUNT} sections`
     );
   const cap =
     s.screen === 'q' ? `~${minutesLeft(s)} left · ${percent(s)}%` : `${percent(s)}% completed`;
@@ -65,8 +67,10 @@ export function AssessmentHeader({ s, shownLeaves, onMenu, onTour }: AssessmentH
         <div className="hrow">
           <div className="ttl">
             <h1>
-              <span className="full">{ASSESSMENT_TITLE}</span>
-              <span className="short">{ASSESSMENT_SHORT_TITLE}</span>
+              <span className="full">{si === 0 && !isFinal ? SEC[0].name : ASSESSMENT_TITLE}</span>
+              <span className="short">
+                {si === 0 && !isFinal ? SEC[0].name : ASSESSMENT_SHORT_TITLE}
+              </span>
             </h1>
             <p>{label}</p>
           </div>
@@ -124,6 +128,10 @@ export function AssessmentHeader({ s, shownLeaves, onMenu, onTour }: AssessmentH
               <div key={sec.id} className={`sg ${isDone ? 'done' : ''} ${isCur ? 'cur' : ''}`}>
                 <span className="tr">
                   <i style={{ width: `${w}%` }} />
+                  {/* Notches mark the questionnaire sections inside a chapter */}
+                  {sec.parts.slice(1).map((p) => (
+                    <b key={p.name} className="pt" style={{ left: `${p.from * 100}%` }} />
+                  ))}
                   {isCur ? (
                     <span
                       className="cr ride"
@@ -153,7 +161,15 @@ export function AssessmentHeader({ s, shownLeaves, onMenu, onTour }: AssessmentH
                     </span>
                   )}
                 </span>
-                <span className="nm">{SHORT_NAMES[sec.id]}</span>
+                <span className="nm">
+                  {SHORT_NAMES[sec.id]}
+                  {isCur && sec.parts.length > 1 && (
+                    <span className="nm-p">
+                      {' '}
+                      {partIndex(q) + 1}/{sec.parts.length}
+                    </span>
+                  )}
+                </span>
               </div>
             );
           })}
