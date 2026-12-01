@@ -162,7 +162,7 @@ export function ConsultationDetail({ id }: { id: string }) {
               <p className="ds-t-14 ds-c-2">{c.summary}</p>
               {c.nextSteps && (
                 <>
-                  <h3 className="ds-t-14 ds-w-500 text-ink mt-5">{k.nextSteps}</h3>
+                  <h3 className="ds-t-16 ds-w-500 text-ink mt-5">{k.nextSteps}</h3>
                   <ol className="mt-2 flex flex-col gap-2">
                     {c.nextSteps.map((n, i) => (
                       <li key={n} className="ds-t-14 text-ink flex gap-2">
@@ -191,7 +191,7 @@ export function ConsultationDetail({ id }: { id: string }) {
         </div>
         <div className="flex flex-col gap-6">
           <section className="ds-card ds-raised p-5 md:p-6">
-            <h2 className="ds-t-14 ds-w-500 text-ink">Manage your booking</h2>
+            <h2 className="ds-t-16 ds-w-500 text-ink">Manage your booking</h2>
             {isUpcoming ? (
               <div className="mt-4 flex flex-col gap-2">
                 <Button size="lg" isBlock disabled>
@@ -447,7 +447,7 @@ export function OrderTreatment({ id }: { id: string }) {
           </section>
         </div>
         <aside className="ds-card ds-raised flex flex-col gap-4 p-5 md:p-6 lg:sticky lg:top-6">
-          <h2 className="ds-t-14 ds-w-500 text-ink">Order summary</h2>
+          <h2 className="ds-t-16 ds-w-500 text-ink">Order summary</h2>
           <dl className="ds-t-14 flex flex-col gap-2">
             {[
               ['Subtotal', money(sub)],
@@ -455,7 +455,7 @@ export function OrderTreatment({ id }: { id: string }) {
             ].map(([a, b]) => (
               <div key={a} className="flex justify-between">
                 <dt className="ds-c-2">{a}</dt>
-                <dd className="ds-num text-ink">{b}</dd>
+                <dd className="ds-num ds-w-500 text-ink">{b}</dd>
               </div>
             ))}
             <div className="border-line-2 flex justify-between border-t pt-3">
@@ -600,7 +600,7 @@ export function OrderDetail({ id }: { id: string }) {
       </section>
 
       <section className="ds-card p-5 md:p-6" aria-label="Order journey">
-        <h2 className="ds-t-14 ds-w-500 text-ink">Order journey</h2>
+        <h2 className="ds-t-16 ds-w-500 text-ink">Order journey</h2>
         <ol className="mt-5 grid gap-0 md:auto-cols-fr md:grid-flow-col">
           {steps.map((s, i) => {
             const isLast = i === steps.length - 1;
@@ -725,7 +725,7 @@ export function TransactionsList() {
             t.amount < 0 ? 'Refund' : /Coaching/.test(t.description) ? 'Coaching plan' : 'Order',
             day(t.date),
             <StatusBadge key="s" status={t.status} />,
-            <span key="a" className={t.amount < 0 ? 'text-g-700' : 'text-ink'}>
+            <span key="a" className={cn('ds-w-500', t.amount < 0 ? 'text-g-700' : 'text-ink')}>
               {money(t.amount)}
             </span>,
           ])}
@@ -772,7 +772,7 @@ export function TransactionDetail({ id }: { id: string }) {
           </p>
           <StatusBadge status={t.status} />
         </div>
-        <p className="ds-num text-ink mt-3 text-[40px] leading-[48px] tracking-[-0.02em]">
+        <p className="ds-num ds-w-500 text-ink mt-3 text-[40px] leading-[48px] tracking-[-0.02em]">
           {money(Math.abs(t.amount))}
         </p>
         <p className="ds-t-14 text-ink bg-page mt-4 rounded-[12px] px-4 py-3">{t.summary}</p>
@@ -854,10 +854,10 @@ export function TransactionDetail({ id }: { id: string }) {
 
         <div className="flex flex-col gap-6">
           <section className="ds-card p-5 md:p-6">
-            <h2 className="ds-t-14 ds-w-500 text-ink">Payment summary</h2>
+            <h2 className="ds-t-16 ds-w-500 text-ink">Payment summary</h2>
             <div className="ds-t-14 mt-3 flex justify-between">
               <span className="ds-c-2">Transaction total</span>
-              <span className="ds-num text-ink">{money(Math.abs(t.amount))}</span>
+              <span className="ds-num ds-w-500 text-ink">{money(Math.abs(t.amount))}</span>
             </div>
             <div className="bg-page mt-3 rounded-[12px] p-3">
               <p className="ds-t-12 ds-c-3">How you paid</p>
@@ -870,7 +870,7 @@ export function TransactionDetail({ id }: { id: string }) {
                     </span>
                     <span
                       className={cn(
-                        'ds-t-14 ds-num shrink-0',
+                        'ds-t-14 ds-num ds-w-500 shrink-0',
                         b.tone === 'charge'
                           ? 'text-warning'
                           : b.tone === 'credit'
@@ -889,7 +889,7 @@ export function TransactionDetail({ id }: { id: string }) {
               <span className="ds-t-14 ds-w-500 text-ink">
                 {t.paidInTheEnd < 0 ? 'Returned to you' : 'You paid in the end'}
               </span>
-              <span className="ds-t-title ds-num">{money(Math.abs(t.paidInTheEnd))}</span>
+              <span className="ds-t-title ds-num text-ink">{money(Math.abs(t.paidInTheEnd))}</span>
             </div>
           </section>
 
@@ -1071,7 +1071,7 @@ function ContactCard() {
   return (
     <section className="ds-card bg-g-50 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
       <div>
-        <h2 className="ds-t-14 ds-w-500 text-ink">{k.contactTitle}</h2>
+        <h2 className="ds-t-16 ds-w-500 text-ink">{k.contactTitle}</h2>
         <p className="ds-t-12 ds-c-2 mt-0.5">{k.contactBody}</p>
       </div>
       <ButtonLink href="/contact" variant="secondary" size="md" className="shrink-0">

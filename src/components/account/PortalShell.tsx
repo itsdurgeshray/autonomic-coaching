@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AccountMenu } from '@/components/account/AccountMenu';
+import { AreaTiles, BANNER_GRAIN } from '@/components/account/AreaTiles';
 import { BrandMark } from '@/components/account/BrandMark';
 import { Heading } from '@/components/ui/Heading';
-import { Icon, type IconProps } from '@/components/ui/Icon';
+import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/cn';
 import { accountCopy } from '@/content/account';
 import { accountActions, useAccount } from '@/lib/account/store';
@@ -45,7 +46,12 @@ export function PortalShell({
 
   return (
     <div className="min-h-svh">
-      <div className="bg-[linear-gradient(180deg,#dcefe5_0%,#e7f3ed_100%)]">
+      <div className="relative isolate bg-[linear-gradient(180deg,#dcefe5_0%,#e7f3ed_100%)]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 opacity-30 mix-blend-multiply"
+          style={{ backgroundImage: BANNER_GRAIN }}
+        />
         <header className="mx-auto flex max-w-[1312px] items-center justify-between gap-4 px-4 py-3 md:px-8 md:py-4">
           <BrandMark name={site.name} />
           <div className="flex items-center gap-1 md:gap-3">
@@ -92,7 +98,7 @@ export function PortalShell({
             </div>
             {aside && <div className="shrink-0">{aside}</div>}
           </div>
-          {area && <AreaNav current={area} />}
+          {area && <AreaTiles current={area} className="mt-6" />}
         </div>
       </div>
       <main
@@ -105,38 +111,5 @@ export function PortalShell({
         {children}
       </main>
     </div>
-  );
-}
-
-/** The account areas as cards in the banner; the current one is marked */
-function AreaNav({ current }: { current: string }) {
-  return (
-    <nav aria-label="Account areas" className="-mx-4 mt-6 overflow-x-auto px-4 md:mx-0 md:px-0">
-      <ul role="list" className="grid min-w-[640px] grid-cols-5 gap-3 md:gap-4">
-        {accountCopy.tiles.map((t) => {
-          const isCur = t.id === current;
-          return (
-            <li key={t.id}>
-              <Link
-                href={t.href ?? '/account'}
-                aria-current={isCur ? 'page' : undefined}
-                className={cn(
-                  'flex h-[96px] flex-col justify-between rounded-[16px] border p-4 transition-colors',
-                  isCur
-                    ? 'border-g-600 bg-white shadow-[inset_0_0_0_1px_var(--g-600)]'
-                    : 'border-white/60 bg-white/65 hover:bg-white/90',
-                )}
-              >
-                <Icon
-                  name={t.icon as IconProps['name']}
-                  className="ds-ico text-g-600 text-[28px]"
-                />
-                <span className="ds-t-14 ds-w-500 text-ink">{t.title}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
   );
 }
