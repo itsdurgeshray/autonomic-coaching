@@ -36,7 +36,14 @@ export function IntakeResult({ onRestart }: IntakeResultProps) {
           {p}
         </p>
       ))}
-      <ButtonLink href={c.href} size="xl" isBlock className="mt-8 sm:w-auto sm:min-w-[280px]">
+      <ButtonLink
+        href={c.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        size="xl"
+        isBlock
+        className="mt-8 sm:w-auto sm:min-w-[280px]"
+      >
         {c.cta} <Icon name="arrow" className="ds-ico" />
       </ButtonLink>
 

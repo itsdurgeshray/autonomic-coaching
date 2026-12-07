@@ -152,36 +152,38 @@ export const accountCopy = {
 
 /** Client area: first screen after login, from the Request Coaching doc. The calendar is the embedded booking widget, never the public link. */
 export const bookCopy = {
-  eyebrow: 'Free 30-minute discovery call',
-  title: 'Book your discovery call',
+  eyebrow: 'Free 30-minute call',
+  title: 'Let’s find a time to talk.',
   intro:
-    'A free 30-minute video call with Justin about your health, your goals and whether coaching is right for you.',
+    'You’ve taken the first step. Now book a free discovery call with Justin to explore how Autonomic Coaching could support your health and performance.',
   pick: {
     title: 'Pick a date and time',
-    sub: 'Discovery calls run on Tuesdays. Times are in your local time zone.',
+    sub: 'Discovery calls run on Tuesdays. Times shown in your local time zone.',
     choose: 'Choose a Tuesday',
     empty: 'Available times appear here once you choose a Tuesday.',
   },
   details: {
     title: 'Confirm your details',
     sub: 'We’ll use your account details for this booking.',
-    note: 'You can reschedule or cancel later from your account.',
+    note: 'No obligation or commitment. Your details and answers are seen only by the coaching team.',
     confirm: 'Confirm and book',
   },
   tuesdays: 'Only Tuesdays are open for discovery calls.',
   confirmed: {
-    title: 'Your call is booked',
-    intro: 'We’ve sent the details and a calendar invite to your email.',
-    email: 'The video link opens 10 minutes before your call. No obligation or commitment.',
+    title: 'You’re booked',
+    intro:
+      'Here’s what happens next. We’ve sent the details and a calendar invite to your email and WhatsApp.',
+    email:
+      'Online video call. Find a quiet, private space, and keep any recent blood work or sleep data nearby.',
     manage: 'Manage booking',
     change: 'Change time',
   },
   nudge: {
     eyebrow: 'Before your call',
     title: 'Complete your health assessment',
-    body: 'Justin reads it before your call, so your 30 minutes start where you are. It takes about 15 minutes and saves as you go.',
-    cta: 'Continue my assessment',
-    ctaFirst: 'Start my assessment',
+    body: 'The more Justin knows before your call, the more useful it will be. Complete it any time before then. It saves as you go.',
+    cta: 'Complete your health assessment',
+    ctaFirst: 'Start your health assessment',
   },
   back: 'My account',
 };
