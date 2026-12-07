@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Your journey has begun',
+  title: 'You’re in',
   description:
     'You’re in. Start your health assessment, then meet Justin on a free discovery call.',
   path: '/welcome',
