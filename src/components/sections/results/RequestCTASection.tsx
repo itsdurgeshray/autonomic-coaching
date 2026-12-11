@@ -9,8 +9,9 @@ export function RequestCTASection() {
         {' '}
         <h2 id="results-requestcta-title">Request one-to-one coaching</h2>{' '}
         <p className="lede">
-          Coaching is private and by application. Each application is reviewed before a call is
-          booked.
+          Autonomic Coaching is a private, application-based service. Complete a short assessment,
+          then book a complimentary 30-minute discovery call with Justin to explore whether
+          one-to-one coaching is right for you.
         </p>{' '}
         <div className="ctas">
           {' '}
@@ -21,6 +22,10 @@ export function RequestCTASection() {
             Request Coaching <Icon name="arrow" />
           </SiteButton>{' '}
         </div>{' '}
+        <p className="fine-print">
+          Disclaimer: Testimonials reflect individual experiences, are published with permission and
+          do not guarantee similar results.
+        </p>
       </div>{' '}
     </section>
   );

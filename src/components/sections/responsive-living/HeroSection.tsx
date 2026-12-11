@@ -9,17 +9,14 @@ export function HeroSection() {
       <div className="phero-in">
         {' '}
         <div className="phero-copy">
-          {' '}
+          <p className="kicker">A book by Justin Maguire</p>{' '}
           <h1 id="responsive-living-hero-title">
-            Between stress and response, there&apos;s a space.
+            Understand why your energy and recovery no longer keep pace with your life
           </h1>{' '}
           <p className="sub">
-            Responsive Living follows one man who learned to widen that space and explains the
-            biology of what happens when it closes.
-          </p>{' '}
-          <p className="kicker">
-            If you&apos;re exhausted, wired, and told your labs are normal, this is the space your
-            body lost.
+            Responsive Living explores how your biology, psychology and daily life shape your
+            response to stress, and what happens when that response remains activated for too long.
+            The ideas are brought to life through one man’s story.
           </p>{' '}
           <div className="ctas">
             {' '}

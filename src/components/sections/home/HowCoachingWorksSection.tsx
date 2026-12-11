@@ -14,7 +14,7 @@ export function HowCoachingWorksSection() {
             {' '}
             <SiteEyebrow>How coaching works</SiteEyebrow>{' '}
             <h2 id="home-howcoachingworks-title">
-              From first assessment to lasting results: how we rebuild your health in 4 steps.
+              Your health journey starts with understanding you.
             </h2>{' '}
           </div>{' '}
           <div className="how">
@@ -22,88 +22,109 @@ export function HowCoachingWorksSection() {
             <div className="how-left">
               {' '}
               <div className="steps paused" id="steps">
-                {' '}
                 <button className="step active" data-i="0" type="button">
-                  {' '}
                   <span className="step-dot">
                     <svg className="ring" viewBox="0 0 58 58" aria-hidden="true">
                       <circle className="trk" cx="29" cy="29" r="27" />
                       <circle className="prg" cx="29" cy="29" r="27" />
                     </svg>
                     01
-                  </span>{' '}
+                  </span>
                   <span>
-                    <span className="step-title">Request coaching.</span>
+                    <span className="step-title">Start with a short assessment</span>
                     <span className="step-more">
                       <span>
                         <span className="step-desc">
-                          Share your health history, symptoms and goals.
+                          Answer seven questions in about two minutes. You don’t need any test
+                          results.
                         </span>
                       </span>
                     </span>
-                  </span>{' '}
-                </button>{' '}
+                  </span>
+                </button>
                 <button className="step" data-i="1" type="button">
-                  {' '}
                   <span className="step-dot">
                     <svg className="ring" viewBox="0 0 58 58" aria-hidden="true">
                       <circle className="trk" cx="29" cy="29" r="27" />
                       <circle className="prg" cx="29" cy="29" r="27" />
                     </svg>
                     02
-                  </span>{' '}
+                  </span>
                   <span>
-                    <span className="step-title">Deep assessment.</span>
+                    <span className="step-title">Share your details</span>
                     <span className="step-more">
                       <span>
                         <span className="step-desc">
-                          We review your labs, symptoms and nervous system patterns to find root
-                          causes.
+                          Provide your contact details and the necessary consent for the Autonomic
+                          Coaching team to contact you about your application.
                         </span>
                       </span>
                     </span>
-                  </span>{' '}
-                </button>{' '}
+                  </span>
+                </button>
                 <button className="step" data-i="2" type="button">
-                  {' '}
                   <span className="step-dot">
                     <svg className="ring" viewBox="0 0 58 58" aria-hidden="true">
                       <circle className="trk" cx="29" cy="29" r="27" />
                       <circle className="prg" cx="29" cy="29" r="27" />
                     </svg>
                     03
-                  </span>{' '}
+                  </span>
                   <span>
-                    <span className="step-title">Your personalised protocol.</span>
+                    <span className="step-title">Understand the programme before committing</span>
                     <span className="step-more">
                       <span>
                         <span className="step-desc">
-                          You get clear daily actions across nutrition, supplementation, nervous
-                          system work and lifestyle.
+                          We’ll explain how coaching works, what each programme includes and its
+                          fees, so you can decide whether the timing and commitment are right for
+                          you.
                         </span>
                       </span>
                     </span>
-                  </span>{' '}
-                </button>{' '}
+                  </span>
+                </button>
                 <button className="step" data-i="3" type="button">
-                  {' '}
                   <span className="step-dot">
                     <svg className="ring" viewBox="0 0 58 58" aria-hidden="true">
                       <circle className="trk" cx="29" cy="29" r="27" />
                       <circle className="prg" cx="29" cy="29" r="27" />
                     </svg>
                     04
-                  </span>{' '}
+                  </span>
                   <span>
-                    <span className="step-title">Weekly coaching.</span>
+                    <span className="step-title">Book your discovery call with Justin</span>
                     <span className="step-more">
                       <span>
                         <span className="step-desc">
-                          We track your progress, adjust your plan and keep you moving forward.
+                          Log in to your client area and book a free 30-minute video call with
+                          Justin, available on Tuesdays. You can complete an optional health
+                          assessment beforehand to provide additional context.
                         </span>
                       </span>
                     </span>
-                  </span>{' '}
+                  </span>
+                </button>
+                <button className="step" data-i="4" type="button">
+                  <span className="step-dot">
+                    <svg className="ring" viewBox="0 0 58 58" aria-hidden="true">
+                      <circle className="trk" cx="29" cy="29" r="27" />
+                      <circle className="prg" cx="29" cy="29" r="27" />
+                    </svg>
+                    05
+                  </span>
+                  <span>
+                    <span className="step-title">Begin your coaching journey</span>
+                    <span className="step-more">
+                      <span>
+                        <span className="step-desc">
+                          If it’s a good fit, you’ll receive a contract and itemised quotation to
+                          review before committing. Once onboarding is complete, a baseline review
+                          establishes your initial coaching priorities. If coaching isn’t the right
+                          fit, Justin will point you towards more suitable support.
+                        </span>
+                      </span>
+                    </span>
+                  </span>
                 </button>{' '}
               </div>{' '}
               <div>
@@ -115,146 +136,178 @@ export function HowCoachingWorksSection() {
             <div className="stage" id="stage" aria-hidden="true">
               {' '}
               <div className="scene on">
-                {' '}
                 <div className="ui">
-                  {' '}
-                  <div className="ui-head">
-                    <span className="ic sm soft">
-                      <Icon name="i-note-pencil" className="pi" />
-                    </span>
-                    <span className="t">Request coaching</span>
-                  </div>{' '}
-                  <div className="field">
-                    <span className="flabel">Health history</span>
-                    <div className="box tall">
-                      <span
-                        className="sk"
-                        style={{ '--w': '82%', '--dl': '.25s' } as React.CSSProperties}
-                      ></span>
-                      <span
-                        className="sk"
-                        style={{ '--w': '54%', '--dl': '.7s' } as React.CSSProperties}
-                      ></span>
-                    </div>
-                  </div>{' '}
-                  <div className="field">
-                    <span className="flabel">Symptoms</span>
-                    <div className="box">
-                      <span
-                        className="sk"
-                        style={{ '--w': '64%', '--dl': '1.1s' } as React.CSSProperties}
-                      ></span>
-                    </div>
-                  </div>{' '}
-                  <div className="field">
-                    <span className="flabel">Goals</span>
-                    <div className="box">
-                      <span
-                        className="sk"
-                        style={{ '--w': '48%', '--dl': '1.5s' } as React.CSSProperties}
-                      ></span>
-                    </div>
-                  </div>{' '}
-                  <span className="btn btn-primary">
-                    Request Coaching <Icon name="arrow" />
-                  </span>{' '}
-                </div>{' '}
-              </div>{' '}
-              <div className="scene">
-                {' '}
-                <div className="flow">
-                  {' '}
-                  <svg viewBox="0 0 520 360" preserveAspectRatio="none">
-                    {' '}
-                    <path d="M240 70 C 300 70, 300 180, 344 180" /> <path d="M240 180 L 344 180" />{' '}
-                    <path d="M240 290 C 300 290, 300 180, 344 180" />{' '}
-                  </svg>{' '}
-                  <div className="src" style={{ top: '19.5%' }}>
-                    <span className="ic">
-                      <Icon name="i-test-tube" className="pi" />
-                    </span>
-                    Labs
-                  </div>{' '}
-                  <div className="src" style={{ top: '50%' }}>
-                    <span className="ic">
-                      <Icon name="i-thermometer-simple" className="pi" />
-                    </span>
-                    Symptoms
-                  </div>{' '}
-                  <div className="src" style={{ top: '80.5%' }}>
-                    <span className="ic">
-                      <Icon name="i-heartbeat" className="pi" />
-                    </span>
-                    Nervous system patterns
-                  </div>{' '}
-                  <div className="sink">
-                    <span className="ring">
-                      <Icon name="i-crosshair-simple" className="pi" />
-                    </span>
-                    <span className="t">Root causes</span>
-                  </div>{' '}
-                </div>{' '}
-              </div>{' '}
-              <div className="scene">
-                {' '}
-                <div className="ui">
-                  {' '}
                   <div className="ui-head">
                     <span className="ic sm soft">
                       <Icon name="i-list-checks" className="pi" />
                     </span>
-                    <span className="t">Your personalised protocol</span>
-                  </div>{' '}
+                    <span className="t">Short assessment · 7 questions</span>
+                  </div>
                   <div className="plan-row">
                     <span className="ic sm soft">
-                      <Icon name="i-bowl-food" className="pi" />
+                      <Icon name="i-moon-stars" className="pi" />
                     </span>
                     <span>
-                      <span className="n">Nutrition</span>
-                      <span className="sk" style={{ '--w': '70%' } as React.CSSProperties}></span>
+                      <span className="n">Sleep and recovery</span>
+                      <span className="sk" style={{ '--w': '62%' } as React.CSSProperties}></span>
                     </span>
                     <span className="tick" style={{ '--dl': '.4s' } as React.CSSProperties}>
                       <Icon name="check" />
                     </span>
-                  </div>{' '}
+                  </div>
                   <div className="plan-row">
                     <span className="ic sm soft">
-                      <Icon name="i-pill" className="pi" />
+                      <Icon name="i-lightning" className="pi" />
                     </span>
                     <span>
-                      <span className="n">Supplementation</span>
-                      <span className="sk" style={{ '--w': '52%' } as React.CSSProperties}></span>
+                      <span className="n">Energy and daily capacity</span>
+                      <span className="sk" style={{ '--w': '54%' } as React.CSSProperties}></span>
                     </span>
                     <span className="tick" style={{ '--dl': '.8s' } as React.CSSProperties}>
                       <Icon name="check" />
                     </span>
-                  </div>{' '}
+                  </div>
                   <div className="plan-row">
                     <span className="ic sm soft">
                       <Icon name="i-wind" className="pi" />
                     </span>
                     <span>
-                      <span className="n">Nervous system work</span>
-                      <span className="sk" style={{ '--w': '62%' } as React.CSSProperties}></span>
+                      <span className="n">Calm and stress recovery</span>
+                      <span className="sk" style={{ '--w': '70%' } as React.CSSProperties}></span>
                     </span>
                     <span className="tick" style={{ '--dl': '1.2s' } as React.CSSProperties}>
                       <Icon name="check" />
                     </span>
-                  </div>{' '}
+                  </div>
                   <div className="plan-row">
                     <span className="ic sm soft">
-                      <Icon name="i-sun-horizon" className="pi" />
+                      <Icon name="i-clock" className="pi" />
                     </span>
                     <span>
-                      <span className="n">Lifestyle</span>
-                      <span className="sk" style={{ '--w': '44%' } as React.CSSProperties}></span>
+                      <span className="n">About two minutes</span>
+                      <span className="sk" style={{ '--w': '40%' } as React.CSSProperties}></span>
                     </span>
                     <span className="tick" style={{ '--dl': '1.6s' } as React.CSSProperties}>
                       <Icon name="check" />
                     </span>
-                  </div>{' '}
-                </div>{' '}
-              </div>{' '}
+                  </div>
+                </div>
+              </div>
+              <div className="scene">
+                <div className="ui">
+                  <div className="ui-head">
+                    <span className="ic sm soft">
+                      <Icon name="i-note-pencil" className="pi" />
+                    </span>
+                    <span className="t">Share your details</span>
+                  </div>
+                  <div className="field">
+                    <span className="flabel">Name</span>
+                    <div className="box">
+                      <span
+                        className="sk"
+                        style={{ '--w': '58%', '--dl': '.25s' } as React.CSSProperties}
+                      ></span>
+                    </div>
+                  </div>
+                  <div className="field">
+                    <span className="flabel">Email</span>
+                    <div className="box">
+                      <span
+                        className="sk"
+                        style={{ '--w': '72%', '--dl': '.7s' } as React.CSSProperties}
+                      ></span>
+                    </div>
+                  </div>
+                  <div className="field">
+                    <span className="flabel">Consent to contact</span>
+                    <div className="box">
+                      <span
+                        className="sk"
+                        style={{ '--w': '44%', '--dl': '1.1s' } as React.CSSProperties}
+                      ></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="scene">
+                <div className="ui">
+                  <div className="ui-head">
+                    <span className="ic sm soft">
+                      <Icon name="i-clipboard-text" className="pi" />
+                    </span>
+                    <span className="t">Your programme</span>
+                  </div>
+                  <div className="plan-row">
+                    <span className="ic sm soft">
+                      <Icon name="i-calendar-check" className="pi" />
+                    </span>
+                    <span>
+                      <span className="n">Weekly lifestyle coaching</span>
+                      <span className="sk" style={{ '--w': '66%' } as React.CSSProperties}></span>
+                    </span>
+                    <span className="tick" style={{ '--dl': '.4s' } as React.CSSProperties}>
+                      <Icon name="check" />
+                    </span>
+                  </div>
+                  <div className="plan-row">
+                    <span className="ic sm soft">
+                      <Icon name="i-brain" className="pi" />
+                    </span>
+                    <span>
+                      <span className="n">Fortnightly biopsychosocial reviews</span>
+                      <span className="sk" style={{ '--w': '58%' } as React.CSSProperties}></span>
+                    </span>
+                    <span className="tick" style={{ '--dl': '.8s' } as React.CSSProperties}>
+                      <Icon name="check" />
+                    </span>
+                  </div>
+                  <div className="plan-row">
+                    <span className="ic sm soft">
+                      <Icon name="i-stethoscope" className="pi" />
+                    </span>
+                    <span>
+                      <span className="n">Quarterly medical review</span>
+                      <span className="sk" style={{ '--w': '48%' } as React.CSSProperties}></span>
+                    </span>
+                    <span className="tick" style={{ '--dl': '1.2s' } as React.CSSProperties}>
+                      <Icon name="check" />
+                    </span>
+                  </div>
+                  <div className="plan-row">
+                    <span className="ic sm soft">
+                      <Icon name="i-whatsapp-logo" className="pi" />
+                    </span>
+                    <span>
+                      <span className="n">Weekday WhatsApp support</span>
+                      <span className="sk" style={{ '--w': '52%' } as React.CSSProperties}></span>
+                    </span>
+                    <span className="tick" style={{ '--dl': '1.6s' } as React.CSSProperties}>
+                      <Icon name="check" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="scene">
+                <div className="ui">
+                  <div className="ui-head">
+                    <span className="ic sm soft">
+                      <Icon name="i-video-camera" className="pi" />
+                    </span>
+                    <span className="t">Discovery call · 30 minutes</span>
+                  </div>
+                  <div className="slots-mini">
+                    {['09:00', '10:30', '11:00', '14:00', '15:30', '16:00'].map((t, i) => (
+                      <span key={t} className={i === 2 ? 'on' : undefined}>
+                        Tue {t}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="btn btn-primary">
+                    Book your call <Icon name="arrow" />
+                  </span>
+                </div>
+              </div>
               <div className="scene">
                 {' '}
                 <div className="ui">
@@ -263,7 +316,7 @@ export function HowCoachingWorksSection() {
                     <span className="ic sm soft">
                       <Icon name="i-chart-line-up" className="pi" />
                     </span>
-                    <span className="t">Weekly coaching</span>
+                    <span className="t">Your coaching journey</span>
                   </div>{' '}
                   <div className="chart">
                     {' '}

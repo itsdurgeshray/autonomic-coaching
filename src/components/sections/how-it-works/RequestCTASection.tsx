@@ -7,10 +7,11 @@ export function RequestCTASection() {
       {' '}
       <div className="wrap">
         {' '}
-        <h2 id="how-it-works-requestcta-title">Request one-to-one coaching</h2>{' '}
+        <h2 id="how-it-works-requestcta-title">Start with a conversation about your health</h2>{' '}
         <p className="lede">
-          Coaching is private and by application. Each application is reviewed before a call is
-          booked.
+          Autonomic Coaching is private and available by application. Complete a short assessment
+          and book a complimentary 30-minute discovery call with Justin to explore whether the
+          programme is right for you.
         </p>{' '}
         <SiteButton href="/request-coaching" variant="pill">
           Request Coaching <Icon name="arrow" />

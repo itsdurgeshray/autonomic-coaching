@@ -18,17 +18,20 @@ export function WhatIsResponsiveLivingSection() {
           <div>
             {' '}
             <p className="body">
-              Responsive Living is the practice of reading your biology, your psychology, and your
-              daily life together, and adjusting as each one changes. There’s a gap between what
-              happens to you and how your body responds. Under constant stress, that gap closes, and
-              the body stays on alert. Responsive Living widens it again.
+              Responsive Living is the practice of understanding your biology, psychology and daily
+              life together, and adapting as each changes. It explores how your body responds to
+              internal and external demands, and how prolonged stress may influence those responses.
+              The aim is to build greater awareness and support your capacity to adapt and recover,
+              rather than remain caught in patterns of prolonged stress.
             </p>{' '}
             <p className="body">
-              For most of human history, stress was physical. You ran, fought, or hid, and the
-              stress response burned itself out in the action. Today’s stress is mental: deadlines,
-              money, a phone that never stops. The alarm goes off, and nothing moves. Justin Maguire
-              calls this static physiology, and the book traces how a body stuck in it can stay in
-              defense mode for years: tired, inflamed, and slow to recover.
+              For much of human history, many acute threats required physical action. Today, stress
+              can also arise from ongoing psychological and social demands: deadlines, financial
+              pressure and constant connectivity. The stress response may be activated without the
+              physical activity that once accompanied many immediate threats. Justin Maguire calls
+              this “static physiology,” a concept explored in the book to describe prolonged
+              activation without adequate recovery. The book examines how sustained stress may
+              influence energy, inflammatory processes and recovery over time.
             </p>{' '}
           </div>{' '}
         </div>{' '}

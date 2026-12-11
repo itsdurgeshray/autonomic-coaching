@@ -12,13 +12,14 @@ export function HeroSection() {
         {' '}
         <div className="hero-copy">
           {' '}
-          <SiteEyebrow>One-to-one health coaching for high performers</SiteEyebrow>{' '}
+          <SiteEyebrow>One-to-one health coaching for founders and executives</SiteEyebrow>{' '}
           <h1 id="home-hero-title">
-            Your health, decoded and rebuilt, with your 1-1 coach, Justin
+            You have built a life worth enjoying. Your health should allow you to live it fully.
           </h1>{' '}
           <p className="hero-sub">
-            Personalised coaching with guided by your biology, not guesswork. Built for people
-            who’ve tried everything else.
+            Private, science-led, one-to-one health coaching with Justin Maguire, built around your
+            unique biology, psychology and lifestyle. Gain a clearer understanding of your health
+            and receive individualised guidance, supported by licensed medical oversight.
           </p>{' '}
           <div className="hero-ctas">
             {' '}

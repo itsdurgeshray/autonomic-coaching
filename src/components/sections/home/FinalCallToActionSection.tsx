@@ -8,12 +8,10 @@ export function FinalCallToActionSection() {
       <div className="dots"></div>{' '}
       <div className="wrap">
         {' '}
-        <h2 id="home-finalcalltoaction-title">
-          Get a coach who reads your biology and stays with you until it’s fixed.
-        </h2>{' '}
+        <h2 id="home-finalcalltoaction-title">Make your health as individual as you are</h2>{' '}
         <p className="lede">
-          Spots are limited so every client gets real attention. Tell us where you’re at and we’ll
-          take it from there.
+          Get one-to-one guidance that considers your biology, psychology and lifestyle: a health
+          plan that evolves as your needs change.
         </p>{' '}
         <div>
           <SiteButton href="/request-coaching" variant="pill">

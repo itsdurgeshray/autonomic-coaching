@@ -9,7 +9,7 @@ export function HearItFromClientsSection() {
       <div className="wrap">
         {' '}
         <div className="head">
-          <h2 id="results-hearitfromclients-title">Hear it from clients</h2>
+          <h2 id="results-hearitfromclients-title">Hear directly from clients</h2>
         </div>{' '}
         <VideoRotator>
           <div className="vid">

@@ -17,11 +17,15 @@ export function WhyIDoThisWorkSection() {
         </div>{' '}
         <div className="why-copy">
           {' '}
-          <h2 id="about-whyidothiswork-title">Why I do this work</h2>{' '}
+          <h2 id="about-whyidothiswork-title">Why Justin does this work</h2>{' '}
           <p className="statement">
-            I want wellness to be more proactive and more personal. My aim is to give people the
-            education, insight, and support to take more ownership of their health: to reduce
-            confusion and restore confidence.
+            Justin wants health to be more proactive and personal. His aim is to give people the
+            education, insight and support to better understand their health and participate in
+            decisions with greater confidence.
+          </p>
+          <p className="body">
+            Coaching reflects that philosophy: clients learn how to interpret their information in
+            context and ask more informed questions about their care.
           </p>{' '}
         </div>{' '}
       </div>{' '}

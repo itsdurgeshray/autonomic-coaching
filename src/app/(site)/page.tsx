@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/sections/home/HeroSection';
 import { TrustBarSection } from '@/components/sections/home/TrustBarSection';
 import { MeetJustinSection } from '@/components/sections/home/MeetJustinSection';
 import { TheProblemSection } from '@/components/sections/home/TheProblemSection';
+import { WhyTheOrderMattersSection } from '@/components/sections/home/WhyTheOrderMattersSection';
 import { PrecisionCoachingSection } from '@/components/sections/home/PrecisionCoachingSection';
 import { ResponsiveLivingSection } from '@/components/sections/home/ResponsiveLivingSection';
 import { HowCoachingWorksSection } from '@/components/sections/home/HowCoachingWorksSection';
@@ -27,6 +28,7 @@ export default function HomePage() {
       <TrustBarSection />
       <MeetJustinSection />
       <TheProblemSection />
+      <WhyTheOrderMattersSection />
       <PrecisionCoachingSection />
       <ResponsiveLivingSection />
       <HowCoachingWorksSection />

@@ -9,8 +9,9 @@ export function RequestCoachingSection() {
         {' '}
         <h2 id="blog-requestcoaching-title">Request one-to-one coaching</h2>{' '}
         <p className="lede">
-          Coaching is private and by application. Each application is reviewed before a call is
-          booked.
+          Autonomic Coaching offers private, one-to-one health coaching that considers your biology,
+          psychology and lifestyle. Complete a short assessment, then book a complimentary 30-minute
+          discovery call with Justin to explore whether coaching is right for you.
         </p>{' '}
         <SiteButton href="/request-coaching" variant="pill">
           Request Coaching <Icon name="arrow" />

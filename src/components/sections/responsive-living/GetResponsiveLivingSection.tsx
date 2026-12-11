@@ -13,7 +13,6 @@ export function GetResponsiveLivingSection() {
           <div>
             <h2 id="responsive-living-getresponsiveliving-title">Get Responsive Living</h2>
           </div>{' '}
-          <p className="lede">Ready to read the whole book?</p>{' '}
         </div>{' '}
         <div className="table-wrap buy">
           {' '}

@@ -7,27 +7,25 @@ export function WhoIWorkWithSection() {
       <div className="wrap">
         <div className="panel who">
           {' '}
-          <h2 id="about-whoiworkwith-title">Who I work with</h2>{' '}
+          <h2 id="about-whoiworkwith-title">Who he works with</h2>{' '}
           <div>
             {' '}
             <p className="lead">
-              I work one-to-one with high-performing people:{' '}
-              <span className="nw">
-                <span className="chip dot">executives</span>,
-              </span>{' '}
-              <span className="chip dot">founders</span> and{' '}
-              <span className="chip dot">senior professionals</span> whose energy, focus or
-              resilience under pressure has dropped, and whose standard tests don’t explain why. I
-              also work with people whose health concerns are complex and haven’t had a clear
-              answer.
-            </p>{' '}
+              Justin works one-to-one with self-made <span className="chip dot">entrepreneurs</span>
+              , <span className="chip dot">founders</span>,{' '}
+              <span className="chip dot">executives</span> and high-net-worth individuals who have
+              built something significant and want to better understand how the demands of their
+              work and lifestyle may be affecting their health, and how to support their ability to
+              enjoy what they’ve built.
+            </p>
             <p className="body">
-              Coaching runs week by week and asks for time, money and emotional energy, so it suits
-              people who are ready to give all three.
+              Coaching is a 6-, 12- or 18-month commitment that requires time, attention and
+              financial investment. It is best suited to people ready to engage consistently in the
+              process.
             </p>{' '}
             <p className="priv">
               <Icon name="i-lock-simple" className="pi" />
-              Everything you share stays private.
+              Every coaching request is handled discreetly.
             </p>{' '}
           </div>{' '}
         </div>

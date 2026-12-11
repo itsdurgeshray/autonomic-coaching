@@ -12,9 +12,8 @@ export function IsResponsiveLivingRightForYouSection() {
         <div className="head c">
           {' '}
           <h2 id="responsive-living-isresponsivelivingrightforyou-title">
-            Is Responsive Living right for you?
+            For anyone who wants to understand their health beyond generic advice
           </h2>{' '}
-          <p className="lede">The book suits some readers better than others.</p>{' '}
         </div>{' '}
         <div className="cmp">
           {' '}
@@ -27,26 +26,32 @@ export function IsResponsiveLivingRightForYouSection() {
                 <span className="tk">
                   <Icon name="check" />
                 </span>
-                You’re exhausted, and nobody can tell you why.
+                You’re exhausted, and you’re still looking for answers.
               </li>{' '}
               <li>
                 <span className="tk">
                   <Icon name="check" />
                 </span>
-                You’ve tried a lot, and nothing has lasted.
+                You’ve tried different approaches without lasting results.
               </li>{' '}
               <li>
                 <span className="tk">
                   <Icon name="check" />
                 </span>
-                You want to understand your own biology rather than follow instructions.
+                You want to understand your biology rather than simply follow instructions.
               </li>{' '}
               <li>
                 <span className="tk">
                   <Icon name="check" />
                 </span>
-                You learn better from a story than from a textbook.
+                You learn better through stories than textbooks.
               </li>{' '}
+              <li>
+                <span className="tk">
+                  <Icon name="check" />
+                </span>
+                Your energy and recovery no longer keep pace with the demands of your life.
+              </li>
             </ul>{' '}
           </div>{' '}
           <div className="cmp-col">
@@ -64,7 +69,7 @@ export function IsResponsiveLivingRightForYouSection() {
                 <span className="tk">
                   <Icon name="x" />
                 </span>
-                You want a personal treatment plan.
+                You want individualised medical advice or treatment recommendations.
               </li>{' '}
               <li>
                 <span className="tk">

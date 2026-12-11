@@ -5,9 +5,7 @@ export function TrustBarSection() {
     <section className="trust" aria-label="Trusted by">
       {' '}
       <div className="wrap">
-        <p className="t">
-          The method behind turnarounds for founders, executives and elite athletes.
-        </p>
+        <p className="t">Science-led health coaching for founders and executives</p>
       </div>{' '}
       <div className="rail">
         {' '}

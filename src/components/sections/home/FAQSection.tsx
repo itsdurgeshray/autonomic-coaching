@@ -10,37 +10,46 @@ export function FAQSection() {
         <div className="faq-left">
           {' '}
           <SiteEyebrow>FAQ</SiteEyebrow>{' '}
-          <h2 id="home-faq-title">What to know before you request coaching.</h2>{' '}
+          <h2 id="home-faq-title">What to know before you request coaching</h2>{' '}
         </div>{' '}
         <div className="faq-list">
-          {' '}
           <FaqItem isOpen question={<>Who do you work with?</>}>
             <p>
-              Founders, executives, athletes and high performers whose health is getting in the way
-              of how they want to live and work.
+              Entrepreneurs, founders, executives, and high-net-worth individuals who want a more
+              individualised approach to their health.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Is coaching online?</>}>
             <p>Yes. You can work with us from anywhere in the world.</p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Do I need lab tests?</>}>
             <p>
-              In most cases, yes. We’ll recommend the right tests for you and explain exactly what
-              they show.
+              Yes, but only the ones that matter for you. Our collaborating doctor chooses your
+              tests from your medical history and symptom intake form, and explains them and their
+              costs before anything is arranged.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
+          <FaqItem question={<>What does the programme include?</>}>
+            <p>
+              Weekly lifestyle coaching, fortnightly biopsychosocial (body, mind, life) reviews, and
+              a quarterly medical review with our collaborating doctor, plus weekday WhatsApp
+              support.
+            </p>
+          </FaqItem>
           <FaqItem question={<>How long does coaching last?</>}>
             <p>
-              Most clients work with us for at least 3–6 months, because lasting change takes time
-              to build.
+              Programmes run for a fixed term of 6, 12 or 18 months. New habits take weeks to months
+              to become automatic, and most people go through two to four rounds of learning,
+              testing and adjusting before they can manage their health confidently on their own. A
+              fixed term gives you time for those cycles.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>What happens after I request coaching?</>}>
             <p>
-              We review your request and, if it’s a good fit, invite you to a call to discuss next
-              steps.
+              You’ll receive access to your client area, where you can book a complimentary
+              30-minute discovery call with Justin.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
         </div>{' '}
       </div>{' '}
     </section>

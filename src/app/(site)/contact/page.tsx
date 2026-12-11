@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 import { HeroSection } from '@/components/sections/contact/HeroSection';
 import { IsThisAboutMeSection } from '@/components/sections/contact/IsThisAboutMeSection';
-import { WhatHappensNextSection } from '@/components/sections/contact/WhatHappensNextSection';
-import { TheCoachingCommitmentSection } from '@/components/sections/contact/TheCoachingCommitmentSection';
 import { PreferToWriteDirectlySection } from '@/components/sections/contact/PreferToWriteDirectlySection';
+import { ExistingClientSection } from '@/components/sections/contact/ExistingClientSection';
 import '@/styles/pages/contact.css';
 
 export const metadata: Metadata = buildMetadata({
@@ -19,9 +18,8 @@ export default function ContactPage() {
     <div data-page="contact" className="page-root">
       <HeroSection />
       <IsThisAboutMeSection />
-      <WhatHappensNextSection />
-      <TheCoachingCommitmentSection />
       <PreferToWriteDirectlySection />
+      <ExistingClientSection />
     </div>
   );
 }

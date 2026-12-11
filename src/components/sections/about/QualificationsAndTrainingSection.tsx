@@ -9,16 +9,14 @@ export function QualificationsAndTrainingSection() {
         {' '}
         <div className="head shead-row">
           {' '}
-          <h2 id="about-qualificationsandtraining-title">My Qualifications & Training</h2>{' '}
+          <h2 id="about-qualificationsandtraining-title">Qualifications & Training</h2>{' '}
           <p className="lede">
-            This approach rests on formal training, and I’m still studying. I check research
-            critically so I can explain it clearly and apply it to the person in front of me.
+            Justin’s approach draws on formal training and continued study. He critically evaluates
+            emerging research and aims to translate relevant findings into clear, practical guidance
+            for clients.
           </p>{' '}
         </div>{' '}
         <QualificationTimeline items={qualifications} />{' '}
-        <p className="bridge">
-          Qualifications show what I’ve studied. <span>These people have seen how I apply it.</span>
-        </p>{' '}
       </div>{' '}
     </section>
   );

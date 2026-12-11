@@ -21,13 +21,15 @@ export function AboutTheAuthorSection() {
         <div>
           {' '}
           <SiteEyebrow>Meet the Author</SiteEyebrow>{' '}
-          <h2 id="responsive-living-abouttheauthor-title">About the author, Justin Maguire</h2>{' '}
+          <h2 id="responsive-living-abouttheauthor-title">
+            Meet Justin Maguire, the scientist behind Responsive Living
+          </h2>{' '}
           <p className="body">
-            Justin Maguire is a nutritional scientist and health coach, and both Dr. Dominik
-            Nischwitz and Tim Gray call him a “blood detective.” He holds a BSc (Hons) in
-            Nutritional Science, a Diploma in Functional Blood Chemistry and certifications in
-            hormone therapy and nutrigenomics, and is completing an MSc in Neuroscience and
-            Psychology of Mental Health.
+            Justin Maguire is the founder of Autonomic Coaching and author of Responsive Living.
+            Both Dr. Dominik Nischwitz and Tim Gray have described him as a “blood detective.” He
+            holds a BSc (Hons) in Nutritional Science, a Diploma in Functional Blood Chemistry and a
+            certification in nutrigenomics, and is completing an MSc in Neuroscience and Psychology
+            of Mental Health.
           </p>{' '}
           <SiteButton href="/about" variant="light">
             Meet Justin <Icon name="arrow" />

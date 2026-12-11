@@ -157,7 +157,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 40px;
 }
 [data-page='how-it-works'] .proc li {
@@ -917,5 +917,300 @@
   }
   [data-page='how-it-works'] .suit-row .n {
     margin-top: 12px;
+  }
+}
+
+/* ============ Content update: process foot, symptom, month, markers, terms ============ */
+[data-page='how-it-works'] .proc-foot {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+[data-page='how-it-works'] .proc-foot p {
+  color: var(--ink-2);
+}
+[data-page='how-it-works'] .symptom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+}
+[data-page='how-it-works'] .symptom .lede {
+  margin-top: 20px;
+}
+[data-page='how-it-works'] .symptom .body {
+  margin-top: 16px;
+}
+[data-page='how-it-works'] .month,
+[data-page='how-it-works'] .mk-card {
+  padding: 32px;
+  border-radius: var(--r-xl);
+  background: #fff;
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-md);
+}
+[data-page='how-it-works'] .month-k {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  line-height: 22px;
+}
+[data-page='how-it-works'] .month ul,
+[data-page='how-it-works'] .mk-card ul,
+[data-page='how-it-works'] .obs-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+[data-page='how-it-works'] .month li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+[data-page='how-it-works'] .month-ic {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--g-50);
+  color: var(--g-700);
+  font-size: 20px;
+}
+[data-page='how-it-works'] .month-q {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #05302a, #01130f);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+  line-height: 22px;
+}
+[data-page='how-it-works'] .month-q strong {
+  display: block;
+  font-weight: 500;
+  color: #fff;
+}
+[data-page='how-it-works'] .month-q .month-ic {
+  background: rgba(143, 239, 202, 0.12);
+  color: #8fefca;
+}
+[data-page='how-it-works'] .markers {
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+}
+[data-page='how-it-works'] .markers .body,
+[data-page='how-it-works'] .obs-main .body {
+  margin-top: 16px;
+}
+[data-page='how-it-works'] .mk-card li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+[data-page='how-it-works'] .mk-card li:last-child {
+  border-bottom: 0;
+}
+[data-page='how-it-works'] .mk-bar {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--g-50);
+  overflow: hidden;
+}
+[data-page='how-it-works'] .mk-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--g-600);
+}
+[data-page='how-it-works'] .observe {
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+[data-page='how-it-works'] .obs-main {
+  padding-right: 32px;
+}
+[data-page='how-it-works'] .obs-card {
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--line-2);
+}
+[data-page='how-it-works'] .obs-card h4 {
+  margin: 16px 0 8px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--ink);
+}
+[data-page='how-it-works'] .obs-card li,
+[data-page='how-it-works'] .obs-card p {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+[data-page='how-it-works'] .obs-card p {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+[data-page='how-it-works'] .reasons {
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+[data-page='how-it-works'] .reasons .num {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--g-700);
+}
+[data-page='how-it-works'] .reasons h3 {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 26px;
+}
+[data-page='how-it-works'] .reasons p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+[data-page='how-it-works'] .terms-title {
+  margin-top: 80px;
+}
+[data-page='how-it-works'] .terms {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+[data-page='how-it-works'] .term {
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid var(--line-2);
+}
+[data-page='how-it-works'] .term.on {
+  background: linear-gradient(160deg, #05302a, #01130f);
+  border-color: transparent;
+  color: #fff;
+}
+[data-page='how-it-works'] .term-n {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: var(--ink);
+}
+[data-page='how-it-works'] .term-r {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--g-700);
+}
+[data-page='how-it-works'] .term-r strong {
+  font-weight: 500;
+}
+[data-page='how-it-works'] .term-b {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-2);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+[data-page='how-it-works'] .term.on .term-n {
+  color: #fff;
+}
+[data-page='how-it-works'] .term.on .term-r {
+  color: #8fefca;
+}
+[data-page='how-it-works'] .term.on .term-b {
+  color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-page='how-it-works'] .terms-note {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+[data-page='how-it-works'] .terms-note a {
+  color: var(--g-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  [data-page='how-it-works'] .proc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-page='how-it-works'] .reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-page='how-it-works'] .observe {
+    grid-template-columns: 1fr 1fr;
+  }
+  [data-page='how-it-works'] .obs-main {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+}
+@media (max-width: 900px) {
+  [data-page='how-it-works'] .symptom,
+  [data-page='how-it-works'] .markers {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  [data-page='how-it-works'] .markers,
+  [data-page='how-it-works'] .observe {
+    margin-top: 72px;
+  }
+  [data-page='how-it-works'] .terms,
+  [data-page='how-it-works'] .terms-note,
+  [data-page='how-it-works'] .observe,
+  [data-page='how-it-works'] .reasons {
+    grid-template-columns: 1fr;
+  }
+  [data-page='how-it-works'] .month,
+  [data-page='how-it-works'] .mk-card {
+    padding: 22px;
+  }
+  [data-page='how-it-works'] .terms-title {
+    margin-top: 56px;
   }
 }

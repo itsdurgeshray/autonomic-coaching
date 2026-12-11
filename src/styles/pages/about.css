@@ -311,7 +311,7 @@
 /* ============ 3. How I work with clients (four question cards) ============ */
 [data-page='about'] .qgrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   counter-reset: qq;
 }
@@ -1110,5 +1110,48 @@
     margin-top: 4px;
     font-size: 14px;
     line-height: 22px;
+  }
+}
+
+/* Content update */
+[data-page='about'] .stage-link {
+  margin-top: 28px;
+}
+[data-page='about'] .shead-row .lede {
+  margin-top: 10px;
+}
+@media (max-width: 1100px) {
+  [data-page='about'] .qgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  [data-page='about'] .look {
+    grid-template-columns: 1fr;
+  }
+  [data-page='about'] .look .lenses {
+    order: 1;
+  }
+}
+@media (max-width: 720px) {
+  [data-page='about'] .qgrid {
+    grid-template-columns: 1fr;
+  }
+}
+[data-page='about'] .shead-row > div .lede {
+  justify-self: start;
+  text-align: left;
+  max-width: none;
+  margin: 10px 0 0;
+}
+[data-page='about'] .oq {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-page='about'] .why-copy .body {
+  margin-top: 16px;
+}
+@media (max-width: 720px) {
+  [data-page='about'] .oq {
+    grid-template-columns: 1fr;
   }
 }

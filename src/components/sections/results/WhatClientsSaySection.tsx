@@ -9,11 +9,10 @@ export function WhatClientsSaySection() {
         {' '}
         <div className="phero-copy">
           {' '}
-          <h1 id="results-whatclientssay-title">
-            What clients say about working with Justin Maguire
-          </h1>{' '}
+          <h1 id="results-whatclientssay-title">What clients say about working with Justin</h1>{' '}
           <p className="sub">
-            Clients describe what changed and what working with Justin was like, in their own words.
+            Clients share their experiences working with Justin Maguire, what they learned about
+            their health and how their perspectives and experiences changed throughout coaching.
           </p>{' '}
         </div>{' '}
         <div className="fan" aria-label="Video testimonials">

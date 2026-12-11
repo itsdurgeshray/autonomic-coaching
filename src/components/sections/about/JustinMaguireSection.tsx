@@ -12,19 +12,20 @@ export function JustinMaguireSection() {
           {' '}
           <Icon name="if-quotes" className="qm" />{' '}
           <blockquote className="ab-quote">
-            “Rather than asking what diagnosis a person has, I focus on understanding the underlying
-            physiological systems influencing their health.”
+            “I don’t want someone to become dependent on another person to make every decision about
+            their health. I want them to have the knowledge and confidence to take part in those
+            decisions.”
           </blockquote>{' '}
           <div className="ab-sign">
             <div>
               <h1 id="about-justinmaguire-title">Justin Maguire</h1>
-              <p>scientist and health coach</p>
+              <p>Founder and Scientist, Autonomic Coaching</p>
             </div>
           </div>{' '}
           <p className="ab-intro">
-            Justin Maguire is a nutritional scientist and one-to-one health coach. He reads lab
-            results, daily tracking and a client’s psychology together to find the patterns that
-            each one misses when it’s looked at alone.
+            Justin works one-to-one with self-made founders and executives, considering their
+            biology, psychology and lifestyle to understand the factors influencing their energy,
+            health and recovery. Progress is reviewed against each client’s own baseline.
           </p>{' '}
           <SiteButton href="/request-coaching" variant="primary">
             Request Coaching <Icon name="arrow" />

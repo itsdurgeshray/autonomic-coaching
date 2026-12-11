@@ -7,25 +7,40 @@ export function FAQSection() {
       <div className="wrap faq">
         {' '}
         <div className="faq-left">
-          <h2 id="how-it-works-faq-title">Frequently asked questions</h2>
+          <h2 id="how-it-works-faq-title">Find answers to common questions about coaching</h2>
         </div>{' '}
         <div className="faq-list">
-          {' '}
-          <FaqItem isOpen question={<>Do I need lab tests to start coaching?</>}>
+          <FaqItem isOpen question={<>Do I need blood tests before starting?</>}>
             <p>
-              In most cases, yes. Blood work is the starting point for the assessment, and we
-              recommend the tests that apply to you.
+              Yes, but only the ones that matter for you. Our collaborating doctor chooses your
+              tests from your medical history and symptom intake form, and explains them and their
+              costs before anything is arranged.
             </p>
-          </FaqItem>{' '}
-          <FaqItem question={<>Is coaching the same as therapy?</>}>
-            <p>
-              No. Therapy is treatment you receive, while coaching is learning you do. Some
-              countries, including South Africa, regulate the two differently.
-            </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Does coaching replace my doctor?</>}>
-            <p>No. Anything urgent should go to your own doctor or emergency services.</p>
-          </FaqItem>{' '}
+            <p>
+              No. Coaching works alongside medical care, not instead of it. Our collaborating
+              licensed doctor provides the programme’s scheduled quarterly medical reviews and is
+              responsible for medical assessments, diagnoses, testing and treatment decisions within
+              their scope of practice. Where your doctor considers it appropriate, individually
+              compounded treatment usually begins around weeks 6-8, prescribed and monitored by the
+              doctor. Your coaching supports you through it.
+            </p>
+          </FaqItem>
+          <FaqItem question={<>Does coaching guarantee results?</>}>
+            <p>
+              No specific outcome can be guaranteed. Your progress depends on your health,
+              circumstances and how your body responds to the changes you make. Coaching provides
+              ongoing guidance and reviews to help you understand and adapt that process.
+            </p>
+          </FaqItem>
+          <FaqItem question={<>Can I join if I live outside South Africa?</>}>
+            <p>
+              Yes. Coaching sessions take place in CAT, and the collaborating doctor is based in
+              South Africa. If you live elsewhere, any medical assessment, testing or treatment may
+              need to be arranged with a physician licensed to practise in your country.
+            </p>
+          </FaqItem>
         </div>{' '}
       </div>{' '}
     </section>

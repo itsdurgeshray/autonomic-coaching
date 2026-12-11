@@ -11,14 +11,14 @@ export function PrecisionCoachingSection() {
         {' '}
         <div className="center precision-head">
           {' '}
-          <SiteEyebrow>Precision coaching, built around your biology</SiteEyebrow>{' '}
+          <SiteEyebrow>What makes us different</SiteEyebrow>{' '}
           <h2 id="home-precisioncoaching-title">
-            Your bloodwork, genetics and nervous system, turned into one plan that adapts every
-            week.
+            Your health is individual. Your guidance should be too.
           </h2>{' '}
           <p className="lede">
-            Most programs hand you a static protocol. We read the full picture, act on it, then
-            adjust as your body responds.
+            We look beyond general health guidelines to understand your biology, psychology and
+            lifestyle, building recommendations around your needs and adapting them as your life
+            changes.
           </p>{' '}
         </div>{' '}
         <div className="scan-layout">
@@ -34,10 +34,10 @@ export function PrecisionCoachingSection() {
                 <span className="num">01</span>
                 <span className="wire"></span>
               </div>{' '}
-              <h3>Data-led from day one.</h3>{' '}
+              <h3>Science-led from day one</h3>{' '}
               <p>
-                Blood work, genetics, hormones and symptom patterns, analysed together to find root
-                causes.
+                Blood work, genetics, endocrine markers and symptoms may be considered together,
+                where relevant and available, to build a more complete picture of your health.
               </p>{' '}
             </div>{' '}
             <div className="pillar">
@@ -49,8 +49,11 @@ export function PrecisionCoachingSection() {
                 <span className="num">02</span>
                 <span className="wire"></span>
               </div>{' '}
-              <h3>Nervous system first.</h3>{' '}
-              <p>We calm your stress response so your body can recover, repair and perform.</p>{' '}
+              <h3>Your nervous system is part of the picture</h3>{' '}
+              <p>
+                We consider stress, recovery and autonomic regulation alongside other biological,
+                psychological and lifestyle factors that may influence your health.
+              </p>{' '}
             </div>{' '}
           </div>{' '}
           <div className="scan" aria-hidden="true">
@@ -75,9 +78,10 @@ export function PrecisionCoachingSection() {
                 <span className="num">03</span>
                 <span className="wire"></span>
               </div>{' '}
-              <h3>Weekly one-to-one coaching.</h3>{' '}
+              <h3>One-to-one coaching</h3>{' '}
               <p>
-                You get real access and real-time adjustments, not a PDF and a three-month check-in.
+                Work directly with Justin through ongoing conversations, progress reviews and
+                adjustments rather than receiving a static plan.
               </p>{' '}
             </div>{' '}
             <div className="pillar">
@@ -89,10 +93,10 @@ export function PrecisionCoachingSection() {
                 <span className="num">04</span>
                 <span className="wire"></span>
               </div>{' '}
-              <h3>A plan that moves with your life.</h3>{' '}
+              <h3>Guidance that evolves with your life</h3>{' '}
               <p>
-                Travel, deadlines, training and stress all shift what your body needs, so your
-                protocol shifts too.
+                Travel, deadlines, training and changing demands influence your health. Your
+                guidance adapts as your circumstances change.
               </p>{' '}
             </div>{' '}
           </div>{' '}
@@ -102,8 +106,11 @@ export function PrecisionCoachingSection() {
           <span className="ic">
             <Icon name="i-seal-check" className="pi" />
           </span>{' '}
-          <h3>Proven on complex cases.</h3>{' '}
-          <p>A decade of results with clients who came to us after years of dead ends.</p>{' '}
+          <h3>Greater autonomy over your health</h3>{' '}
+          <p>
+            Understand how your body responds and why recommendations matter, so you can make
+            informed health decisions, with licensed medical oversight for clinical matters.
+          </p>{' '}
           <SiteButton href="/request-coaching" variant="primary">
             Request Coaching <Icon name="arrow" />
           </SiteButton>{' '}

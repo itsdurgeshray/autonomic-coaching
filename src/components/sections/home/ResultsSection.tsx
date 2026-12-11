@@ -21,11 +21,11 @@ export function ResultsSection() {
             {' '}
             <SiteEyebrow>Results</SiteEyebrow>{' '}
             <h2 id="home-results-title">
-              Clients come to us after years of dead ends. Here’s what changed.
+              What clients and leading practitioners say about Justin’s work
             </h2>{' '}
           </div>{' '}
           <p className="lede">
-            Better energy, sleep, hormones and performance, in their own words.
+            Hear how clients have experienced changes in their energy, health and everyday lives.
           </p>{' '}
         </div>{' '}
         <div className="results-body">
@@ -36,7 +36,7 @@ export function ResultsSection() {
               <figure className="slide on">
                 <Image
                   src="https://images.unsplash.com/photo-1612374375733-a68c227b72df?w=1800&h=820&q=80&auto=format&fit=crop&crop=faces"
-                  alt="Shirley"
+                  alt="Kris Gethin"
                   width={1800}
                   height={820}
                   sizes="(min-width: 1440px) 1440px, 100vw"
@@ -45,7 +45,7 @@ export function ResultsSection() {
               <figure className="slide">
                 <Image
                   src="https://images.unsplash.com/photo-1788055650503-84b6361002d3?w=1800&h=820&q=80&auto=format&fit=crop&crop=faces"
-                  alt="Carl"
+                  alt="Dr. Dominik Nischwitz"
                   width={1800}
                   height={820}
                   sizes="(min-width: 1440px) 1440px, 100vw"
@@ -54,7 +54,7 @@ export function ResultsSection() {
               <figure className="slide">
                 <Image
                   src="https://images.unsplash.com/photo-1606510236980-c7cc4e05012a?w=1800&h=820&q=80&auto=format&fit=crop&crop=faces"
-                  alt="Vasilis"
+                  alt="Tim Gray"
                   width={1800}
                   height={820}
                   sizes="(min-width: 1440px) 1440px, 100vw"
@@ -67,25 +67,25 @@ export function ResultsSection() {
                   <button
                     className="vid-play"
                     id="vidPlay"
-                    aria-label="Play Shirley\u2019s video testimonial"
+                    aria-label="Play Kris Gethin\u2019s video testimonial"
                     type="button"
                   >
                     <Icon name="play" />
                   </button>{' '}
                   <span className="vid-name" id="vidName">
-                    Shirley
+                    Kris Gethin
                   </span>{' '}
                 </div>{' '}
                 <div className="vid-tabs" role="tablist">
                   {' '}
                   <button className="vt active" role="tab" aria-selected="true" type="button">
-                    Shirley<i></i>
+                    Kris Gethin<i></i>
                   </button>{' '}
                   <button className="vt" role="tab" aria-selected="false" type="button">
-                    Carl<i></i>
+                    Dr. Dominik Nischwitz<i></i>
                   </button>{' '}
                   <button className="vt" role="tab" aria-selected="false" type="button">
-                    Vasilis<i></i>
+                    Tim Gray<i></i>
                   </button>{' '}
                 </div>{' '}
               </div>{' '}
