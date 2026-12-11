@@ -10,10 +10,15 @@ export const metadata: Metadata = buildMetadata({
   isPrivate: true,
 });
 
-export default function BookPage() {
+export default async function BookPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ change?: string }>;
+}) {
+  const { change } = await searchParams;
   return (
     <RequireSession>
-      <BookCall />
+      <BookCall isChange={change === '1'} />
     </RequireSession>
   );
 }

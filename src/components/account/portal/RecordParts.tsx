@@ -357,15 +357,18 @@ export function Timeline({ items }: { items: { label: string; at?: string; note?
               </span>
               {(e.note || e.at) && (
                 <span className="ds-t-12 ds-c-3 block">
-                  {e.note ? `${e.note} · ` : ''}
-                  {e.at
-                    ? new Date(e.at).toLocaleString('en-GB', {
+                  {[
+                    e.note,
+                    e.at &&
+                      new Date(e.at).toLocaleString('en-GB', {
                         day: 'numeric',
                         month: 'short',
                         hour: '2-digit',
                         minute: '2-digit',
-                      })
-                    : ''}
+                      }),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </span>
               )}
             </span>

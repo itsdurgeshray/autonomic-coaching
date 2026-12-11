@@ -31,7 +31,7 @@ export type Consultation = {
   bookingId: string;
   recommendation?: string;
   hasRecording?: boolean;
-  timeline: { label: string; at: string; note?: string }[];
+  timeline: { label: string; at?: string; note?: string }[];
 };
 
 export type Prescription = {

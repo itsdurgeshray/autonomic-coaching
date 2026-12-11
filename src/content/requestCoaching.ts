@@ -194,8 +194,8 @@ export const requestCoaching = {
   },
   step2: {
     step: 'Step 3 of 3',
-    heading: 'See if coaching is a fit',
-    body: 'Log in with your details to save your answers and see your result.',
+    heading: 'Let’s start a conversation',
+    body: 'Share a few details so we can get to know you.',
     detailsTitle: 'Your Details',
     fields: {
       firstName: {
@@ -310,18 +310,18 @@ export const requestCoaching = {
   },
   qualified: {
     eyebrow: 'You’re in',
-    title: 'Your journey has begun',
+    title: 'We’re excited to have you join us on this journey.',
     welcome: (name: string) =>
       name ? `Welcome, ${name}. We’re glad you’re here.` : 'Welcome. We’re glad you’re here.',
-    body: 'Justin reads your answers before your free 30-minute discovery call, so your time together starts where you are.',
+    body: 'Your next step is a free 30-minute discovery call with Justin. Calls run on Tuesdays, and you can start your health assessment while you wait.',
     nextTitle: 'What happens next',
     next: [
       { title: 'Book your discovery call', when: 'Now, on a Tuesday' },
       { title: 'Your health assessment', when: 'Before the call, about 15 minutes' },
       { title: 'Your coaching plan', when: 'After your call' },
     ],
-    cta: 'Book my discovery call',
-    after: 'Then we’ll ask you to complete your health assessment before the call.',
+    cta: 'Book your discovery call',
+    after: 'We’ve also emailed you a link back to your client area.',
   },
   notReady: {
     title: 'Thank you. We’ve saved your details.',
@@ -329,8 +329,9 @@ export const requestCoaching = {
       'Whenever you’re ready, come back and pick up where you left off. We’ll be here.',
       'In the meantime, Justin’s book Responsive Living is a good place to start. It looks at why so many of us feel on guard all the time, and how to respond rather than react.',
     ],
-    cta: 'Read the first chapter free',
-    href: '/responsive-living#chapter',
+    cta: 'Order Responsive Living on Amazon',
+    /** The decision on the Flow and Rules doc: the order button links to Amazon */
+    href: 'https://www.amazon.com/s?k=Responsive+Living+Justin+Maguire',
     newsletter: {
       title: 'Notes from Justin',
       body: 'Occasional notes on health and performance. Unsubscribe at any time.',

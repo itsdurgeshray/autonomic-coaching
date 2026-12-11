@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PortalShell } from '@/components/account/PortalShell';
 import {
   Facts,
@@ -16,8 +16,10 @@ import {
 import { Button, ButtonLink, buttonClass } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/cn';
+import { bookCopy } from '@/content/account';
+import { accountActions } from '@/lib/account/store';
+import { DISCOVERY_ID, MOVED_KEY, useMyConsultations } from '@/lib/account/discoveryCall';
 import {
-  consultations,
   day,
   dayTime,
   helpArticles,
@@ -33,7 +35,9 @@ const L = C.labels;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const orderTotal = (o: (typeof orders)[number]) =>
   o.items.reduce((a, i) => a + i.price * i.qty, 0) + o.shipping;
-const upcoming = consultations.find((c) => c.status === 'Upcoming');
+const RESCHEDULE = '/book?change=1';
+/** The next call, from the consultations with the person's own booking merged in */
+const useUpcoming = () => useMyConsultations().find((c) => c.status === 'Upcoming');
 
 /** Search, status and date order for a list of records */
 function useFilter<T>(
@@ -66,8 +70,10 @@ const btn = (variant: 'primary' | 'secondary' = 'secondary') =>
 
 /* Consultations */
 export function ConsultationsList() {
+  const list = useMyConsultations();
+  const upcoming = list.find((c) => c.status === 'Upcoming');
   const f = useFilter(
-    consultations,
+    list,
     (c) => `${c.title} ${c.with} ${c.bookingId}`,
     (c) => c.status,
     (c) => c.date,
@@ -106,7 +112,7 @@ export function ConsultationsList() {
                   {c.status === 'Upcoming' ? 'Manage booking' : 'View details'}
                 </Link>
                 {c.status === 'Upcoming' && (
-                  <Link href="/book" className={btn()}>
+                  <Link href={RESCHEDULE} className={btn()}>
                     {C.consultations.reschedule}
                   </Link>
                 )}
@@ -122,8 +128,22 @@ export function ConsultationsList() {
 }
 
 export function ConsultationDetail({ id }: { id: string }) {
-  const c = consultations.find((x) => x.id === id)!;
+  const c = useMyConsultations().find((x) => x.id === id)!;
   const k = C.consultations;
+  const [isCancelling, setIsCancelling] = useState(false);
+  /* Shown once, right after the call time was changed */
+  const [moved] = useState(() => {
+    try {
+      return sessionStorage.getItem(MOVED_KEY);
+    } catch {
+      return null;
+    }
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem(MOVED_KEY);
+    } catch {}
+  }, []);
   const isUpcoming = c.status === 'Upcoming';
   const rescheduled = c.timeline.some((t) => /Rescheduled/.test(t.label));
   return (
@@ -133,6 +153,22 @@ export function ConsultationDetail({ id }: { id: string }) {
       back={{ label: k.title, href: '/account/consultations' }}
       aside={<StatusBadge status={c.status} />}
     >
+      {moved && isUpcoming && (
+        <div
+          role="status"
+          className="ds-card border-g-100 bg-g-50 flex items-start gap-3 p-4 md:px-6"
+        >
+          <span className="bg-g-600 grid size-7 shrink-0 place-items-center rounded-full text-white">
+            <Icon name="check" className="ds-ico text-[14px]" />
+          </span>
+          <div>
+            <p className="ds-t-14 ds-w-500 text-ink">
+              {bookCopy.moved.title} {dayTime(c.date)}
+            </p>
+            <p className="ds-t-12 ds-c-2">{bookCopy.moved.note}</p>
+          </div>
+        </div>
+      )}
       <section className="ds-card p-5 md:p-6">
         <Facts
           items={[
@@ -192,22 +228,67 @@ export function ConsultationDetail({ id }: { id: string }) {
         <div className="flex flex-col gap-6">
           <section className="ds-card ds-raised p-5 md:p-6">
             <h2 className="ds-t-16 ds-w-500 text-ink">Manage your booking</h2>
-            {isUpcoming ? (
+            {isUpcoming && isCancelling ? (
+              <div className="bg-page mt-4 flex flex-col gap-2 rounded-[12px] p-4">
+                <p className="ds-t-14 ds-w-500 text-ink">{bookCopy.cancel.ask}</p>
+                <p className="ds-t-12 ds-c-2">
+                  {dayTime(c.date)}. {bookCopy.cancel.note}
+                </p>
+                <Button
+                  variant="danger"
+                  size="lg"
+                  isBlock
+                  className="mt-2"
+                  onClick={() => {
+                    accountActions.saveIntake({ callCancelledAt: new Date().toISOString() });
+                    setIsCancelling(false);
+                  }}
+                >
+                  {bookCopy.cancel.yes}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  isBlock
+                  onClick={() => setIsCancelling(false)}
+                >
+                  {bookCopy.cancel.keep}
+                </Button>
+              </div>
+            ) : isUpcoming ? (
               <div className="mt-4 flex flex-col gap-2">
                 <Button size="lg" isBlock disabled>
                   <Icon name="i-video-camera" className="ds-ico" />
                   {k.join}
                 </Button>
                 <p className="ds-t-12 ds-c-2 text-center">{k.joinSoon}</p>
-                <ButtonLink href="/book" variant="secondary" size="lg" isBlock className="mt-2">
+                <ButtonLink
+                  href={RESCHEDULE}
+                  variant="secondary"
+                  size="lg"
+                  isBlock
+                  className="mt-2"
+                >
                   {k.reschedule}
                 </ButtonLink>
-                <Button variant="dangerSoft" size="lg" isBlock>
+                <Button
+                  variant="dangerSoft"
+                  size="lg"
+                  isBlock
+                  onClick={() => setIsCancelling(true)}
+                >
                   Cancel booking
                 </Button>
                 <p className="ds-t-12 ds-c-3 mt-1">
                   Changes are free up to 24 hours before your call.
                 </p>
+              </div>
+            ) : c.status === 'Cancelled' && c.id === DISCOVERY_ID ? (
+              <div className="mt-2 flex flex-col gap-3">
+                <p className="ds-t-14 ds-c-2">{bookCopy.cancel.note}</p>
+                <ButtonLink href="/book" size="lg" isBlock>
+                  {bookCopy.cancel.rebook}
+                </ButtonLink>
               </div>
             ) : (
               <p className="ds-t-14 ds-c-2 mt-2">
@@ -693,6 +774,7 @@ export function OrderDetail({ id }: { id: string }) {
 
 /* Transactions */
 export function TransactionsList() {
+  const upcoming = useUpcoming();
   const f = useFilter(
     transactions,
     (t) => `${t.id} ${t.description} ${t.method}`,
