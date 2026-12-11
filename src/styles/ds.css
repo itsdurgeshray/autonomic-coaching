@@ -2077,6 +2077,82 @@
     line-height: 24px;
   }
 
+  /* Area chart (components/ui/AreaChart.tsx), after the shadcn area chart: hairline grid, 12px muted ticks, soft fills */
+  .ds-chart {
+    position: relative;
+    width: 100%;
+  }
+  .ds-chart svg {
+    display: block;
+    overflow: visible;
+  }
+  .ds-chart-grid {
+    stroke: var(--line-2);
+    stroke-width: 1;
+  }
+  .ds-chart-cursor {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .ds-chart-tick {
+    font-size: 12px;
+    fill: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-chart-tip {
+    position: absolute;
+    top: 8px;
+    z-index: 5;
+    min-width: 168px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-8);
+    background: var(--surface);
+    box-shadow: var(--e-3);
+    font-size: 12px;
+    line-height: 20px;
+    pointer-events: none;
+  }
+  .ds-chart-tip-label {
+    margin: 0 0 4px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .ds-chart-tip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .ds-chart-tip-row i,
+  .ds-chart-legend i {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 2px;
+  }
+  .ds-chart-tip-row b {
+    margin-left: auto;
+    padding-left: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--ink-2);
+  }
+  .ds-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   /* Portal shell */
   .ds-side-nav {
     display: flex;
