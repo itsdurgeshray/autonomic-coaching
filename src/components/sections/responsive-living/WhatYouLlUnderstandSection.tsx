@@ -6,7 +6,7 @@ export function WhatYouLlUnderstandSection() {
         {' '}
         <div className="head">
           <h2 id="responsive-living-whatyoullunderstand-title">
-            What you’ll understand by the end of the book
+            Factors influencing your energy, immune function and recovery
           </h2>
         </div>{' '}
         <ol className="rows">
@@ -14,31 +14,33 @@ export function WhatYouLlUnderstandSection() {
           <li>
             <span className="n">01</span>
             <p className="lead-in">
-              <strong>Why your body ends up here:</strong> how mitochondria, immune balance, and a
-              lifetime of exposures set the stage.
+              <strong>Why your body reaches this state:</strong> understand how mitochondria, immune
+              balance and environmental and lifestyle exposures over time may contribute to your
+              health.
             </p>
           </li>{' '}
           <li>
             <span className="n">02</span>
             <p className="lead-in">
-              <strong>Where it hides and how it shows up:</strong> from the mouth to your hormones
-              and thyroid, and how to recognize the signs.
+              <strong>Where imbalances show up:</strong> explore how oral health, hormonal function,
+              thyroid health and other systems may interact, and what questions these connections
+              can raise about your health.
             </p>
           </li>{' '}
           <li>
             <span className="n">03</span>
             <p className="lead-in">
-              <strong>What shifts the pattern:</strong> the ideas behind the clinical options
-              practitioners use to support energy, hormone, and immune balance, and why each is
-              matched to the person. These chapters are for understanding and for better
-              conversations with your doctor.
+              <strong>What can help shift the pattern:</strong> understand how clinicians
+              investigate factors affecting energy, endocrine function and immune health, and
+              prepare for more informed conversations with your doctor.
             </p>
           </li>{' '}
           <li>
             <span className="n">04</span>
             <p className="lead-in">
-              <strong>How to sustain it and measure it:</strong> fasting, calming the nervous
-              system, what lab work can and can’t tell you, and how food affects immune balance.
+              <strong>How to support and measure change:</strong> explore fasting, stress and
+              nervous system regulation, laboratory testing and the relationship between nutrition
+              and immune function.
             </p>
           </li>{' '}
         </ol>{' '}

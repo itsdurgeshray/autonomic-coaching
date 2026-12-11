@@ -49,10 +49,7 @@ export function EndorsedBySection() {
             </blockquote>{' '}
             <figcaption>
               <strong>Tim Gray</strong>
-              <small>
-                UK’s leading biohacker. Founder, Health Optimisation Summit. 400M+ annual content
-                views.
-              </small>
+              <small>Founder, Health Optimisation Summit</small>
             </figcaption>{' '}
           </figure>{' '}
           <figure>

@@ -10,9 +10,11 @@ export function HeroSection() {
         {' '}
         <div className="phero-copy">
           {' '}
-          <h1 id="contact-hero-title">Start a Conversation</h1>{' '}
+          <h1 id="contact-hero-title">Contact Autonomic Coaching</h1>{' '}
           <p className="sub">
-            Scientist-led, one-to-one health coaching begins with understanding your situation.
+            Whether you’re considering coaching or have a question for the team, we’re here to help.
+            For coaching enquiries, begin with the application. For everything else, please get in
+            touch directly.
           </p>{' '}
           <div className="ctas">
             <SiteButton href="/request-coaching" variant="primary">

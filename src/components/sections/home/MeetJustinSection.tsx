@@ -31,18 +31,18 @@ export function MeetJustinSection() {
           {' '}
           <SiteEyebrow>Meet Justin</SiteEyebrow>{' '}
           <h2 id="home-meetjustin-title">
-            <span>Justin Maguire:</span> 10+ years turning complex health cases into clear, daily
-            action.
+            Meet <span>Justin Maguire</span>, who makes health science personal
           </h2>{' '}
           <p className="lede">
-            He reads your labs, your symptoms and your nervous system together, then works with you
-            every week to make the changes stick.
+            Justin brings together your blood chemistry, biometrics, psychology and lifestyle to
+            understand your health in context and guide meaningful changes.
           </p>{' '}
           <p className="body">
-            For over a decade, Justin has helped founders, executives and high performers get their
-            energy, focus and health back, often after other practitioners ran out of answers. His
-            approach combines detailed testing with intuition and real human support, and he stays
-            with you every step of the way.
+            For over a decade, Justin has supported founders and executives seeking more sustainable
+            energy, clearer thinking and greater resilience, often after struggling to find answers
+            through conventional approaches. His approach combines detailed testing, scientific
+            reasoning and ongoing one-to-one support, with recommendations that evolve alongside
+            your needs and circumstances.
           </p>{' '}
           <div>
             <SiteTextLink href="/about">

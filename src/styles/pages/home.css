@@ -315,155 +315,66 @@
 /* ============ 4. Problem ============ */
 [data-page='home'] .problem-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 64px;
   align-items: center;
 }
 [data-page='home'] .problem h2 {
   margin-top: 16px;
-  max-width: 17ch;
+  max-width: 18ch;
   font-size: 44px;
   line-height: 54px;
   letter-spacing: -0.03em;
 }
-[data-page='home'] .problem .find {
-  display: block;
-  color: var(--g-700);
-}
 [data-page='home'] .problem .quote {
-  margin-top: 24px;
-  max-width: 34ch;
+  margin-top: 20px;
   font-size: 18px;
   line-height: 28px;
+  font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--ink-2);
-}
-[data-page='home'] .labs {
-  position: relative;
-  padding: 0 0 96px 0;
-}
-[data-page='home'] .lab-card {
-  width: 82%;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 20px 22px;
-  box-shadow: 0 1px 2px rgba(2, 10, 29, 0.04), 0 18px 40px -24px rgba(2, 10, 29, 0.2);
-  transform: rotate(-1.5deg);
-}
-[data-page='home'] .lab-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  color: var(--ink-2);
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-[data-page='home'] .lab-ok {
-  font-weight: 500;
   color: var(--g-700);
 }
-[data-page='home'] .lab-card ul,
-[data-page='home'] .feel-card ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+[data-page='home'] .problem .body {
+  margin-top: 12px;
+  max-width: 50ch;
 }
-[data-page='home'] .lab-card li {
-  display: grid;
-  grid-template-columns: 1fr 72px auto;
-  gap: 14px;
-  align-items: center;
-  padding: 10px 0;
-  font-size: 14px;
-  color: var(--ink);
-  border-bottom: 1px dashed var(--line);
-}
-[data-page='home'] .lab-card li:last-child {
-  border-bottom: 0;
-}
-[data-page='home'] .lab-bar {
-  position: relative;
-  height: 4px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--line) 25%, #bfe9d6 25% 75%, var(--line) 75%);
-}
-[data-page='home'] .lab-bar i {
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  border-radius: 50%;
-  background: var(--g-700);
-}
-[data-page='home'] .lab-n {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--g-700);
-}
-[data-page='home'] .lab-n .pi {
-  font-size: 12px;
-}
-[data-page='home'] .feel-card {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 62%;
-  padding: 20px 22px;
-  border-radius: 20px;
-  background: linear-gradient(160deg, #05302a, #01130f);
-  color: #fff;
-  box-shadow: 0 24px 48px -20px rgba(1, 19, 15, 0.45);
-  transform: rotate(2deg);
-}
-[data-page='home'] .feel-k {
-  font-size: 13px;
-  color: #8fefca;
-  margin-bottom: 10px;
-}
-[data-page='home'] .feel-card li {
-  position: relative;
-  padding: 5px 0 5px 20px;
-  font-size: 15px;
-  line-height: 22px;
-  color: rgba(255, 255, 255, 0.9);
-}
-[data-page='home'] .feel-card li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 13px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ef8a4c;
-  box-shadow: 0 0 0 4px rgba(239, 138, 76, 0.18);
-}
-[data-page='home'] .deeper .chip {
-  font-size: 1em;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  line-height: 1.1;
-  gap: 0.22em;
-  padding: 0.04em 0.42em 0.04em 0.1em;
-  vertical-align: 0.12em;
-}
-[data-page='home'] .deeper .chip .ci {
-  font-size: 0.72em;
-}
-[data-page='home'] .deeper {
+[data-page='home'] .deeper-wrap {
   margin: 96px auto 0;
   max-width: 960px;
   text-align: center;
+}
+[data-page='home'] .deeper-pre {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ink-2);
+}
+[data-page='home'] .deeper {
+  margin-top: 16px;
   font-size: 36px;
   line-height: 48px;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+/* Discovery call scene in How coaching works */
+[data-page='home'] .slots-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 6px 0 16px;
+}
+[data-page='home'] .slots-mini span {
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+}
+[data-page='home'] .slots-mini span.on {
+  background: var(--g-700);
+  border-color: var(--g-700);
+  color: #fff;
 }
 @media (max-width: 900px) {
   [data-page='home'] .problem-head {
@@ -474,24 +385,12 @@
     font-size: 30px;
     line-height: 40px;
   }
-  [data-page='home'] .lab-card {
-    width: 92%;
-    padding: 16px;
+  [data-page='home'] .deeper-wrap {
+    margin-top: 56px;
   }
-  [data-page='home'] .lab-card li {
-    grid-template-columns: 1fr 48px auto;
-    gap: 10px;
-    font-size: 13px;
-  }
-  [data-page='home'] .feel-card {
-    width: 84%;
-    padding: 16px 18px;
-  }
-  [data-page='home'] .labs {
-    padding-bottom: 150px;
-  }
-  [data-page='home'] .deeper {
-    margin-top: 48px;
+  [data-page='home'] .deeper-pre {
+    font-size: 16px;
+    line-height: 24px;
   }
 }
 [data-page='home'] .nw {
@@ -2078,5 +1977,165 @@
   [data-page='home'] .foot-mid {
     flex-direction: column-reverse;
     align-items: flex-start;
+  }
+}
+
+[data-page='home'] .deeper-wrap .deeper {
+  margin: 12px 0 0;
+}
+
+/* Problem visual: general advice card under the 'what shapes your response' card */
+[data-page='home'] .labs {
+  position: relative;
+  padding: 0 0 96px 0;
+}
+[data-page='home'] .lab-card {
+  width: 82%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 22px;
+  box-shadow:
+    0 1px 2px rgba(2, 10, 29, 0.04),
+    0 18px 40px -24px rgba(2, 10, 29, 0.2);
+  transform: rotate(-1.5deg);
+}
+[data-page='home'] .lab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-2);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+[data-page='home'] .lab-ok {
+  font-weight: 500;
+  color: var(--g-700);
+}
+[data-page='home'] .lab-card ul,
+[data-page='home'] .feel-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-page='home'] .lab-card li {
+  display: grid;
+  grid-template-columns: 1fr 72px auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px dashed var(--line);
+}
+[data-page='home'] .lab-card li:last-child {
+  border-bottom: 0;
+}
+[data-page='home'] .lab-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--line) 25%, #bfe9d6 25% 75%, var(--line) 75%);
+}
+[data-page='home'] .lab-bar i {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--g-700);
+}
+[data-page='home'] .lab-n {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--g-700);
+}
+[data-page='home'] .lab-n .pi {
+  font-size: 12px;
+}
+[data-page='home'] .feel-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 62%;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #05302a, #01130f);
+  color: #fff;
+  box-shadow: 0 24px 48px -20px rgba(1, 19, 15, 0.45);
+  transform: rotate(2deg);
+}
+[data-page='home'] .feel-k {
+  font-size: 13px;
+  color: #8fefca;
+  margin-bottom: 10px;
+}
+[data-page='home'] .feel-card li {
+  position: relative;
+  padding: 5px 0 5px 20px;
+  font-size: 15px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.9);
+}
+[data-page='home'] .feel-card li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef8a4c;
+  box-shadow: 0 0 0 4px rgba(239, 138, 76, 0.18);
+}
+[data-page='home'] .deeper .chip {
+  font-size: 1em;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: 1.1;
+  gap: 0.22em;
+  padding: 0.04em 0.42em 0.04em 0.1em;
+  vertical-align: 0.12em;
+}
+[data-page='home'] .deeper .chip .ci {
+  font-size: 0.72em;
+}
+@media (max-width: 900px) {
+  [data-page='home'] .lab-card {
+    width: 92%;
+    padding: 16px;
+  }
+  [data-page='home'] .lab-card li {
+    grid-template-columns: 1fr 48px auto;
+    gap: 10px;
+    font-size: 13px;
+  }
+  [data-page='home'] .feel-card {
+    width: 84%;
+    padding: 16px 18px;
+  }
+  [data-page='home'] .labs {
+    padding-bottom: 150px;
+  }
+}
+[data-page='home'] .feel-card strong {
+  font-weight: 500;
+  color: #fff;
+}
+[data-page='home'] .problem .body {
+  margin-top: 12px;
+  max-width: 50ch;
+}
+[data-page='home'] .problem .labs {
+  padding-bottom: 150px;
+}
+@media (max-width: 900px) {
+  [data-page='home'] .problem .labs {
+    padding-bottom: 240px;
   }
 }

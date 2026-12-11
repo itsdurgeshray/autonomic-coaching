@@ -9,7 +9,7 @@ export function TheProblemSection() {
         {' '}
         <SiteEyebrow>The problem</SiteEyebrow>{' '}
         <h2 id="responsive-living-theproblem-title">
-          Why do I still feel tired after a full night’s sleep?
+          Why do you still feel tired after a full night’s sleep?
         </h2>{' '}
         <ul className="sym">
           {' '}
@@ -35,7 +35,7 @@ export function TheProblemSection() {
             <span className="ci">
               <Icon name="i-shuffle" className="pi" />
             </span>
-            Every protocol you try contradicts the last one.
+            Every health protocol you try seems to contradict the last.
           </li>{' '}
           <li>
             <span className="ci">
@@ -48,7 +48,8 @@ export function TheProblemSection() {
           {' '}
           <strong>Sound familiar?</strong>{' '}
           <p>
-            If so, there’s a reason, and it starts with a gap most of us never learn to see.
+            Understanding how your body responds to everyday demands can be a useful starting point
+            for exploring what may be affecting your energy and recovery.
           </p>{' '}
         </div>{' '}
       </div>{' '}

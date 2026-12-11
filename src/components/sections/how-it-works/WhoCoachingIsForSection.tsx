@@ -7,7 +7,9 @@ export function WhoCoachingIsForSection() {
       <div className="wrap">
         {' '}
         <div className="head c">
-          <h2 id="how-it-works-whocoachingisfor-title">Who coaching is for, and who it isn’t</h2>
+          <h2 id="how-it-works-whocoachingisfor-title">
+            Coaching is for people ready to take an active role in their health
+          </h2>
         </div>{' '}
         <div className="suit">
           {' '}
@@ -23,13 +25,13 @@ export function WhoCoachingIsForSection() {
               <span className="tk">
                 <Icon name="check" />
               </span>
-              You want to understand why you feel the way you do, across body and mind.
+              You want to understand how your body, mind and life influence how you feel.
             </span>{' '}
             <span className="n">
               <span className="tk">
                 <Icon name="x" />
               </span>
-              You want a diagnosis or a prescription.
+              You only want a diagnosis or prescription, without the coaching.
             </span>{' '}
           </div>{' '}
           <div className="suit-row">
@@ -39,13 +41,13 @@ export function WhoCoachingIsForSection() {
               <span className="tk">
                 <Icon name="check" />
               </span>
-              You want weekly sessions over months.
+              You value regular, one-to-one support over several months.
             </span>{' '}
             <span className="n">
               <span className="tk">
                 <Icon name="x" />
               </span>
-              You want a quick fix or a single review at one point in time.
+              You want a quick fix or a one-off review.
             </span>{' '}
           </div>{' '}
           <div className="suit-row">
@@ -55,13 +57,14 @@ export function WhoCoachingIsForSection() {
               <span className="tk">
                 <Icon name="check" />
               </span>
-              You want to make the decisions, using guidance based on your own data.
+              You want to make informed decisions with guidance informed by your health data and
+              clinical context.
             </span>{' '}
             <span className="n">
               <span className="tk">
                 <Icon name="x" />
               </span>
-              You’d rather be handed a fixed set of instructions.
+              You prefer to follow a fixed set of instructions.
             </span>{' '}
           </div>{' '}
           <div className="suit-row">
@@ -71,8 +74,8 @@ export function WhoCoachingIsForSection() {
               <span className="tk">
                 <Icon name="check" />
               </span>
-              You’re feeling unwell and want your sleep, stress, food and lab results looked at
-              together.
+              You’re experiencing health concerns and want your sleep, stress, nutrition, test
+              results and the demands of your work and travel considered together.
             </span>{' '}
             <span className="n">
               <span className="tk">

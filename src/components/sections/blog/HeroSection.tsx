@@ -9,12 +9,14 @@ export function HeroSection() {
         {' '}
         <div className="phero-copy">
           {' '}
-          <SiteEyebrow>Blog</SiteEyebrow>{' '}
-          <h1 id="blog-hero-title">Science-led health articles across body and mind</h1>{' '}
+          <SiteEyebrow>Blog</SiteEyebrow> <h1 id="blog-hero-title">The Autonomic Coaching Blog</h1>{' '}
           <p className="sub">
-            Most health advice treats symptoms one at a time. These articles look at how your
-            biology, your psychology, and your daily life connect, from exhaustion and broken sleep
-            to hormone shifts and lab results that don’t add up.
+            <span className="sub-lead">
+              Science-led articles on energy, clarity and health autonomy.
+            </span>{' '}
+            Strong performance doesn’t always reveal what it takes to sustain it. Explore how
+            biology, psychology and daily life interact to influence your energy, health and
+            recovery.
           </p>{' '}
         </div>{' '}
         <div className="finder">

@@ -5,47 +5,52 @@ export function WhatCoachingAsksOfYouSection() {
       <div className="wrap">
         {' '}
         <div className="head">
-          <h2 id="how-it-works-whatcoachingasksofyou-title">What coaching asks of you</h2>
+          <h2 id="how-it-works-whatcoachingasksofyou-title">
+            Meaningful change takes time and commitment
+          </h2>
         </div>{' '}
         <div className="asks">
-          {' '}
           <div className="ask">
-            {' '}
-            <h3>Time</h3>{' '}
+            <h3>Time and participation</h3>
             <ul>
               <li>
-                The weekly session, the daily log, and putting each adjustment into practice between
-                sessions.
+                Each month includes four weekly coaching sessions and two fortnightly reviews, with
+                a medical review every three months.
               </li>
               <li>
-                A change only counts once it’s part of your week, so most of the work happens
-                outside the call.
+                You’ll also need to put agreed changes into practice between sessions. The aim is to
+                build habits and make adjustments that work in your everyday life.
               </li>
-            </ul>{' '}
-          </div>{' '}
+            </ul>
+          </div>
           <div className="ask">
-            {' '}
-            <h3>Money</h3>{' '}
+            <h3>Financial investment</h3>
             <ul>
-              <li>Coaching is a paid, private program that continues over months.</li>
               <li>
-                The work is built around you alone, from the first review of your history to each
-                weekly session.
+                Autonomic Coaching is a private, paid programme, with fees based on your chosen 6,
+                12 or 18-month term. Your fee covers the programme’s included reviews, one-to-one
+                coaching and ongoing guidance.
               </li>
-            </ul>{' '}
-          </div>{' '}
+              <li>
+                Tests, supplements and treatments recommended by the collaborating doctor are quoted
+                separately. Nothing is added without your agreement.
+              </li>
+            </ul>
+          </div>
           <div className="ask">
-            {' '}
-            <h3>Emotional energy</h3>{' '}
+            <h3>Openness and reflection</h3>
             <ul>
-              <li>Looking closely at your sleep, stress, relationships and habits.</li>
-              <li>Seeing those patterns plainly can be demanding.</li>
-            </ul>{' '}
-          </div>{' '}
+              <li>
+                Looking closely at your sleep, stress, relationships and everyday habits can
+                sometimes be challenging.
+              </li>
+              <li>
+                Being open about what is and isn’t working helps you and Justin understand your
+                patterns and make more informed decisions.
+              </li>
+            </ul>
+          </div>
         </div>{' '}
-        <p className="support">
-          Having people around you who support those changes makes them easier.
-        </p>{' '}
       </div>{' '}
     </section>
   );

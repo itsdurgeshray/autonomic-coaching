@@ -18,17 +18,16 @@ export function ResponsiveLivingSection() {
           <div>
             {' '}
             <SiteEyebrow>Responsive Living</SiteEyebrow>{' '}
-            <h2 id="home-responsiveliving-title">
-              Responsive Living: training your body to handle pressure without burning out.
-            </h2>{' '}
+            <h2 id="home-responsiveliving-title">Help your body adapt, regulate and recover.</h2>{' '}
             <p className="lede">
-              Our approach to building a nervous system and daily habits that adapt to stress,
-              travel and demanding schedules instead of breaking down under them.
+              Responsive Living explores how your body responds to everyday demands and how you can
+              develop habits that support adaptation and recovery.
             </p>{' '}
             <p className="body">
-              Your body is constantly responding to food, sleep, light, stress and life. Responsive
-              Living teaches it to respond well, so you stay sharp, energised and resilient when
-              life gets intense.
+              Your body responds continuously to nutrition, sleep, stress, travel and your
+              environment. Responsive Living explores how these factors influence your ability to
+              adapt and recover, helping you build habits that support steadier energy and clearer
+              thinking.
             </p>{' '}
             <SiteButton href="/responsive-living" variant="primary">
               Explore Responsive Living <Icon name="arrow" />

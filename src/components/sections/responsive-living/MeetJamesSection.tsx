@@ -7,18 +7,18 @@ export function MeetJamesSection() {
         <div>
           {' '}
           <h2 id="responsive-living-meetjames-title">
-            Meet James: why this book is told as a story
+            Follow James as he learns to understand his health.
           </h2>{' '}
           <p className="body">
-            Immunology is hard to follow in a textbook. It gets easier when you watch it happen to
-            someone, so Justin wrote this book as a story.
+            Immunology can be difficult to follow in a textbook. It becomes easier when you see it
+            unfold through someone’s experience, which is why Justin tells this story through James.
           </p>{' '}
           <p className="body">
-            James is not a real person. He’s the embodiment of many people with similar struggles,
-            and the book follows him from childhood eczema and constant fatigue through to
-            understanding why his body behaved the way it did. His symptoms lean toward allergies,
-            gut trouble, and skin flares. Yours may look different. The pattern underneath is the
-            one the book teaches you to read.
+            James is not a real person. He’s a composite of people with similar struggles, and the
+            book follows him from childhood eczema and persistent fatigue as he explores possible
+            contributing factors and develops a deeper understanding of his health. His symptoms
+            centre on allergies, gut trouble and skin flares. Yours may look different, but the
+            underlying patterns are what the book teaches you to recognise.
           </p>{' '}
         </div>{' '}
         <div className="jcard">
@@ -27,14 +27,14 @@ export function MeetJamesSection() {
             <span className="av">J</span>
             <div>
               <strong>James</strong>
-              <small>The embodiment of many people with similar struggles</small>
+              <small>A composite of people with similar struggles</small>
             </div>
           </div>{' '}
           <ol className="jline">
             {' '}
-            <li>Childhood eczema</li> <li>Constant fatigue</li>{' '}
-            <li>Allergies, gut trouble, and skin flares</li>{' '}
-            <li>Understanding why his body behaved the way it did</li>{' '}
+            <li>Childhood eczema</li> <li>Persistent fatigue</li>{' '}
+            <li>Allergies, gut trouble and skin flares</li>{' '}
+            <li>A deeper understanding of his health</li>{' '}
           </ol>{' '}
         </div>{' '}
       </div>{' '}

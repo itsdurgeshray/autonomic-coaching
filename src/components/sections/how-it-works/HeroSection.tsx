@@ -11,12 +11,13 @@ export function HeroSection() {
         <div className="phero-copy">
           {' '}
           <h1 id="how-it-works-hero-title">
-            How private health coaching works with Justin Maguire
+            Your health deserves an approach built around you
           </h1>{' '}
           <p className="sub">
-            Coaching starts with an application. After review, we book a call and begin weekly
-            one-to-one sessions with Justin. We read your biology, your psychology and your daily
-            life together, because each one affects the other two.
+            Autonomic Coaching is a private, science-led programme with Justin Maguire, built around
+            your biology, psychology and lifestyle. Across a 6-, 12- or 18-month programme, you’ll
+            receive individualised guidance, ongoing reviews and licensed medical oversight, with
+            progress measured against your own baseline.
           </p>{' '}
           <div className="ctas">
             {' '}
@@ -60,20 +61,20 @@ export function HeroSection() {
           </div>{' '}
           <div className="ui ui-log">
             {' '}
-            <div className="ui-h">Daily log</div>{' '}
+            <div className="ui-h">Seven markers</div>{' '}
             <div className="logrow">
-              Sleep<b style={{ '--v': '72%' } as React.CSSProperties}></b>
+              Sleep and recovery<b style={{ '--v': '72%' } as React.CSSProperties}></b>
             </div>{' '}
             <div className="logrow">
-              Food<b style={{ '--v': '58%' } as React.CSSProperties}></b>
+              Energy<b style={{ '--v': '58%' } as React.CSSProperties}></b>
             </div>{' '}
             <div className="logrow">
-              How you feel<b style={{ '--v': '66%' } as React.CSSProperties}></b>
+              Calm<b style={{ '--v': '66%' } as React.CSSProperties}></b>
             </div>{' '}
           </div>{' '}
           <div className="ui ui-tag">
             <Icon name="i-arrows-clockwise" className="pi" />
-            Your personalized plan
+            Your personalised plan
           </div>{' '}
         </div>{' '}
       </div>{' '}

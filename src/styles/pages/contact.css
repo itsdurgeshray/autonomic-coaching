@@ -189,3 +189,55 @@
     gap: 16px;
   }
 }
+
+/* Content update */
+[data-page='contact'] .begin-cta {
+  margin-top: 24px;
+}
+[data-page='contact'] .discreet .pi {
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+[data-page='contact'] .follow {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+[data-page='contact'] .follow-t {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+}
+[data-page='contact'] .follow ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+[data-page='contact'] .follow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 15px;
+  color: var(--ink);
+}
+[data-page='contact'] .follow li .pi {
+  font-size: 18px;
+  color: var(--g-700);
+}
+[data-page='contact'] .follow-tag {
+  flex-basis: 100%;
+  font-size: 15px;
+  color: var(--ink-2);
+}

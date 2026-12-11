@@ -9,52 +9,53 @@ export function FAQsSection() {
         <div className="faq-left">
           {' '}
           <h2 id="responsive-living-faqs-title">FAQs</h2>{' '}
-          <p className="lede">Still deciding? These are the questions readers ask most.</p>{' '}
         </div>{' '}
         <div className="faq-list">
-          {' '}
           <FaqItem isOpen question={<>What is Responsive Living?</>}>
             <p>
-              Responsive Living is the practice of reading your biology, your psychology and your
-              daily life together, and adjusting as each one changes. It’s also the title of Justin
-              Maguire’s book, which explains the idea through one man’s story.
+              Responsive Living is the practice of understanding your biology, psychology and daily
+              life together, and adapting as each changes. It’s also the title of Justin Maguire’s
+              book, which explores this approach through one man’s story.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Is this book medical advice?</>}>
             <p>
-              No. It’s written for information and understanding, and the author isn’t a medical
-              professional. Talk to a qualified healthcare provider before making decisions about
-              your health. For anything urgent, contact your own doctor or emergency services.
+              No. The book is for educational purposes and isn’t a substitute for medical advice,
+              diagnosis or treatment. Talk to a qualified healthcare provider before making
+              decisions about your health. For urgent concerns, contact your doctor or emergency
+              services.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Is the book only about allergies?</>}>
             <p>
-              No. The story follows a man whose symptoms lean toward allergies, gut and skin
-              trouble, but it covers energy, thyroid, hormones, stress, and the nervous system too.
+              No. The story follows a man whose symptoms centre on allergies, gut and skin trouble,
+              but the book also explores energy, thyroid, hormones, stress and the nervous system.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Does the book tell me what to take?</>}>
             <p>
               It explains how different approaches work and includes reference notes on protocols.
-              None of it is a personal plan, and what suits you depends on your lab results, your
-              history, and a qualified clinician.
+              These are educational examples, not personalised recommendations. What may be
+              appropriate for you depends on your health history, clinical context and guidance from
+              a qualified clinician.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Do I need lab work to read the book?</>}>
             <p>
-              No. You can read the book without it. Lab work helps once you want to apply the ideas,
-              and the later chapters explain what it can and can’t tell you.
+              No. You can read the book without it. Lab work can help when you want to apply the
+              ideas, and the later chapters explain what it can and can’t tell you.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>How is this different from biohacking?</>}>
             <p>
-              Biohacking often starts with a tool or a protocol. Responsive Living starts with how
-              your body responds to stress and why, then lets that shape every choice.
+              Biohacking can focus on tools, techniques or protocols. Responsive Living starts by
+              exploring how your biology, psychology and daily life interact, using that broader
+              understanding to inform your choices.
             </p>
-          </FaqItem>{' '}
+          </FaqItem>
           <FaqItem question={<>Is there an audiobook?</>}>
-            <p>Yes. It’s available on Audible, Spotify, and Apple.</p>
-          </FaqItem>{' '}
+            <p>Yes. It’s available on Audible, Spotify and Apple.</p>
+          </FaqItem>
         </div>{' '}
       </div>{' '}
     </section>

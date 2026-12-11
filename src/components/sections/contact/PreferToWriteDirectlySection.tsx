@@ -13,14 +13,15 @@ export function PreferToWriteDirectlySection() {
           </span>{' '}
           <div>
             {' '}
-            <h2 id="contact-prefertowritedirectly-title">Prefer to write directly?</h2>{' '}
+            <h2 id="contact-prefertowritedirectly-title">Would you prefer to write to us?</h2>{' '}
             <p className="body">
-              Email <a href="mailto:justin@autonomiccoaching.com">justin@autonomiccoaching.com</a>{' '}
-              with a general question, or for press, speaking, partnerships, or to refer a client.
-            </p>{' '}
+              For general enquiries, media and speaking opportunities, partnerships or client
+              referrals, email Justin directly at{' '}
+              <a href="mailto:justin@autonomiccoaching.com">justin@autonomiccoaching.com</a>.
+            </p>
             <p className="body">
-              You can also message the team on WhatsApp. Support for current clients runs Monday to
-              Friday, 08:00 to 17:00 CAT.
+              For current client support, you can reach the team on WhatsApp Monday to Friday,
+              08:00–17:00 CAT.
             </p>{' '}
           </div>{' '}
         </div>{' '}

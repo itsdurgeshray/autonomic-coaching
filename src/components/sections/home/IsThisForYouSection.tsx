@@ -20,7 +20,7 @@ export function IsThisForYouSection() {
             {' '}
             <SiteEyebrow>Is this for you?</SiteEyebrow>{' '}
             <h2 id="home-isthisforyou-title">
-              Built for high performers who are ready to stop guessing about their health.
+              Health coaching for people who want to understand their health better
             </h2>{' '}
           </div>{' '}
           <div className="fit-card" id="fitCard">
@@ -43,25 +43,26 @@ export function IsThisForYouSection() {
                   <span className="box-c">
                     <Icon name="check" />
                   </span>
-                  Your health is holding back your work, energy or life
+                  You want to look beyond generic health recommendations.
                 </button>{' '}
                 <button className="check" aria-pressed="false" type="button">
                   <span className="box-c">
                     <Icon name="check" />
                   </span>
-                  You’ve tried doctors, programs or supplements without lasting results
+                  You’ve tried different practitioners, programmes or supplements without lasting
+                  results.
                 </button>{' '}
                 <button className="check" aria-pressed="false" type="button">
                   <span className="box-c">
                     <Icon name="check" />
                   </span>
-                  You want a personalised, hands-on approach, not a template
+                  You want guidance built around your biology, psychology and lifestyle.
                 </button>{' '}
                 <button className="check" aria-pressed="false" type="button">
                   <span className="box-c">
                     <Icon name="check" />
                   </span>
-                  You’re ready to commit to real change
+                  You’re ready to take an active role in managing your health.
                 </button>{' '}
               </div>{' '}
               <div className="fit-not">
@@ -73,13 +74,13 @@ export function IsThisForYouSection() {
                     <span className="x">
                       <Icon name="x" />
                     </span>
-                    You want a quick fix or a one-off plan
+                    You want a quick fix or a one-off plan.
                   </li>{' '}
                   <li>
                     <span className="x">
                       <Icon name="x" />
                     </span>
-                    You need emergency or urgent medical care
+                    You need emergency or urgent medical care.
                   </li>{' '}
                 </ul>{' '}
               </div>{' '}

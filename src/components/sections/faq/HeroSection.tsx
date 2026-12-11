@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Icon } from '@/components/ui/Icon';
 
 export function HeroSection() {
@@ -8,14 +7,14 @@ export function HeroSection() {
       <div className="h-in">
         {' '}
         <h1 id="faq-hero-title">Understanding Autonomic Coaching</h1>{' '}
-        <p className="sub">
-          What to expect, how the process works, and whether it&apos;s the right approach for you.
-        </p>{' '}
+        <p className="sub">Who coaching is for, how it works and what the commitment involves.</p>{' '}
         <p className="intro">
-          Choosing a health coach is a big decision, and it’s natural to have questions before you
-          reach out. These answers cover who coaching suits, what working together looks like, what
-          the commitment involves, and how we protect your information. If yours isn’t here,{' '}
-          <Link href="/contact">write to the team</Link> and we’ll be glad to answer it.
+          Choosing a health coach is an important decision. It’s natural to have questions before
+          you reach out. These answers explain who coaching is for, how the process works, what the
+          programme involves and how we protect your information. If you can’t find the answer
+          you’re looking for, email{' '}
+          <a href="mailto:justin@autonomiccoaching.com">justin@autonomiccoaching.com</a>. We’ll be
+          glad to help.
         </p>{' '}
         <label className="search">
           <span className="sr">Search questions</span>

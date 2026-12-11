@@ -7,7 +7,9 @@ export function InTheirOwnWordsSection() {
       <div className="wrap">
         {' '}
         <div className="head">
-          <h2 id="results-intheirownwords-title">In their own words</h2>
+          <h2 id="results-intheirownwords-title">
+            Clients share their experiences in their own words
+          </h2>
         </div>{' '}
         <div className="bento">
           {' '}

@@ -43,12 +43,11 @@ export function ReadTheFirstChapterFreeSection() {
             <div className="chapter-copy" id="chapterBox">
               {' '}
               <h2 id="responsive-living-readthefirstchapterfree-title">
-                Read the first chapter free
+                Get a first look inside Responsive Living
               </h2>{' '}
               <p className="lede">
-                If that sounds like you, start with the introduction and Chapter 1, “Mitochondria:
-                the unseen engine of immunity and energy.” Enter your email, and we’ll send it
-                straight to you.
+                Start with the introduction and Chapter 1, “Mitochondria: The Unseen Engine of
+                Immunity and Energy.” Enter your email to receive both chapters.
               </p>{' '}
               <form className="rform" data-form="chapter" noValidate>
                 {' '}
@@ -77,11 +76,11 @@ export function ReadTheFirstChapterFreeSection() {
                 <div className="rform-foot full">
                   <span className="err" role="alert"></span>
                   <button className="btn btn-primary" type="submit">
-                    Send me the chapter <Icon name="arrow" />
+                    Send Me the Chapter <Icon name="arrow" />
                   </button>
                 </div>{' '}
                 <p className="fine full">
-                  We’ll send the chapter and occasional notes from Justin. Unsubscribe any time.
+                  You’ll also receive occasional notes from Justin. Unsubscribe any time.
                 </p>{' '}
               </form>{' '}
               <div className="fdone" role="status">
@@ -90,9 +89,7 @@ export function ReadTheFirstChapterFreeSection() {
                   <Icon name="check" />
                 </span>{' '}
                 <strong>Thank you. The chapter is on its way.</strong>{' '}
-                <p>
-                  We’ll send the chapter and occasional notes from Justin. Unsubscribe any time.
-                </p>{' '}
+                <p>You’ll also receive occasional notes from Justin. Unsubscribe any time.</p>{' '}
               </div>{' '}
             </div>
           </FormValidate>{' '}

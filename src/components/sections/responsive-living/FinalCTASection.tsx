@@ -8,13 +8,14 @@ export function FinalCTASection() {
       <div className="wrap">
         {' '}
         <h2 id="responsive-living-finalcta-title">
-          The book explains the system. Coaching applies it to your biology.
+          Understand your body through the book. Apply that knowledge through coaching
         </h2>{' '}
         <p className="lede">
-          Autonomic Coaching is scientist-led, one-to-one health coaching that reads your lab
-          results, your daily tracking and your psychology together, week by week, and adjusts the
-          plan as your life changes. You learn to understand your own biology, so you lead the
-          decisions.
+          Autonomic Coaching offers private, science-led, one-to-one coaching built around your
+          biology, psychology and lifestyle. Justin considers your test results and daily tracking
+          alongside your circumstances, adapting your guidance as your needs change. The aim is to
+          help you better understand your health and take an active role in informed decisions, with
+          licensed medical oversight for clinical matters.
         </p>{' '}
         <div className="ctas">
           {' '}

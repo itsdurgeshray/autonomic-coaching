@@ -12,29 +12,24 @@ export function RequestCoachingWithMeSection() {
           {' '}
           <div>
             {' '}
-            <h2 id="about-requestcoachingwithme-title">Request coaching with me</h2>{' '}
+            <h2 id="about-requestcoachingwithme-title">Request coaching with Justin</h2>{' '}
             <p className="lede">
-              Coaching is by application, so every client starts with a short form.
+              Coaching is by application. Complete a two-minute assessment and book a complimentary
+              30-minute discovery call with Justin to explore whether coaching is right for you.
             </p>{' '}
             <SiteButton href="/request-coaching" variant="pill">
               Request Coaching <Icon name="arrow" />
             </SiteButton>{' '}
           </div>{' '}
-          <ol className="rsteps">
-            {' '}
-            <li>
-              You fill in a short form: your name, email, main health concern, what you’ve tried and
-              your goals.
-            </li>{' '}
-            <li>Your request is reviewed before any call is booked.</li>{' '}
-            <li>If coaching looks right for you, we invite you to a call.</li>{' '}
-          </ol>{' '}
         </div>{' '}
         <div className="alts">
           {' '}
           <div className="alt bk">
             {' '}
-            <p>Not ready to apply? My book explains the thinking behind the coaching.</p>{' '}
+            <p>
+              Not ready yet? Justin’s book, Responsive Living, sets out the thinking behind his
+              work.
+            </p>{' '}
             <Link href="/responsive-living#chapter">
               Read the first chapter of Responsive Living free <Icon name="arrow" />
             </Link>{' '}
