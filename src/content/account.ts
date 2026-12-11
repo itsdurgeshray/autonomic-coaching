@@ -185,5 +185,27 @@ export const bookCopy = {
     cta: 'Complete your health assessment',
     ctaFirst: 'Start your health assessment',
   },
+  change: {
+    title: 'Change your call time',
+    intro: 'Your current time stays booked until you confirm a new one.',
+    current: 'Current time',
+    next: 'New time',
+    none: 'Pick a Tuesday and a time',
+    yours: 'Your time',
+    keep: 'Keep current time',
+    confirm: 'Move my call',
+    back: 'Discovery call',
+  },
+  moved: {
+    title: 'Your call has moved to',
+    note: 'We’ve sent an updated calendar invite to your email and WhatsApp.',
+  },
+  cancel: {
+    ask: 'Cancel your discovery call?',
+    note: 'You can book a new time whenever you’re ready.',
+    yes: 'Yes, cancel call',
+    keep: 'Keep my booking',
+    rebook: 'Book a new time',
+  },
   back: 'My account',
 };

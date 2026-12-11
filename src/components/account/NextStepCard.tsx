@@ -37,7 +37,7 @@ function pick(intake: IntakeState, a: AssessmentSummary | null): Step {
       href: isStep3 ? '/request-coaching?step=3' : '/request-coaching',
     };
   }
-  if (!intake.bookedAt) {
+  if (!intake.callAt || intake.callCancelledAt) {
     return {
       eyebrow: 'Free 30-minute call',
       title: 'Let’s find a time to talk.',

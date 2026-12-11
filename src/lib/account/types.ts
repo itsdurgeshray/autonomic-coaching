@@ -46,6 +46,12 @@ export type IntakeState = {
   bookedAt?: string;
   /** Start of the booked discovery call */
   callAt?: string;
+  /** Time the call was booked for before the last change */
+  previousCallAt?: string;
+  /** When the call time was last changed */
+  rescheduledAt?: string;
+  /** When the call was cancelled */
+  callCancelledAt?: string;
 };
 
 export type AccountState = {

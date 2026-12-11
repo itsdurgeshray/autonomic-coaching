@@ -8,7 +8,9 @@ import { AreaTiles, BANNER_GRAIN } from '@/components/account/AreaTiles';
 import { BrandMark } from '@/components/account/BrandMark';
 import { NextStepCard } from '@/components/account/NextStepCard';
 import { ProfileCard } from '@/components/account/ProfileCard';
-import { Icon, type IconProps } from '@/components/ui/Icon';
+import { Icon } from '@/components/ui/Icon';
+import { UpcomingBanner } from '@/components/account/portal/RecordParts';
+import { discoveryHref, hasLiveCall } from '@/lib/account/discoveryCall';
 import { cn } from '@/lib/cn';
 import { accountCopy, profileCopy } from '@/content/account';
 import { readAssessmentSummary, type AssessmentSummary } from '@/lib/assessment/summary';
@@ -102,6 +104,13 @@ export function AccountDashboard({ brand }: AccountDashboardProps) {
         id="main"
         className="mx-auto flex max-w-[1312px] flex-col gap-6 px-4 pt-8 pb-16 md:px-8 md:pt-10"
       >
+        {hasLiveCall(account.intake) && (
+          <UpcomingBanner
+            title="Discovery call with Justin Maguire"
+            at={account.intake.callAt!}
+            href={discoveryHref}
+          />
+        )}
         <NextStepCard intake={account.intake} assessment={summary} />
         <ProfileCard
           profile={account.profile}
