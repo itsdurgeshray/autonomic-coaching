@@ -51,10 +51,10 @@ export function RequestLanding() {
             <div className="c-art">
               <div className="media">
                 <Image
-                  src="/images/justin-maguire-white-coat.png"
+                  src="/images/justin-portrait-shirt.jpg"
                   alt="Justin Maguire"
-                  width={588}
-                  height={700}
+                  width={1400}
+                  height={1667}
                   priority
                   sizes="(min-width: 1024px) 40vw, 100vw"
                 />
@@ -104,10 +104,10 @@ export function RequestLanding() {
             <article className="pcard">
               <div className="ph">
                 <Image
-                  src="/images/justin-maguire-arms-crossed.png"
+                  src="/images/justin-portrait-book.jpg"
                   alt="Justin Maguire"
-                  width={588}
-                  height={700}
+                  width={1400}
+                  height={1667}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
               </div>

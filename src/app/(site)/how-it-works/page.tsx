@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/sections/how-it-works/HeroSection';
 import { TheProcessAtAGlanceSection } from '@/components/sections/how-it-works/TheProcessAtAGlanceSection';
 import { TheFirstCallAndYourAssessmentSection } from '@/components/sections/how-it-works/TheFirstCallAndYourAssessmentSection';
 import { WhyTheSameSymptomSection } from '@/components/sections/how-it-works/WhyTheSameSymptomSection';
+import { WhatYourPlanCanIncludeSection } from '@/components/sections/how-it-works/WhatYourPlanCanIncludeSection';
 import { WhatATypicalWeekLooksLikeSection } from '@/components/sections/how-it-works/WhatATypicalWeekLooksLikeSection';
 import { HowLongCoachingLastsSection } from '@/components/sections/how-it-works/HowLongCoachingLastsSection';
 import { WhatCoachingAsksOfYouSection } from '@/components/sections/how-it-works/WhatCoachingAsksOfYouSection';
@@ -26,6 +27,7 @@ export default function HowItWorksPage() {
       <TheProcessAtAGlanceSection />
       <TheFirstCallAndYourAssessmentSection />
       <WhyTheSameSymptomSection />
+      <WhatYourPlanCanIncludeSection />
       <WhatATypicalWeekLooksLikeSection />
       <HowLongCoachingLastsSection />
       <WhatCoachingAsksOfYouSection />

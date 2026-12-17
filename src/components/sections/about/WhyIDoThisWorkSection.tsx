@@ -8,10 +8,10 @@ export function WhyIDoThisWorkSection() {
         {' '}
         <div className="media why-ph">
           <Image
-            src="/images/justin-maguire-white-coat.png"
+            src="/images/justin-portrait-tee.jpg"
             alt="Justin Maguire"
-            width={588}
-            height={700}
+            width={1400}
+            height={1667}
             sizes="(min-width: 1024px) 50vw, 100vw"
           />
         </div>{' '}

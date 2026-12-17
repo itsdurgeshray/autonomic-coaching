@@ -27,10 +27,10 @@ export function IsThisForYouSection() {
             {' '}
             <div className="fit-img">
               <Image
-                src="https://images.unsplash.com/photo-1554126807-6b10f6f6692a?w=1400&q=80&auto=format"
-                alt="A smiling young man against a soft teal wall"
-                width={1400}
-                height={933}
+                src="/images/client-founder-portrait.jpg"
+                alt="A company founder in a navy blazer, composed but tired"
+                width={776}
+                height={970}
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>{' '}

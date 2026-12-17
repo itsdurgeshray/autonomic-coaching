@@ -59,10 +59,10 @@ export function PrecisionCoachingSection() {
           <div className="scan" aria-hidden="true">
             {' '}
             <Image
-              src="https://images.unsplash.com/photo-1719603785926-fa6c6e10fb90?w=1300&q=82&auto=format"
+              src="/images/client-executive-closeup.png"
               alt=""
-              width={1300}
-              height={866}
+              width={844}
+              height={690}
               sizes="(min-width: 1024px) 50vw, 100vw"
             />{' '}
             <div className="beam"></div>{' '}

@@ -34,10 +34,10 @@ export function HeroSection() {
         <div className="hero-person">
           {' '}
           <Image
-            src="/images/justin-maguire-arms-crossed.png"
-            alt="Justin Maguire, smiling with arms crossed"
-            width={1100}
-            height={1439}
+            src="/images/justin-black-tee.png"
+            alt="Justin Maguire, smiling, in a black T-shirt"
+            width={1060}
+            height={1251}
             sizes="(min-width: 1024px) 50vw, 100vw"
             priority
           />{' '}

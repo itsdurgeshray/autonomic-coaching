@@ -29,10 +29,10 @@ export type IntakeQuestion = {
 };
 
 const media: ImageAsset = {
-  src: 'https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1200&h=1500&fit=crop&q=80&auto=format',
-  alt: 'A person sitting at the end of a wooden pier on a still mountain lake',
-  width: 1200,
-  height: 1500,
+  src: '/images/client-lake-portrait.jpg',
+  alt: 'A founder in a charcoal jumper on a lakeside terrace, looking out across the water',
+  width: 776,
+  height: 970,
 };
 
 const questions: IntakeQuestion[] = [
