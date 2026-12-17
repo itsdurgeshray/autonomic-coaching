@@ -33,10 +33,10 @@ export function JustinMaguireSection() {
         </div>{' '}
         <div className="ab-person">
           <Image
-            src="/images/justin-maguire-arms-crossed.png"
-            alt="Justin Maguire"
-            width={1100}
-            height={1439}
+            src="/images/justin-lab-coat-cutout.png"
+            alt="Justin Maguire in a white lab coat over navy scrubs"
+            width={651}
+            height={1081}
             sizes="(min-width: 1024px) 50vw, 100vw"
             priority
           />

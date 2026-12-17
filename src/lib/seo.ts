@@ -15,7 +15,7 @@ export function buildMetadata({
   title,
   description,
   path,
-  image = '/images/justin-maguire-arms-crossed.png',
+  image = '/images/justin-portrait-shirt.jpg',
   type = 'website',
   isPrivate = false,
 }: BuildMetadataInput): Metadata {

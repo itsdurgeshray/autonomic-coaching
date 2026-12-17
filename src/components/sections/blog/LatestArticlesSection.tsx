@@ -39,10 +39,10 @@ export function LatestArticlesSection() {
             {' '}
             <div className="ph">
               <Image
-                src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=720&h=450&fit=crop&q=80&auto=format"
+                src="/images/client-terrace.jpg"
                 alt=""
-                width={720}
-                height={450}
+                width={1056}
+                height={660}
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>{' '}
@@ -60,10 +60,10 @@ export function LatestArticlesSection() {
             {' '}
             <div className="ph">
               <Image
-                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=720&h=450&fit=crop&q=80&auto=format"
+                src="/images/client-espresso.jpg"
                 alt=""
-                width={720}
-                height={450}
+                width={1056}
+                height={660}
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>{' '}
@@ -102,10 +102,10 @@ export function LatestArticlesSection() {
             {' '}
             <div className="ph">
               <Image
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=720&h=450&fit=crop&q=80&auto=format"
+                src="/images/client-jet.jpg"
                 alt=""
-                width={720}
-                height={450}
+                width={1056}
+                height={660}
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>{' '}
@@ -167,10 +167,10 @@ export function LatestArticlesSection() {
             {' '}
             <div className="ph">
               <Image
-                src="https://images.unsplash.com/photo-1474418397713-7ede21d49118?w=720&h=450&fit=crop&q=80&auto=format"
+                src="/images/client-coast.jpg"
                 alt=""
-                width={720}
-                height={450}
+                width={1056}
+                height={660}
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>{' '}

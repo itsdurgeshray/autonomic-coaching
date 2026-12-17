@@ -25,10 +25,10 @@ export function HeroSection() {
         <div className="c-art">
           <div className="media">
             <Image
-              src="/images/justin-maguire-white-coat.png"
+              src="/images/justin-portrait-shirt.jpg"
               alt="Justin Maguire"
-              width={588}
-              height={700}
+              width={1400}
+              height={1667}
               sizes="(min-width: 1024px) 50vw, 100vw"
               priority
             />

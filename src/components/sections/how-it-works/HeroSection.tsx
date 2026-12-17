@@ -35,10 +35,10 @@ export function HeroSection() {
             </div>{' '}
             <div className="sess">
               <Image
-                src="/images/justin-maguire-arms-crossed.png"
+                src="/images/justin-black-tee.png"
                 alt=""
-                width={1100}
-                height={1439}
+                width={1060}
+                height={1251}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 priority
               />

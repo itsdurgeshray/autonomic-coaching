@@ -7,6 +7,7 @@ const PATHS = [
   '/how-it-works',
   '/about',
   '/results',
+  '/podcasts',
   '/blog',
   '/blog/why-do-i-still-feel-tired',
   '/faq',

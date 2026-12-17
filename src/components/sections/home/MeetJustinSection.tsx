@@ -13,10 +13,10 @@ export function MeetJustinSection() {
           {' '}
           <div className="ph">
             <Image
-              src="/images/justin-maguire-white-coat.png"
-              alt="Justin Maguire"
-              width={588}
-              height={700}
+              src="/images/justin-lab-coat.jpg"
+              alt="Justin Maguire in a white lab coat over navy scrubs"
+              width={780}
+              height={928}
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>{' '}

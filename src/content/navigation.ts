@@ -5,6 +5,7 @@ export const primaryNav: LinkItem[] = [
   { label: 'How It Works', href: '/how-it-works' },
   { label: 'About Justin', href: '/about' },
   { label: 'Results', href: '/results' },
+  { label: 'Podcasts', href: '/podcasts' },
   { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
 ];
@@ -16,6 +17,7 @@ export const footerNav: LinkItem[] = [
   { label: 'Responsive Living', href: '/responsive-living' },
   { label: 'Results', href: '/results' },
   { label: 'About Justin', href: '/about' },
+  { label: 'Podcasts', href: '/podcasts' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy' },

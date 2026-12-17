@@ -10,10 +10,10 @@ export function StartHereSection() {
         <Link href="/blog/why-do-i-still-feel-tired" className="feat">
           <div className="ph">
             <Image
-              src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1800&h=1013&fit=crop&q=80&auto=format"
-              alt="A person sitting at the end of a wooden pier on a still mountain lake"
-              width={1800}
-              height={1013}
+              src="/images/client-lake-wide.jpg"
+              alt="A founder in a charcoal jumper on a lakeside terrace, looking out across the water"
+              width={1344}
+              height={600}
               sizes="(min-width: 1360px) 1280px, 100vw"
               priority
             />
